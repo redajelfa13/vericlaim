@@ -53,3 +53,12 @@
 .impact-out .kpi dd { font-size: var(--t4); }
 .sec.tight { margin-top: 0.5rem; padding-top: 0.75rem; border-top: 0; } .sec.tight h2 { font-size: var(--t2); }
 .kpi { min-width: 0; } .kpi dd { overflow-wrap: anywhere; } .kpis { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+
+/* phones and small tablets: tables scroll instead of squashing, the Attack lab never widens the page, touch targets are bigger */
+.attack-result { overflow-x: auto; } .lab > * { min-width: 0; }
+@media (max-width: 960px) {
+  .ledger td, .ledger th { white-space: nowrap; } .ledger { min-width: 44rem; } .attack-result .ledger { min-width: 34rem; }
+  .brand, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; } .nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .chip, .pill-link { min-height: 40px; display: inline-flex; align-items: center; } .toggle { min-height: 44px; } .toggle input { width: 1.25rem; height: 1.25rem; }
+  .seg button, .btn { min-height: 40px; } .idlink { display: inline-block; padding: 0.7rem 0; } .toggle input { flex: none; } #thr { height: 2rem; }
+}

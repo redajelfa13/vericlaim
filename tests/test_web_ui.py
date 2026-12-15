@@ -275,9 +275,16 @@ def test_story_facts_come_from_the_exported_data_and_state_the_contradiction():
 def test_story_car_model_is_small_enough_and_credited():
     credits = (WEB.parent / "docs" / "THIRD_PARTY.md").read_text(encoding="utf-8")
     for name in ("CarConcept.glb", "Sedan.glb"):   # the landing supercar (CC BY 4.0) and the claim page sedan (CC0)
-        assert (WEB / "assets" / "car" / name).stat().st_size <= 12 * 1024 * 1024
+        assert (WEB / "assets" / "car" / name).stat().st_size <= 2 * 1024 * 1024   # the landing car was 11.8 MB before the meshopt/WebP pass
         assert name in credits
     assert "CC BY 4.0" in credits and "Eric Chadwick" in credits and "CC0" in credits and "mint.gg" in credits and "GSAP" in credits
+    # the landing car is meshopt-compressed: it must keep the wheel nodes the page rigs the car from, and the loader needs the decoder
+    import struct
+    blob = (WEB / "assets" / "car" / "CarConcept.glb").read_bytes()
+    gltf = json.loads(blob[20:20 + struct.unpack("<I", blob[12:16])[0]])
+    assert {"WheelFrontL", "WheelFrontR", "WheelRearL", "WheelRearR"} <= {n.get("name") for n in gltf["nodes"]}
+    assert "EXT_meshopt_compression" in gltf["extensionsRequired"] and (WEB / "vendor" / "three" / "libs" / "meshopt_decoder.module.js").is_file()
+    assert "setMeshoptDecoder(MeshoptDecoder)" in (WEB / "js" / "story" / "hero.js").read_text(encoding="utf-8")
 
 
 def test_landing_story_reduced_motion_is_a_static_page_that_opens_the_app():
@@ -491,3 +498,4 @@ def test_metrics_lead_with_honest_numbers_and_the_independent_ring_set():
     assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and 'label: "decisions correct", note: `${g.n} held-out claims`' not in story
     results = (WEB / "js" / "results.js").read_text(encoding="utf-8")
     assert "Rules engine evaluated on" in results and results.index("Independent set") < results.index("Dev set")
+
