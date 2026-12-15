@@ -6,9 +6,9 @@
 
 ![Demo: the landing story, the fraud-ring claim CLM-DEMO-RING, the Attack lab](docs/demo.gif)
 
-**Live demo (static replay):** https://haninimarwa.github.io/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/ (the Attack lab replays stored results of the real pipeline; run the repository locally for live attacks).
+**Live demo (static replay):** https://redajelfa13.github.io/vericlaim/ (the Attack lab replays stored results of the real pipeline; run the repository locally for live attacks).
 
-**Video:** [Watch the 2-min demo](https://haninimarwa.github.io/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/media/vericlaim-demo.mp4) (recorded on the live demo, no sound). The same file is in this repository: [docs/vericlaim-demo.mp4](docs/vericlaim-demo.mp4).
+**Video:** [Watch the 2-min demo](docs/vericlaim-demo.mp4) (recorded on the live demo, no sound).
 
 ## Key numbers (honest version)
 
