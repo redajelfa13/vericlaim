@@ -1,6 +1,7 @@
 /* The hero scene of the landing page: the real glTF car in a dark studio. One renderer, shared by every frame of the story. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // the concept car is meshopt-compressed (11.8 MB -> 1.9 MB)
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 
 export const CAR_URL = "assets/car/CarConcept.glb";
@@ -61,7 +62,7 @@ function radialTexture() {
 
 /** Load the CC BY 4.0 concept car, scale it to 4.4 units long, sit it on the floor, centred. */
 export async function loadCar(stage, onProgress) {
-  const gltf = await new GLTFLoader().loadAsync(CAR_URL, (e) => e.total && onProgress?.(e.loaded / e.total));
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(CAR_URL, (e) => e.total && onProgress?.(e.loaded / e.total));
   const car = gltf.scene, box = new THREE.Box3().setFromObject(car), size = box.getSize(new THREE.Vector3());
   const k = 4.4 / Math.max(size.x, size.z); car.scale.setScalar(k);
   box.setFromObject(car); const c = box.getCenter(new THREE.Vector3());
