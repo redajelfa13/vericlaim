@@ -79,7 +79,7 @@ export async function mountStory(root) {
     el("p", { class: "s-fine" }, "Prototype with synthetic data. Every decision is a draft for a human to review."));
   const nav = el("nav", { class: "s-nav" }, el("b", {}, "VeriClaim"), el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
   const track = el("div", { class: "s-track" });
-  root.append(nav, stageHost, svg, el("div", { class: "s-layer" }, hero, hint, ...caps, ...cardEls, ...tagEls, score, stamp, end), track);
+  root.append(nav, stageHost, svg, el("div", { class: "s-layer" }, hero, hint, ...caps, el("div", { class: "s-cards" }, ...cardEls), ...tagEls, score, stamp, end), track);
   root.classList.toggle("is-static", reduced);
 
   const stage = createStage(stageHost); await loadCar(stage); const rig = rigCar(stage);
@@ -99,7 +99,7 @@ export async function mountStory(root) {
       const cx = card.left - sr.left + card.width / 2, cy = card.top - sr.top + (y > card.top - sr.top + card.height / 2 ? card.height : 0);
       lines[i].setAttribute("x1", cx); lines[i].setAttribute("y1", cy); lines[i].setAttribute("x2", x); lines[i].setAttribute("y2", y); lines[i].setAttribute("opacity", (a * 0.85).toFixed(3)); });
     const tr = stageHost.getBoundingClientRect();
-    ring.nodes.forEach((n, i) => { const [x, y] = project(n.mesh.position.clone().applyMatrix4(stage.pivot.matrixWorld)); tagEls[i].style.transform = `translate(${(x - 0).toFixed(1)}px, ${(y - 26).toFixed(1)}px) translate(-50%, -100%)`; tagEls[i].style.opacity = Math.max(0, state.ring * 1.4 - 0.4); });
+    ring.nodes.forEach((n, i) => { const [x, y] = project(n.mesh.position.clone().applyMatrix4(stage.pivot.matrixWorld)); const half = (tagEls[i].offsetWidth || 90) / 2 + 8; tagEls[i].style.transform = `translate(${Math.min(Math.max(x, half), innerWidth - half).toFixed(1)}px, ${(innerWidth < 760 ? Math.min(Math.max(y - 26, 190), innerHeight - 24) : y - 26).toFixed(1)}px) translate(-50%, -100%)`; tagEls[i].style.opacity = Math.max(0, state.ring * 1.4 - 0.4); });
     stage.renderer.render(stage.scene, stage.camera);
   }
   let alive = true, tl = null, lenis = null, onResize = () => frame();
