@@ -57,14 +57,17 @@ body.on-landing { background: #06070a; } body.on-landing .app { display: none; }
 #landing.is-static .s-card { width: min(34rem, 100%); } #landing.is-static .s-stage { position: absolute; height: 100vh; }
 #landing.is-static .s-stamp { justify-self: start; rotate: -4deg; } #landing.is-static .s-end { padding: 3rem 0 0; justify-items: start; }
 .s-cards { display: contents; }
-/* phones: the four evidence cards sit in a 2 x 2 grid at the bottom, labels included (the photo and voice honesty notes stay visible) */
+/* phones and small tablets (up to 1000 px: three side-by-side cards no longer fit): the four evidence cards sit in a 2 x 2 grid at the bottom, labels included */
+@media (max-width: 1000px) {
+  .s-cards { position: absolute; left: 3vw; right: 3vw; bottom: 2vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; align-items: start; }
+  .s-card { position: static; width: auto; padding: 0.55rem 0.7rem 0.65rem; border-radius: 10px; }
+  .s-card[data-src="form"] { order: 1; } .s-card[data-src="estimate"] { order: 2; } .s-card[data-src="photo"] { order: 3; } .s-card[data-src="voice"] { order: 4; }
+  .s-card img { display: none; } .s-card h3 { font-size: 0.7rem; margin-bottom: 0.3rem; } .s-head { font-size: 0.92rem; }
+  .s-sub { display: block; margin-top: 0.25rem; font-size: 0.7rem; line-height: 1.3; }
+}
 @media (max-width: 760px) {
   .s-kpis { grid-template-columns: repeat(2, 1fr); } .s-lines { display: none; }
-  .s-cards { position: absolute; left: 3vw; right: 3vw; bottom: 2vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; align-items: start; }
-  .s-card { position: static; width: auto; padding: 0.5rem 0.6rem 0.6rem; border-radius: 10px; }
-  .s-card[data-src="form"] { order: 1; } .s-card[data-src="estimate"] { order: 2; } .s-card[data-src="photo"] { order: 3; } .s-card[data-src="voice"] { order: 4; }
-  .s-card img { display: none; } .s-card h3 { font-size: 0.68rem; margin-bottom: 0.3rem; } .s-head { font-size: 0.88rem; }
-  .s-sub { display: block; margin-top: 0.25rem; font-size: 0.62rem; line-height: 1.3; }
+  .s-card { padding: 0.5rem 0.6rem 0.6rem; } .s-card h3 { font-size: 0.68rem; } .s-head { font-size: 0.88rem; } .s-sub { font-size: 0.62rem; }
   .s-tag { font-size: 0.64rem; padding: 0.25rem 0.45rem; }
   .s-stamp { width: auto; max-width: calc(100vw - 2.5rem); padding: 0.7rem 1.1rem 0.8rem; border-width: 4px; } .s-stamp b { font-size: clamp(1.9rem, 10.5vw, 2.8rem); } .s-stamp span { font-size: 0.82rem; }
 }
