@@ -4,7 +4,7 @@
 
 Utilisez le dossier synthetique fourni dans `data/sample-claim`. Il contient une image vectorielle de dommage, un formulaire JSON et un devis texte. Il permet de tester le flux sans telecharger de donnees ni exposer de donnees personnelles. Le fichier `.txt` joue volontairement le role d'un document lisible ; les equipes peuvent le remplacer par un vrai PDF.
 
-Pour tester le parcours complet avec plusieurs situations d'assurance, utilisez aussi [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md). Ce pack contient quatre cas, leurs polices et des clauses contractuelles synthetiques.
+Pour tester le parcours complet avec plusieurs situations d'assurance, utilisez aussi [data/synthetic-dataset/README.md](../../data/synthetic-dataset/README.md). Ce pack contient quatre cas, leurs polices et des clauses contractuelles synthetiques.
 
 ## Sources publiques possibles
 

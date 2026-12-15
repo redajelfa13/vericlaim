@@ -186,7 +186,7 @@ class EvidenceStore(BaseModel):
 
 
 class Decision(BaseModel):
-    """Final output of the blind arbiter (format of RESULTS_EXPECTATIONS.md)."""
+    """Final output of the blind arbiter (format of docs/hackathon/RESULTS_EXPECTATIONS.md)."""
 
     claim_id: str
     decision: DecisionLabel

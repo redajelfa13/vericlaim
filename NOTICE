@@ -1,0 +1,8 @@
+VeriClaim
+Copyright (c) 2026 Reda Jelfa and Marwa Hanini
+
+contracts/ and data/synthetic-dataset/ come from the AXA HackShield Graduate Hackathon 2026 starter kit, reused with the organizers' permission.
+These files are not covered by the MIT licence in LICENSE; their terms are those set by the organizers.
+
+The other hackathon starter documents are kept, unchanged except for relative links, in docs/hackathon/.
+Third-party code and assets are listed with their licences in docs/THIRD_PARTY.md.

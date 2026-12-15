@@ -6,7 +6,7 @@
 `decision` (`covered` / `not_covered` / `undetermined`) + `route` (`automatic` / `human_review` / `fraud_review`),
 cited evidence, an explained fraud score, a counterfactual explanation, a settlement letter, and measured results.
 
-**Level:** the full **Advanced** level of `BRIEF.md` (multimodal chain, parallel orchestration, blind arbiter, review portal, evaluation dashboard).
+**Level:** the full **Advanced** level of `docs/hackathon/BRIEF.md` (multimodal chain, parallel orchestration, blind arbiter, review portal, evaluation dashboard).
 **Technical rules, weights, thresholds:** [decisions.md](decisions.md). **This file describes the system: what it does, how it is built and how it is measured.**
 
 ---
@@ -137,7 +137,7 @@ cited evidence, an explained fraud score, a counterfactual explanation, a settle
 
 ---
 
-## 4. Demo outline (`SUBMISSION.md` order)
+## 4. Demo outline (`docs/hackathon/SUBMISSION.md` order)
 
 1. **Submit** CLM-SYN-001 in the portal (form + estimate PDF + photo + voice).
 2. **Specialists run in parallel** (trace view) → **EvidenceStore** → `covered`, 1550 EUR, C-01 + C-05.

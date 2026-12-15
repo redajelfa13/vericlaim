@@ -49,3 +49,90 @@ def test_no_personal_university_email_in_the_docs_or_the_report_pdf():
     reader = PdfReader(ROOT / "reports" / "VeriClaim_report.pdf")
     text = " ".join(page.extract_text() for page in reader.pages) + str(reader.metadata)
     assert not any(n in text.lower() for n in needles)
+
+
+STARTER_FILES = (
+    "BRIEF.md", "COLLABORATION.md", "EVALUATOR_GUIDE.md", "EVALUATION.md", "RESULTS_EXPECTATIONS.md",
+    "SUBMISSION.md", "DATASETS.md", "Sinistres_Fraude_VeriClaim_Fiche_Projet_Hackathon 1 1.docx",
+)
+
+
+def test_hackathon_starter_files_live_in_docs_hackathon():
+    for name in STARTER_FILES:
+        assert (ROOT / "docs" / "hackathon" / name).is_file(), name
+        assert not (ROOT / name).exists(), name
+    # the starter contract and dataset stay where the code reads them
+    assert (ROOT / "contracts" / "evidence-store.schema.json").is_file()
+    assert (ROOT / "data" / "synthetic-dataset" / "expected-results.json").is_file()
+
+
+def test_license_is_mit_for_both_authors():
+    text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert text.startswith("MIT License")
+    assert "Copyright (c) 2026 Reda Jelfa and Marwa Hanini" in text
+    assert "THE SOFTWARE IS PROVIDED \"AS IS\"" in text
+
+
+def test_notice_credits_the_axa_starter_kit():
+    text = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    assert ("contracts/ and data/synthetic-dataset/ come from the AXA HackShield Graduate Hackathon 2026 "
+            "starter kit, reused with the organizers' permission.") in text
+    assert "These files are not covered by the MIT licence in LICENSE; their terms are those set by the organizers." in text
+
+
+def test_relative_markdown_links_point_to_existing_files():
+    import re
+    import shutil
+    import subprocess
+    from urllib.parse import unquote
+
+    import pytest
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("needs a git checkout to list the tracked Markdown files")
+    tracked = subprocess.run(["git", "ls-files", "-z", "*.md"], cwd=ROOT, capture_output=True, check=True)
+    broken = []
+    for rel in filter(None, tracked.stdout.decode("utf-8").split("\0")):
+        if rel.startswith("web/vendor/"):
+            continue
+        path = ROOT / rel
+        text = re.sub(r"```.*?```|`[^`\n]*`", "", path.read_text(encoding="utf-8"), flags=re.S)  # code is not a link
+        for target in re.findall(r"\]\(<?([^)>\s]+)>?(?:\s+\"[^\"]*\")?\)", text):
+            if re.match(r"^[a-z]+:|^#", target):
+                continue
+            target = unquote(target.split("#")[0])
+            if target and not (path.parent / target).exists():
+                broken.append(f"{rel} -> {target}")
+    assert not broken, broken
+
+
+def test_only_one_ci_workflow_and_it_runs_on_main():
+    assert not (ROOT / "ci" / "github-actions-ci.yml").exists()
+    assert "branches: [main]" in (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+
+
+def test_web_data_known_limits_match_decisions_md():
+    """The static site shows the known limits of docs/decisions.md word for word."""
+    import json
+    from vericlaim.cases import known_limits
+    data = json.loads((ROOT / "web" / "data" / "vericlaim.json").read_text(encoding="utf-8"))
+    assert data["known_limits"] == known_limits()
+    js = (ROOT / "web" / "data" / "data.js").read_text(encoding="utf-8")
+    assert json.loads(js[js.index("{"):js.rindex("}") + 1])["known_limits"] == known_limits()
+
+
+def test_no_known_limit_still_says_ci_runs_only_locally():
+    from vericlaim.cases import known_limits
+    ci = [limit for limit in known_limits() if limit.startswith("CI (D51)")]
+    assert ci and "github-actions-ci.yml" not in ci[0] and "pull request" in ci[0]
+
+
+def test_current_docs_name_the_starter_files_by_their_new_path():
+    """README, the top-level docs and the code point to docs/hackathon/. The change log (history) and the
+    hackathon report (docs/report/, as submitted at tag v1.0-hackathon) keep the old names."""
+    import re
+    names = "|".join(re.escape(n) for n in STARTER_FILES if n.endswith(".md"))
+    pattern = re.compile(rf"(?<![\w/.-])({names})")
+    files = [ROOT / "README.md", *(p for p in (ROOT / "docs").glob("*.md") if p.name != "MODIFICATIONS.md"),
+             *(ROOT / "src" / "vericlaim").rglob("*.py"), *(ROOT / "scripts").rglob("*.py"), *(ROOT / "app").rglob("*.py")]
+    stale = [f"{p.relative_to(ROOT)}: {m}" for p in files for m in pattern.findall(p.read_text(encoding="utf-8"))]
+    assert not stale, stale
