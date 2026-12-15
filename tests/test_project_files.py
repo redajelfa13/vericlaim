@@ -81,17 +81,24 @@ def test_notice_credits_the_axa_starter_kit():
 
 def test_relative_markdown_links_point_to_existing_files():
     import re
+    import shutil
     import subprocess
-    tracked = subprocess.run(["git", "ls-files", "*.md"], cwd=ROOT, capture_output=True, text=True, check=True)
+    from urllib.parse import unquote
+
+    import pytest
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("needs a git checkout to list the tracked Markdown files")
+    tracked = subprocess.run(["git", "ls-files", "-z", "*.md"], cwd=ROOT, capture_output=True, check=True)
     broken = []
-    for rel in tracked.stdout.splitlines():
+    for rel in filter(None, tracked.stdout.decode("utf-8").split("\0")):
         if rel.startswith("web/vendor/"):
             continue
         path = ROOT / rel
-        for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
+        text = re.sub(r"```.*?```|`[^`\n]*`", "", path.read_text(encoding="utf-8"), flags=re.S)  # code is not a link
+        for target in re.findall(r"\]\(<?([^)>\s]+)>?(?:\s+\"[^\"]*\")?\)", text):
             if re.match(r"^[a-z]+:|^#", target):
                 continue
-            target = target.split("#")[0]
+            target = unquote(target.split("#")[0])
             if target and not (path.parent / target).exists():
                 broken.append(f"{rel} -> {target}")
     assert not broken, broken
@@ -120,11 +127,11 @@ def test_no_known_limit_still_says_ci_runs_only_locally():
 
 def test_current_docs_name_the_starter_files_by_their_new_path():
     """README, the top-level docs and the code point to docs/hackathon/. The change log (history) and the
-    submitted hackathon report (docs/report/, frozen with its PDF at v1.0-hackathon) keep the old names."""
+    hackathon report (docs/report/, as submitted at tag v1.0-hackathon) keep the old names."""
     import re
     names = "|".join(re.escape(n) for n in STARTER_FILES if n.endswith(".md"))
     pattern = re.compile(rf"(?<![\w/.-])({names})")
     files = [ROOT / "README.md", *(p for p in (ROOT / "docs").glob("*.md") if p.name != "MODIFICATIONS.md"),
-             *(ROOT / "src" / "vericlaim").rglob("*.py")]
+             *(ROOT / "src" / "vericlaim").rglob("*.py"), *(ROOT / "scripts").rglob("*.py"), *(ROOT / "app").rglob("*.py")]
     stale = [f"{p.relative_to(ROOT)}: {m}" for p in files for m in pattern.findall(p.read_text(encoding="utf-8"))]
     assert not stale, stale
