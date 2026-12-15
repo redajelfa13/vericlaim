@@ -77,6 +77,7 @@ def test_notice_credits_the_axa_starter_kit():
     text = (ROOT / "NOTICE").read_text(encoding="utf-8")
     assert ("contracts/ and data/synthetic-dataset/ come from the AXA HackShield Graduate Hackathon 2026 "
             "starter kit, reused with the organizers' permission.") in text
+    assert "These files are not covered by the MIT licence in LICENSE; their terms are those set by the organizers." in text
 
 
 def test_relative_markdown_links_point_to_existing_files():
