@@ -26,10 +26,10 @@
 
 ## Team
 
-AXA HackShield Graduate Hackathon 2026, Data & AI track. Main contributions (**TO CONFIRM**, proposed from `git shortlog -sn` and the commit history; edit before merging):
+AXA HackShield Graduate Hackathon 2026, Data & AI track. Built on the AXA HackShield Graduate Hackathon 2026 starter kit (problem statement, exchange contracts, synthetic data) provided by AXA GBS Morocco.
 
-- **Reda Jelfa** (TO CONFIRM): reasoning side and the web demo: consistency, fraud indicators, blind arbiter, pipeline orchestration, review portal, photo and voice steps, the scroll-story landing page and claim file, static-site publishing, optional OCR and YOLO experiments, honest-metrics clean-up.
-- **Marwa Hanini** (TO CONFIRM): data and evaluation side: claim form, estimate and PDF extractors, evidence store, synthetic data generation, the held-out and independent ring sets, evaluation script, attack benchmark, dashboard, report PDF and CI.
+- **Reda Jelfa**: reasoning side and the web demo: consistency, fraud indicators, blind arbiter, pipeline orchestration, review portal, photo and voice steps, the scroll-story landing page and claim file, static-site publishing, optional OCR and YOLO experiments, honest-metrics clean-up.
+- **Marwa Hanini**: data and evaluation side: claim form, estimate and PDF extractors, evidence store, synthetic data generation, the held-out and independent ring sets, evaluation script, attack benchmark, dashboard, report PDF and CI.
 
 ## Quick start
 
