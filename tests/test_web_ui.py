@@ -447,3 +447,13 @@ def test_a_page_module_that_fails_to_load_shows_a_message_not_a_blank_screen():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_photo_evidence_is_labelled_honestly_everywhere():
+    """The photo is a synthetic drawing (shapes + caption); real photos need the optional detector. Never "read from the photo"."""
+    label = "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default"
+    for rel in ("web/js/story/story.js", "web/js/claim.js", "README.md"):
+        text = (WEB.parent / rel).read_text(encoding="utf-8")
+        assert label.lower() in text.lower() and "read from the photo" not in text.lower(), rel
+    card = (WEB.parent / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
+    assert "Real photos: optional YOLO detector, off by default" in card

@@ -7,7 +7,7 @@ A pipeline that reads one car-insurance claim (form, repair estimate, photo, voi
 
 | Component | What it is | Role |
 | --- | --- | --- |
-| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side |
+| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default |
 | Voice | faster-whisper "small", int8, CPU (default since D46); or the transcript text file | Evidence: date, side, amount of the statement |
 | Clause retrieval | BM25 over 5 contract clauses | A measured side-check; the rules choose the cited clauses (D38, D47) |
 | Fraud indicators | Explainable signals: inconsistencies between sources, a fraud ring in the history graph | A score, never a verdict (D12, D44) |
@@ -44,7 +44,7 @@ Real photos (experimental, off by default, D60): a YOLOv8n fine-tuned for 1.4 ho
 - The rules were written by the team and are tuned for these claim types: collision and mechanical failure, 5 clauses. Other incident types go to a person.
 - The fraud score misses most high-risk claims on its own at 0.5; the system relies on the route and on a person.
 - Exact matching of identifiers (phone, bank account, plate) in the ring check: a typo is not matched.
-- Left/right comes from text (titles, captions, statements), not from image understanding.
+- Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default. Left/right never comes from image understanding.
 - Whisper still gets some years and numbers wrong, so the year of a spoken date is not compared and a voice conflict only sends a claim to a person.
 - Personal-data and fairness risks: the claim form has no age, gender or nationality field and the rules read none; identifiers in the history are pseudonymised. A real deployment would need a bias review on real data.
 

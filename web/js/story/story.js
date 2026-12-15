@@ -49,7 +49,7 @@ function cardsFor(F) {
   const S = F.sources, money = (v) => (v == null ? "" : `${Number(v).toLocaleString("en-GB")} EUR`);
   return [
     { key: "form", title: "Claim form", head: `Hit on the ${sidesText(S.form.sides)} side`, line: S.form.amount != null ? `Declared ${money(S.form.amount)}` : "Declared by the customer" },
-    { key: "photo", title: "Photo", head: `Damage at the ${sidesText(S.photo.sides)}`, line: "Read from the photo", img: `data/${S.photo.file}` },
+    { key: "photo", title: "Photo", head: `Damage at the ${sidesText(S.photo.sides)}`, line: "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default.", img: `data/${S.photo.file}` },
     { key: "voice", title: "Voice statement", head: `Says the ${sidesText(S.voice.sides)} side`, line: `"${S.voice.quote.split(". ")[0].replace(/^On [^,]*? \d{4} /, "")}."` },
     { key: "estimate", title: "Repair estimate", head: `Repair at the ${sidesText(S.estimate.sides)}`, line: `${money(S.estimate.amount)} · ${S.estimate.zone}` },
   ];

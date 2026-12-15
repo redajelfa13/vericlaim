@@ -8,6 +8,8 @@ lets a **blind arbiter** (deterministic rules that only see the EvidenceStore, n
 `covered`, `not_covered` or `undetermined`, routed to `automatic`, `human_review` or `fraud_review`.
 Every decision cites the evidences it rests on. No API key and no cloud: everything runs locally on a CPU.
 
+**What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
+
 **Live demo (static replay):** https://haninimarwa.github.io/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/ (the Attack lab replays stored results of the real pipeline; run the repository locally for live attacks).
 
 **Video:** [Watch the 2-min demo](https://haninimarwa.github.io/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/media/vericlaim-demo.mp4) (recorded on the live demo, no sound). The same file is in this repository: [docs/vericlaim-demo.mp4](docs/vericlaim-demo.mp4).
