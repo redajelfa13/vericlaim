@@ -1,11 +1,10 @@
-# GitHub Actions workflow for this repository.
-# To switch it on: copy this file to .github/workflows/ci.yml. The push needs a token with the `workflow` scope
-# (our personal access token has not: GitHub refused the push), or add the file in the GitHub web editor.
+# CI: ruff, then the whole test suite (browser tests included: Playwright's Chromium is installed below).
 name: CI
 on:
   push:
-    branches: [BRANCH_Copy-Paste-FC]
+    branches: [main]
   pull_request:
+    branches: [main]
 jobs:
   check:
     runs-on: ubuntu-latest

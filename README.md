@@ -1,5 +1,7 @@
 # VeriClaim
 
+[![CI](https://github.com/redajelfa13/vericlaim/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/redajelfa13/vericlaim/actions/workflows/ci.yml)
+
 **Traceable car-insurance claim triage:** VeriClaim reads the claim form, the repair estimate, the damage drawing and the voice note, and every decision cites the evidence it rests on. Doubt goes to a person, never to a guess.
 
 > **Prototype, not a real insurance decision.** All claim data is synthetic. No API key, no cloud: everything runs locally on a CPU.
