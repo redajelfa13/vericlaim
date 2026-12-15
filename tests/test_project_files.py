@@ -36,3 +36,14 @@ def test_cards_and_executive_summary_quote_the_measured_numbers():
     assert f"{robustness['handled']} of {robustness['n_attacks']}" in (ROOT / "docs/MODEL_CARD.md").read_text(encoding="utf-8")
     for name in ("docs/DATA_CARD.md", "docs/MODEL_CARD.md"):
         assert "synthetic" in (ROOT / name).read_text(encoding="utf-8").lower()
+
+
+def test_no_personal_university_email_in_the_docs_or_the_report_pdf():
+    """Privacy: the team table names people and roles only; the submitted PDF is rebuilt without the addresses."""
+    needles = ("eidia", "ueuromed")
+    for path in [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]:
+        assert not any(n in path.read_text(encoding="utf-8").lower() for n in needles), path
+    from pypdf import PdfReader
+    reader = PdfReader(ROOT / "reports" / "VeriClaim_report.pdf")
+    text = " ".join(page.extract_text() for page in reader.pages) + str(reader.metadata)
+    assert not any(n in text.lower() for n in needles)
