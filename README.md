@@ -111,7 +111,7 @@ python -m vericlaim.cli --file path/to/claim.json
 The same commands work on Linux and Windows (use `python` instead of `python3` on Windows). For each claim the
 CLI prints the decision, route, confidence, eligible amount, fraud score and indicators, citations, error
 states, the BM25 clause check and the **time of every step**. It writes `results/<claim_id>.json` (decision,
-EvidenceStore, timings) and, for CLM-SYN-001, `results/example-decision.json` (a flat decision in the format of `RESULTS_EXPECTATIONS.md`, so without the disclaimer field that the other result files have). Use `--out DIR` to write
+EvidenceStore, timings) and, for CLM-SYN-001, `results/example-decision.json` (a flat decision in the format of `docs/hackathon/RESULTS_EXPECTATIONS.md`, so without the disclaimer field that the other result files have). Use `--out DIR` to write
 elsewhere and `--data DIR` to use another dataset folder (`claims.json` + `policies.json`).
 
 | Claim | Scenario | Expected | Obtained |
