@@ -1,11 +1,12 @@
-"""Publish the static site to the `gh-pages` branch of `origin` (D59). Only that branch is written.
+"""Publish the static site to the `gh-pages` branch of the `team` remote (D59). Only that branch is written.
 
 Builds `build/pages/` (see `build_pages.py`), puts it in a fresh one-commit repository and force-pushes it to
 `gh-pages`; your working branch and `main` are never touched. Needs push rights on the remote (the same login as for
 `git push`). Then, once, in the GitHub repository: Settings > Pages > Deploy from a branch > `gh-pages` / `(root)` > Save
 (see docs/GITHUB_PAGES.md).
 
-    python scripts/publish_pages.py            # build, commit, push
+    python scripts/publish_pages.py            # build, commit, push to the "team" remote
+    python scripts/publish_pages.py --remote X # another remote (its PUSH url is checked first)
     python scripts/publish_pages.py --dry-run  # build and commit in a temporary folder, push nothing
 """
 from __future__ import annotations
@@ -20,6 +21,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 BRANCH = "gh-pages"
+DEFAULT_REMOTE = "team"
+# The AXA submission fork is frozen: never push there. Checked on the remote's PUSH url.
+FORBIDDEN = ("HANINIMarwa/HackShield-Graduate-Hackathon-2026", "NO_PUSH_TO_AXA_FORK")
+
+
+def check_push_url(remote: str, url: str) -> str:
+    """Return `url`, or exit with an error if it points at the frozen AXA fork (or its lock placeholder)."""
+    if any(bad.lower() in url.lower() for bad in FORBIDDEN):
+        raise SystemExit(
+            f"REFUSED: the push url of remote '{remote}' is '{url}', the frozen AXA submission fork. "
+            f"Publishing there is forbidden; use the '{DEFAULT_REMOTE}' remote."
+        )
+    return url
 
 
 def git(*args: str, cwd: Path) -> str:
@@ -33,12 +47,13 @@ def git(*args: str, cwd: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="commit in a temporary folder and push nothing")
-    parser.add_argument("--remote", default="origin")
+    parser.add_argument("--remote", default=DEFAULT_REMOTE, help=f"remote to publish to (default: {DEFAULT_REMOTE})")
     args = parser.parse_args(argv)
     from build_pages import build
 
     site = build()
-    remote = git("remote", "get-url", args.remote, cwd=ROOT)
+    # --push: the push url, not the fetch url (the AXA fork's fetch url is real, its push url is the lock).
+    remote = check_push_url(args.remote, git("remote", "get-url", "--push", args.remote, cwd=ROOT))
     head = git("rev-parse", "--short", "HEAD", cwd=ROOT)
     with tempfile.TemporaryDirectory(prefix="vericlaim-pages-") as tmp:
         work = Path(tmp) / "site"
