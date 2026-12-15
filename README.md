@@ -165,9 +165,9 @@ python scripts/generate_history.py                     # rebuild data/history an
 ```
 
 The portal shows the demo claim with `VERICLAIM_DATA=data/demo-ring streamlit run app/streamlit_app.py` (Windows
-PowerShell: `$env:VERICLAIM_DATA="data/demo-ring"` first); the claim page draws the ring. The history numbers are dev
-numbers written by the rules author (`reports/ring_metrics.json`: precision 100 %, recall 100 %; before the household refinement it was 76.9 % / 100 % with 3 false positives
-from one household decoy), not an independent result. Limits: `docs/decisions.md`, "Known limits".
+PowerShell: `$env:VERICLAIM_DATA="data/demo-ring"` first); the claim page draws the ring. **Independent set** (42 history claims written and labelled by Marwa, run once, `reports/ring_metrics_independent.json`): **precision 57.1 %, recall 66.7 %**. **Dev set**
+(200 history claims written by the rules author, `reports/ring_metrics.json`): precision 100 %, recall 100 % (before the household refinement it was 76.9 % / 100 % with 3 false positives
+from one household decoy); this is not an independent result. Limits: `docs/decisions.md`, "Known limits".
 
 ## Architecture
 
@@ -210,6 +210,8 @@ are in [docs/decisions.md](docs/decisions.md).
 | `docs/decisions.md` | technical choices (D1...), specification, known limits |
 
 ## Results (baseline v1, held-out run once)
+
+**Rules engine evaluated on 56 frozen synthetic claims.** Read these four together: decision accuracy 100.0 %, route accuracy 94.6 %, fraud F1 @0.3 88.9 % (reported only, the official threshold is 0.5) and fraud recall @0.5 only 16.7 %. A perfect decision score on claims whose rules and labels come from the team is not a claim about real insurance data.
 
 Measured by `python scripts/evaluate.py --held-out` (`reports/metrics.json`). No rule or threshold was changed after seeing these numbers. The 4 dev cases are the design set and are shown apart.
 
