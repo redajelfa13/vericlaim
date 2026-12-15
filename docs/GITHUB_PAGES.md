@@ -11,7 +11,10 @@ impact) works the same. Run the repository locally for live attacks (`python scr
   banner, adds `.nojekyll`, and **fails** if any URL is root-relative (`/x`) or points at localhost, or if a file the
   page loads is missing. All URLs are relative, so it works at `https://<user>.github.io/<repo-name>/`.
 - `python scripts/publish_pages.py` builds, then force-pushes the site as one commit to the **`gh-pages` branch** of
-  `origin`. No other branch is touched. `--dry-run` builds and commits in a temporary folder and pushes nothing.
+  the **`team`** remote (`--remote NAME` to choose another). No other branch is touched. The script reads the remote's
+  *push* url and refuses, with an error, any url containing `HANINIMarwa/HackShield-Graduate-Hackathon-2026` or
+  `NO_PUSH_TO_AXA_FORK`: the AXA submission fork is frozen and is never published to. `--dry-run` builds and commits in
+  a temporary folder and pushes nothing.
 - `python scripts/export_attack_replay.py` regenerates `web/data/attack_replay.json` (only needed after a change to the
   attacks or the pipeline; the output is deterministic).
 
