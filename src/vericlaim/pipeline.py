@@ -2,7 +2,7 @@
 consistency, fraud -> blind arbiter, and handles error states and routing.
 
 The control flow is plain code; no LLM decides which steps run. Steps run one after the other, except the
-two independent extractors (form, estimate) which run in parallel.
+independent extractors (form, estimate, photo, voice and the fraud-ring check) which run in parallel.
 A step that fails is recorded as an error state and the claim still ends with a valid Decision.
 Each step is timed (milliseconds) so latency can be reported per step.
 """
@@ -186,7 +186,7 @@ def process_claim(raw: Any, policies: list[Policy], base_dir: Path, contract_pat
                   step_timeout_s: float = DEFAULT_STEP_TIMEOUT_S, history_dir: Path = DEFAULT_HISTORY) -> PipelineResult:
     """Run one raw claim through the whole pipeline and return its Decision, EvidenceStore, timings and trace.
 
-    The form and estimate extractors are independent and run in parallel; every step has a timeout
+    The extractors (form, estimate, photo, voice, fraud ring) are independent and run in parallel; every step has a timeout
     (`agent_timeout` error state, D24) and a crash guard, so the claim always ends with a valid Decision.
     A claim with identifiers also goes through the ring check against `history_dir` (D44); other claims skip it.
     """
