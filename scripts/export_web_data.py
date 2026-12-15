@@ -7,7 +7,8 @@ The page shows only what the pipeline and the evaluation already wrote; nothing 
 - the OCR numbers (`ocr_metrics.json`, D57) the scale test (`scale.json`) and the real-photo detector (`vehide_metrics.json`, D60), copied unchanged;
 - the ring numbers, dev (`ring_metrics.json`) and independent (`ring_metrics_independent.json`), copied unchanged;
 - the sides each source puts the damage on (`zones`: declared, photo, voice, estimate, with the evidence ids), and the
-  photos and voice statement copied into `web/data/media/` (`media`), for the claim file's car diagram;
+  photos and voice statement copied into `web/data/media/` (`media`), for the claim file's car diagram, with the voice
+  `note` that says whether the text comes from the transcript file (default) or from Whisper;
 - the ring of linked past claims of a claim (`network`: claims and the identifier TYPES they share, never a value);
 - the demo claim of `data/demo-ring/` (the fraud-ring story, D44) next to the dataset claims;
 - the "Known limits" of docs/decisions.md.
@@ -90,6 +91,17 @@ def zones_entry(entry: dict[str, Any]) -> dict[str, Any]:
             "photos": photos, "voice": one("ev-audio-side", "sides", False)}
 
 
+VOICE_NOTE = ("Voice note: read from its transcript file by default. Whisper speech-to-text is optional "
+              "(tested on 2 synthetic French clips, WER 0.29).")
+VOICE_NOTE_WHISPER = ("Voice note: transcribed from the audio by Whisper (optional; tested on 2 synthetic French clips, "
+                      "WER 0.29).")
+
+
+def voice_note(engine: str) -> str:
+    """The honest one-line label shown next to the audio player: where the voice evidence really comes from."""
+    return VOICE_NOTE_WHISPER if engine == "whisper" else VOICE_NOTE
+
+
 def media_entry(entry: dict[str, Any], roots: list[Path], out: Path) -> dict[str, Any]:
     """Copy the photos and the voice file of a claim into `out/media/<claim_id>/`; names only, no absolute path."""
     claim_id = entry["claim_id"]
@@ -106,7 +118,7 @@ def media_entry(entry: dict[str, Any], roots: list[Path], out: Path) -> dict[str
             folder.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(said["path"], folder / said["path"].name)
             audio = f"media/{claim_id}/{said['path'].name}"
-        voice = {"transcript": said["transcript"], "engine": said["engine"], "file": audio}
+        voice = {"transcript": said["transcript"], "engine": said["engine"], "file": audio, "note": voice_note(said["engine"])}
     return {"photos": photos, "voice": voice}
 
 

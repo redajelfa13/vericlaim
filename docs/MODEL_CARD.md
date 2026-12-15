@@ -8,7 +8,7 @@ A pipeline that reads one car-insurance claim (form, repair estimate, photo, voi
 | Component | What it is | Role |
 | --- | --- | --- |
 | Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default |
-| Voice | faster-whisper "small", int8, CPU (default since D46); or the transcript text file | Evidence: date, side, amount of the statement |
+| Voice | The transcript text file by default; optional faster-whisper "small", int8, CPU (`--asr whisper`; "small" is its default size since D46) | Evidence: date, side, amount of the statement. Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29) |
 | Clause retrieval | BM25 over 5 contract clauses | A measured side-check; the rules choose the cited clauses (D38, D47) |
 | Fraud indicators | Explainable signals: inconsistencies between sources, a fraud ring in the history graph | A score, never a verdict (D12, D44) |
 | Letter | Fixed template, English or French | Draft for a person to review |
@@ -19,6 +19,8 @@ No model is trained on the claims. No API key, no cloud call, no GPU: 0 EUR of A
 Triage support for a claims handler on a hackathon prototype: sort claims, show why, and send doubtful ones to a person. **Not** for real claims, not for refusing a customer, not for accusing anyone of fraud (a score above 0.5 only means "a person must look", clause C-04).
 
 ## Measured performance
+**Rules engine evaluated on 56 frozen synthetic claims.** Read the four headline numbers together: decision accuracy 100%, route accuracy 94.6%, fraud F1 @0.3 88.9% (reported only; the official threshold is 0.5) and fraud recall @0.5 16.7%.
+
 Held-out: 56 claims (16 hand-labelled by a claims handler, 40 generated with fixed seeds) that were never used to write or tune a rule (`reports/metrics.json`, run once and frozen).
 
 | Metric | Held-out (56) |
@@ -33,7 +35,7 @@ Held-out: 56 claims (16 hand-labelled by a claims handler, 40 generated with fix
 | Time per claim, local CPU, without Whisper | mean 4.2 ms, p95 4.7 ms |
 | Attacks handled (12 kinds, 4 dev claims, 230 variants) | 230 of 230, no crash, no invalid citation (`reports/robustness.json`) |
 
-**Fraud, read carefully.** Of 44 scored held-out claims (12 labelled `unknown` are excluded), 12 are labelled high-risk. With the fixed score threshold 0.5 the score alone finds 2 of them (precision 1.0, recall 0.17); at 0.3 it finds all 12 with 3 false alarms (precision 0.80). The threshold was fixed before the held-out run and not changed after seeing it. What reaches a person is the route `fraud_review`, which catches 9 of 12 with 3 false alarms (precision 0.75, recall 0.75). The fraud-ring check (`reports/ring_metrics.json`) is a dev result on a history written by the rules' author, so it is not independent.
+**Fraud, read carefully.** Of 44 scored held-out claims (12 labelled `unknown` are excluded), 12 are labelled high-risk. With the fixed score threshold 0.5 the score alone finds 2 of them (precision 1.0, recall 0.17); at 0.3 it finds all 12 with 3 false alarms (precision 0.80). The threshold was fixed before the held-out run and not changed after seeing it. What reaches a person is the route `fraud_review`, which catches 9 of 12 with 3 false alarms (precision 0.75, recall 0.75). The fraud-ring check, independent set first (42 history claims written and labelled by Marwa, run once, `reports/ring_metrics_independent.json`): precision 57.1%, recall 66.7%. Dev set (200 claims, `reports/ring_metrics.json`): precision 100%, recall 100%, a history written by the rules' author, so it is not independent.
 
 Voice (dev only, 6 statements, one synthetic voice): word error rate 0.009 with "small" (0.123 with "base"); year read correctly in 5 of 6. French (2 statements): 0.293 with the language set to French; dates, amounts and sides are read in French too (D58): on what "small" heard, 4 of 6 fields right, 2 missing, none wrong. Clause retrieval against the rule-cited clauses: 0.75 recall at best (v2) on the dev claims; a dense hybrid did not beat it (D47).
 

@@ -28,19 +28,19 @@ export function storyFacts() {
   const g = D.metrics.groups.held_out_all, R = D.robustness, z = c.zones, net = c.network;
   const types = new Set(net.edges.flatMap((e) => e.types));
   return {
-    claim: c, id: DEMO, score: c.decision.fraud_score, route: c.decision.route, rule: c.rule,
+    n: g.n, claim: c, id: DEMO, score: c.decision.fraud_score, route: c.decision.route, rule: c.rule,
     sources: {
       form: { sides: z.declared.sides, amount: ev("ev-form-amount")?.attributes.amount_eur, text: ev("ev-form-description")?.attributes.description },
       photo: { sides: z.photos[0].sides, file: c.media.photos[0].file },
-      voice: { sides: z.voice.sides, quote: c.media.voice.transcript },
+      voice: { sides: z.voice.sides, quote: c.media.voice.transcript, note: c.media.voice.note },
       estimate: { sides: z.estimate.sides, amount: ev("ev-pdf-estimate-amount")?.attributes.amount_eur, zone: ev("ev-pdf-estimate-zone")?.attributes.zone },
     },
     past: net.nodes.filter((n) => !n.focus).map((n) => n.id), edges: net.edges, shared: [...types].map((t) => TYPE_NAME[t] || t),
     kpis: [
-      { value: g.decision_accuracy, fmt: pct, label: "decisions correct", note: `${g.n} held-out claims` },
-      { value: g.invalid_citation_rate, fmt: (v) => String(Math.round(v * g.n)), label: "invalid citations", note: "every cited clause exists" },
-      { value: g.latency_ms.mean, fmt: (v) => `${v.toFixed(1)} ms`, label: "per claim", note: "mean, on a laptop CPU" },
-      { value: R.handled, fmt: (v) => `${Math.round(v)}/${R.n_attacks}`, label: "attacks handled", note: "stored run, dev claims" },
+      { value: g.decision_accuracy, fmt: pct, label: "decisions correct", note: "covered, not covered, undetermined" },
+      { value: g.route_accuracy, fmt: pct, label: "routes correct", note: "automatic, review or fraud review" },
+      { value: g.fraud.thresholds["0.3"].f1, fmt: pct, label: "fraud F1 @0.3", note: "reported only; official threshold is 0.5" },
+      { value: g.fraud.thresholds["0.5"].recall, fmt: pct, label: "fraud recall @0.5", note: "the score alone misses most; routing catches more" },
     ],
   };
 }
@@ -50,7 +50,7 @@ function cardsFor(F) {
   return [
     { key: "form", title: "Claim form", head: `Hit on the ${sidesText(S.form.sides)} side`, line: S.form.amount != null ? `Declared ${money(S.form.amount)}` : "Declared by the customer" },
     { key: "photo", title: "Photo", head: `Damage at the ${sidesText(S.photo.sides)}`, line: "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default.", img: `data/${S.photo.file}` },
-    { key: "voice", title: "Voice statement", head: `Says the ${sidesText(S.voice.sides)} side`, line: `"${S.voice.quote.split(". ")[0].replace(/^On [^,]*? \d{4} /, "")}."` },
+    { key: "voice", title: "Voice statement", head: `Says the ${sidesText(S.voice.sides)} side`, line: `"${S.voice.quote.split(". ")[0].replace(/^On [^,]*? \d{4} /, "")}." ${S.voice.note}` },
     { key: "estimate", title: "Repair estimate", head: `Repair at the ${sidesText(S.estimate.sides)}`, line: `${money(S.estimate.amount)} · ${S.estimate.zone}` },
   ];
 }
@@ -75,7 +75,7 @@ export async function mountStory(root) {
   ].map(([cls, h, p]) => el("div", { class: cls }, el("h2", {}, h), el("p", {}, p)));
   const hero = el("section", { class: "s-hero", id: "hero" }, el("h1", {}, "Every decision, traced to its proof."), el("p", {}, "It reads the form, the photos, the voice and the repair quote of a car claim, then shows why it decided."));
   const hint = el("div", { class: "s-hint" }, "Scroll");   // not inside the hero: the hero is animated, and a transform would stop "fixed" from meaning the viewport
-  const end = el("section", { class: "s-end" }, el("div", { class: "s-kpis" }, kpis), el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"),
+  const end = el("section", { class: "s-end" }, el("p", { class: "s-fine s-kpi-title" }, `Rules engine evaluated on ${F.n} frozen synthetic claims`), el("div", { class: "s-kpis" }, kpis), el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"),
     el("p", { class: "s-fine" }, "Prototype with synthetic data. Every decision is a draft for a human to review."));
   const nav = el("nav", { class: "s-nav" }, el("b", {}, "VeriClaim"), el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
   const track = el("div", { class: "s-track" });

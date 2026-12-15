@@ -217,7 +217,7 @@ def test_polish_results_rows_wording_and_thumbnails():
         page.goto(f"{base}/index.html#/results")
         page.wait_for_selector(".kpis")
         text = page.inner_text("#screen")
-        for label in ("Decisions correct", "Routes correct", "Required clauses cited", "Multimodal checks and safety", "Photo contradictions caught", "Voice contradictions caught", "Attacks handled"):
+        for label in ("Decision accuracy", "Route accuracy", "Fraud F1 @0.3", "Fraud recall @0.5", "Required clauses cited", "Multimodal checks and safety", "Photo contradictions caught", "Voice contradictions caught", "Attacks handled"):
             assert label in text, label
         page.goto(f"{base}/index.html#/claim/CLM-DEMO-RING")
         page.wait_for_selector(".trail-list")
@@ -237,8 +237,8 @@ def test_results_page_shows_the_independent_ring_set_next_to_the_dev_one():
         page.goto(f"{base}/index.html#/results")
         page.wait_for_selector(".kpis")
         cards = [" ".join(t.split()) for t in page.locator(".kpi").all_inner_texts()]
-        dev = next(c for c in cards if "Dev (rule author's history)" in c)
-        independent = next(c for c in cards if "Independent (42 claims, labelled by Marwa)" in c)
+        dev = next(c for c in cards if "Dev set (rule author's history)" in c)
+        independent = next(c for c in cards if "Independent set (42 claims, labelled by Marwa)" in c)
         assert "3 of 3 rings" in dev and "precision 100.0%, recall 100.0%" in dev
         assert "2 of 3 rings" in independent and "precision 57.1%, recall 66.7%" in independent
         assert "until a separate set is tested" not in page.inner_text("#screen")
@@ -262,6 +262,7 @@ def test_letter_can_be_switched_to_french():
 
 def test_story_facts_come_from_the_exported_data_and_state_the_contradiction():
     """The landing story reads the sides from the data: form right, photo and estimate front-left, voice left."""
+    assert "read from its transcript file by default" in (WEB.parent / "scripts" / "export_web_data.py").read_text(encoding="utf-8")
     data = json.loads((WEB / "data" / "vericlaim.json").read_text(encoding="utf-8"))
     zones = next(c for c in data["claims"] if c["claim_id"] == "CLM-DEMO-RING")["zones"]
     named = lambda sides: sorted(set(sides) - {"side"})
@@ -284,7 +285,7 @@ def test_landing_story_reduced_motion_is_a_static_page_that_opens_the_app():
         page.goto(f"{base}/index.html#/")
         page.wait_for_function("window.__story && window.__story.ready")
         text = page.inner_text("#landing")
-        for expected in ("Every decision, traced to its proof.", "Hit on the right side", "Says the left side", "0.90", "230/230", "4.2 ms"):
+        for expected in ("Every decision, traced to its proof.", "Hit on the right side", "Says the left side", "0.90", "94.6%", "88.9%", "16.7%", "Rules engine evaluated on 56 frozen synthetic claims"):
             assert expected in text, expected
         assert "fraud review" in text.lower() and page.locator(".app").is_hidden()
         page.get_by_role("link", name="Open the claims desk").last.click()
@@ -306,7 +307,7 @@ def test_landing_story_animates_on_scroll_without_errors():
         assert page.locator(".s-cap h2", has_text="A score, not a verdict").evaluate("e => getComputedStyle(e.parentElement).opacity") != "0"
         page.evaluate(f"window.scrollTo(0, {height})")
         page.wait_for_timeout(1500)
-        assert "230/230" in page.inner_text(".s-kpis") and "Fraud review" not in page.inner_text(".s-end")
+        assert "16.7%" in page.inner_text(".s-kpis") and "Fraud review" not in page.inner_text(".s-end")
     _run(check, reduced=False)
 
 
@@ -457,3 +458,36 @@ def test_photo_evidence_is_labelled_honestly_everywhere():
         assert label.lower() in text.lower() and "read from the photo" not in text.lower(), rel
     card = (WEB.parent / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
     assert "Real photos: optional YOLO detector, off by default" in card
+
+
+def test_voice_evidence_is_labelled_honestly_everywhere():
+    """By default the voice text comes from statement.txt, not from the audio: the UI and the docs must say so."""
+    label = "Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29)"
+    for rel in ("web/js/claim.js", "docs/MODEL_CARD.md"):
+        assert label in (WEB.parent / rel).read_text(encoding="utf-8"), rel
+    readme = " ".join((WEB.parent / "README.md").read_text(encoding="utf-8").replace("**", "").split())
+    assert label in readme
+    assert "read from its transcript file by default" in (WEB.parent / "scripts" / "export_web_data.py").read_text(encoding="utf-8")
+    data = json.loads((WEB / "data" / "vericlaim.json").read_text(encoding="utf-8"))
+    voices = [c["media"]["voice"] for c in data["claims"] if c["media"].get("voice")]
+    assert voices and all(v["note"].startswith(label) for v in voices if v["engine"] == "transcript")
+    assert "S.voice.note" in (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
+
+
+def test_metrics_lead_with_honest_numbers_and_the_independent_ring_set():
+    """Headline = rules engine on 56 frozen synthetic claims, four numbers side by side; rings: independent set before dev."""
+    reports = WEB.parent / "reports"
+    group = json.loads((reports / "metrics.json").read_text(encoding="utf-8"))["groups"]["held_out_all"]
+    ring = json.loads((reports / "ring_metrics_independent.json").read_text(encoding="utf-8"))["claim_level"]
+    pct = lambda v: f"{v * 100:.1f}"  # noqa: E731
+    headline = [pct(group["route_accuracy"]), pct(group["fraud"]["thresholds"]["0.3"]["f1"]), pct(group["fraud"]["thresholds"]["0.5"]["recall"])]
+    rings = [pct(ring["precision"]), pct(ring["recall"])]
+    for rel in ("README.md", "docs/MODEL_CARD.md"):
+        text = (WEB.parent / rel).read_text(encoding="utf-8")
+        assert "Rules engine evaluated on 56 frozen synthetic claims" in text, rel
+        assert all(n in text for n in headline + rings), rel
+        assert text.index("Independent set") < text.index("Dev set") if rel == "README.md" else text.index("independent set first") < text.index("Dev set"), rel
+    story = (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
+    assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and 'label: "decisions correct", note: `${g.n} held-out claims`' not in story
+    results = (WEB / "js" / "results.js").read_text(encoding="utf-8")
+    assert "Rules engine evaluated on" in results and results.index("Independent set") < results.index("Dev set")

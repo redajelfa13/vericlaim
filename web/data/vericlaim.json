@@ -5728,7 +5728,8 @@
     "voice": {
      "transcript": "On 19 November 2026 I was parking and another car hit the left side of my car. The repair costs 1850 euros.",
      "engine": "transcript",
-     "file": "media/CLM-DEMO-RING/statement.wav"
+     "file": "media/CLM-DEMO-RING/statement.wav",
+     "note": "Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29)."
     }
    },
    "letter": "[Prototype, not a real insurance decision.]\n[DRAFT for human review, not sent to the customer]\n\nClaim CLM-DEMO-RING\n\nDear policyholder,\n\nWe could not reach a final decision on your claim with the documents received.\n\nReason: Some information in your file needs to be checked.\n\nContract clauses applied:\n- C-01: Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.\n- C-04 (internal review procedure)\n\nAdditional checks are needed on your file. A claims handler will contact you if more information is needed.\n\nKind regards,\nThe claims team\n\n[Prototype, not a real insurance decision.]\n",
