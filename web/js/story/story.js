@@ -32,7 +32,7 @@ export function storyFacts() {
     sources: {
       form: { sides: z.declared.sides, amount: ev("ev-form-amount")?.attributes.amount_eur, text: ev("ev-form-description")?.attributes.description },
       photo: { sides: z.photos[0].sides, file: c.media.photos[0].file },
-      voice: { sides: z.voice.sides, quote: c.media.voice.transcript },
+      voice: { sides: z.voice.sides, quote: c.media.voice.transcript, note: c.media.voice.note },
       estimate: { sides: z.estimate.sides, amount: ev("ev-pdf-estimate-amount")?.attributes.amount_eur, zone: ev("ev-pdf-estimate-zone")?.attributes.zone },
     },
     past: net.nodes.filter((n) => !n.focus).map((n) => n.id), edges: net.edges, shared: [...types].map((t) => TYPE_NAME[t] || t),
@@ -50,7 +50,7 @@ function cardsFor(F) {
   return [
     { key: "form", title: "Claim form", head: `Hit on the ${sidesText(S.form.sides)} side`, line: S.form.amount != null ? `Declared ${money(S.form.amount)}` : "Declared by the customer" },
     { key: "photo", title: "Photo", head: `Damage at the ${sidesText(S.photo.sides)}`, line: "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default.", img: `data/${S.photo.file}` },
-    { key: "voice", title: "Voice statement", head: `Says the ${sidesText(S.voice.sides)} side`, line: `"${S.voice.quote.split(". ")[0].replace(/^On [^,]*? \d{4} /, "")}."` },
+    { key: "voice", title: "Voice statement", head: `Says the ${sidesText(S.voice.sides)} side`, line: `"${S.voice.quote.split(". ")[0].replace(/^On [^,]*? \d{4} /, "")}." ${S.voice.note}` },
     { key: "estimate", title: "Repair estimate", head: `Repair at the ${sidesText(S.estimate.sides)}`, line: `${money(S.estimate.amount)} · ${S.estimate.zone}` },
   ];
 }

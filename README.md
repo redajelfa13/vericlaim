@@ -132,7 +132,8 @@ The tests run the real extractors, the arbiter and the CLI on the 4 synthetic cl
 
 ### Voice statements (optional)
 
-A claim can list a `.wav` voice statement. By default the pipeline reads the transcript text file next to it
+A claim can list a `.wav` voice statement. **Voice note: read from its transcript file by default. Whisper speech-to-text is optional
+(tested on 2 synthetic French clips, WER 0.29).** The pipeline reads the transcript text file next to the audio
 (`statement.txt`); `python -m vericlaim.cli --data data/dev-audio --all --asr whisper` transcribes the audio with
 faster-whisper (the model is downloaded once, then it runs offline on the CPU). To rebuild the audio dev set and measure
 the word error rate: `python scripts/generate_statements.py` then `python scripts/audio_wer.py`

@@ -262,6 +262,7 @@ def test_letter_can_be_switched_to_french():
 
 def test_story_facts_come_from_the_exported_data_and_state_the_contradiction():
     """The landing story reads the sides from the data: form right, photo and estimate front-left, voice left."""
+    assert "read from its transcript file by default" in (WEB.parent / "scripts" / "export_web_data.py").read_text(encoding="utf-8")
     data = json.loads((WEB / "data" / "vericlaim.json").read_text(encoding="utf-8"))
     zones = next(c for c in data["claims"] if c["claim_id"] == "CLM-DEMO-RING")["zones"]
     named = lambda sides: sorted(set(sides) - {"side"})
@@ -457,3 +458,17 @@ def test_photo_evidence_is_labelled_honestly_everywhere():
         assert label.lower() in text.lower() and "read from the photo" not in text.lower(), rel
     card = (WEB.parent / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
     assert "Real photos: optional YOLO detector, off by default" in card
+
+
+def test_voice_evidence_is_labelled_honestly_everywhere():
+    """By default the voice text comes from statement.txt, not from the audio: the UI and the docs must say so."""
+    label = "Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29)"
+    for rel in ("web/js/claim.js", "docs/MODEL_CARD.md"):
+        assert label in (WEB.parent / rel).read_text(encoding="utf-8"), rel
+    readme = " ".join((WEB.parent / "README.md").read_text(encoding="utf-8").replace("**", "").split())
+    assert label in readme
+    assert "read from its transcript file by default" in (WEB.parent / "scripts" / "export_web_data.py").read_text(encoding="utf-8")
+    data = json.loads((WEB / "data" / "vericlaim.json").read_text(encoding="utf-8"))
+    voices = [c["media"]["voice"] for c in data["claims"] if c["media"].get("voice")]
+    assert voices and all(v["note"].startswith(label) for v in voices if v["engine"] == "transcript")
+    assert "S.voice.note" in (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")

@@ -51,6 +51,8 @@ function verdict(c, sources) {
   return `Needs a person: the evidence is not enough for an automatic decision.`;
 }
 /* The audio is fetched as a blob so its length shows whatever the static server (plain http.server has no byte ranges). */
+const VOICE_NOTE = "Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29).";
+function voiceNote(v) { return h("p", { class: "muted voice-note" }, (v && v.note) || VOICE_NOTE); }
 function voice(file) {
   const audio = h("audio", { controls: true, preload: "metadata", "aria-label": "Voice statement" });
   fetch(`data/${file}`).then((r) => r.blob()).then((b) => { audio.src = URL.createObjectURL(b); }).catch(() => { audio.src = `data/${file}`; });
@@ -103,7 +105,7 @@ export async function renderClaim(root, c) {
     const lines = src && src.found ? [...(src.context || []).filter((l) => l.line_no < src.line_no), { line_no: src.line_no, text: src.text, hit: true }, ...(src.context || []).filter((l) => l.line_no > src.line_no)] : [];
     const quote = h("div", { class: "quote" }, src && src.thumbnail ? h("img", { class: "thumb", src: `data/${src.thumbnail}`, alt: "Photo of the damage", width: 240, height: 180 }) : null,
       h("div", { class: "code" }, lines.length ? lines.map((l) => h("div", { class: l.hit ? "ln hit" : "ln" }, h("span", { class: "no" }, l.line_no ?? ""), h("span", {}, l.text))) : h("div", { class: "ln hit" }, h("span", { class: "no" }), h("span", {}, src && src.text ? src.text : "No source line."))),
-      ev && ev.source_type === "audio" ? voice(c.media.voice.file) : null);
+      ev && ev.source_type === "audio" ? h("div", {}, voice(c.media.voice.file), voiceNote(c.media.voice)) : null);
     const row = h("li", { class: "trail-row", "data-kind": kindOf(id) || (clause ? "clause" : "other") },
       h("button", { type: "button", class: "trail-main", "aria-expanded": "false", onclick: () => select(id) },
         h("span", { class: "mono id" }, id), h("span", { class: "claim-text" }, plain(clause ? (src && src.text ? src.text.replace(/^## /, "") : id) : ev ? ev.claim : id)), h("span", { class: "mono where" }, where)),
@@ -126,7 +128,7 @@ export async function renderClaim(root, c) {
   const m = c.media, net = c.network;
   const material = h("section", { class: "sec" }, h("h2", {}, "Documents"),
     m.photos.length ? h("div", { class: "doc" }, h("img", { class: "thumb big", src: `data/${m.photos[0].file}`, alt: "Photo of the damage", width: 320, height: 240 }), h("p", { class: "muted" }, plain(m.photos[0].caption.replace(/^ev-[a-z-]+:\s*/, ""))), h("p", { class: "muted photo-note" }, "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default.")) : null,
-    m.voice ? h("div", { class: "doc voice-doc" }, h("p", { class: "doc-title" }, "Voice statement"), voice(m.voice.file), h("blockquote", {}, m.voice.transcript)) : null,
+    m.voice ? h("div", { class: "doc voice-doc" }, h("p", { class: "doc-title" }, "Voice statement"), voice(m.voice.file), voiceNote(m.voice), h("blockquote", {}, m.voice.transcript)) : null,
     net && net.nodes.length > 1 ? h("div", { class: "doc" }, h("p", { class: "doc-title" }, `Linked to ${net.nodes.length - 1} past claims`), h("p", { class: "muted" }, "They share a bank account and a phone with this claim. A link is an indicator, not proof."),
       h("p", { class: "mono ids-line" }, net.nodes.filter((n) => !n.focus).map((n) => n.id).join("  "))) : null);
   const A = DATA.audit, short = (x) => `${x.slice(0, 10)}…${x.slice(-6)}`;
