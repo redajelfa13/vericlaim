@@ -5,7 +5,7 @@
 | Set | Folder | Size | Made by | Used for |
 | --- | --- | --- | --- | --- |
 | Dev claims | `data/synthetic-dataset/` | 4 claims, 5 contract clauses, policies | AXA starter pack, extended by us | Building the rules (labels visible); not independent |
-| Held-out, hand-labelled | `data/eval/claims.json` | 16 claims | Written by hand, labelled by a claims handler (D31) | Final evaluation, run once |
+| Held-out, hand-labelled | `data/eval/claims.json` | 16 claims | Written by hand, labelled by the team (Marwa Hanini), not by a claims handler (D31) | Final evaluation, run once |
 | Held-out, generated | `data/eval/generated/` (built by `scripts/generate_claims.py`) | 40 claims, fixed seeds | Generator written before the run | Final evaluation, run once |
 | Claim history | `data/history/` | 200 past claims, 3 planted rings and several kinds of decoys (couples, households, garages) | `scripts/generate_history.py` (pseudonymised identifiers) | Fraud-ring check (D44); dev numbers only |
 | Ring demo | `data/demo-ring/` | 1 claim linked to 3 past claims | Written by us | The story of the demo |
@@ -17,7 +17,7 @@
 Folders not committed: `data/vehide/` (a public damage dataset, only a README), downloaded models (Whisper, e5) in the Hugging Face cache.
 
 ## Collection and labels
-Everything is generated or typed by the team. Labels (`decision`, `route`, `fraud_risk`: `low`, `high`, `unknown`, required clauses) come from the starter pack or from a claims handler (hand-labelled set), and generated claims carry the label of the scenario that made them. 12 of the 56 held-out claims have an `unknown` fraud label and are excluded from the fraud metrics.
+Everything is generated or typed by the team. Labels (`decision`, `route`, `fraud_risk`: `low`, `high`, `unknown`, required clauses) come from the starter pack (dev) or were labelled by the team (Marwa Hanini), not by a claims handler or insurance expert (hand-labelled set), and generated claims carry the label of the scenario that made them. 12 of the 56 held-out claims have an `unknown` fraud label and are excluded from the fraud metrics.
 
 ## Known issues
 - Dev and held-out sets are small (4, 16, 40), so a difference of one claim moves a percentage a lot.

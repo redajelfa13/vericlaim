@@ -21,7 +21,7 @@ Triage support for a claims handler on a hackathon prototype: sort claims, show 
 ## Measured performance
 **Rules engine evaluated on 56 frozen synthetic claims.** Read the four headline numbers together: decision accuracy 100%, route accuracy 94.6%, fraud F1 @0.3 88.9% (reported only; the official threshold is 0.5) and fraud recall @0.5 16.7%.
 
-Held-out: 56 claims (16 hand-labelled by a claims handler, 40 generated with fixed seeds) that were never used to write or tune a rule (`reports/metrics.json`, run once and frozen).
+Held-out: 56 claims (16 hand-written and labelled by the team (Marwa Hanini), 40 generated with fixed seeds) that were never used to write or tune a rule (`reports/metrics.json`, run once and frozen).
 
 | Metric | Held-out (56) |
 | --- | --- |
