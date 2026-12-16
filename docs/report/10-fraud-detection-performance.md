@@ -81,27 +81,27 @@ The held-out labels are the team's view (Marwa Hanini), not a claims handler's, 
 marked in the `notes` field:
 
 - **False positives expected:** photo-side conflicts (`CLM-EVAL-009` and 2 generated claims). The form and the
-  estimate agree on one side, only the photo shows the other; a handler first asks for the right photo (label
+  estimate agree on one side, only the photo shows the other; a careful handler would first ask for the right photo (label
   `low`), the rules add 0.4 and route to fraud review.
 - **False negatives expected:** an incident outside the policy period with a contradicting estimate
-  (`CLM-EVAL-003` and 2 generated claims). A handler sees two red flags (label `high`); the rules see one 0.4
+  (`CLM-EVAL-003` and 2 generated claims). A careful handler would see two red flags (label `high`); the rules see one 0.4
   signal, below the 0.5 threshold.
 - **Fraud label mismatch expected:** voice statements giving another date (`CLM-EVAL-010` and 2 generated claims).
-  The rules cite `C-03` (evidence to be completed) and so report the fraud label `unknown`; a handler has all the
-  documents and sees no fraud sign (label `low`). This does not change P/R/F1 (the label `low` is scored), only
+  The rules cite `C-03` (evidence to be completed) and so report the fraud label `unknown`; a careful handler with all the
+  documents would see no fraud sign (label `low`). This does not change P/R/F1 (the label `low` is scored), only
   the fraud-label accuracy.
 
 **What happened in the run.** Before the run, 9 of the 56 held-out claims were given a written note saying
 that the rules would probably disagree with the team's label, and how (3 groups of 3, listed above). All 9
 disagreed exactly as predicted. On the other 47 claims, the system's fraud label matches the team's.
-- **Photo-side conflicts** (`CLM-EVAL-009`, `CLM-GEN-004`, `CLM-GEN-023`, handler label `low`): score 0.4, sent to
+- **Photo-side conflicts** (`CLM-EVAL-009`, `CLM-GEN-004`, `CLM-GEN-023`, team label `low`): score 0.4, sent to
   `fraud_review` instead of `human_review`. These are the only 3 route errors in the held-out set (section 11).
   They are also the 3 claims wrongly sent to fraud review, and the 3 false alarms if the threshold were 0.3. At the
   official 0.5 they are not flagged.
-- **Outside the policy period with a contradicting estimate** (`CLM-EVAL-003`, `CLM-GEN-005`, `CLM-GEN-018`, handler
+- **Outside the policy period with a contradicting estimate** (`CLM-EVAL-003`, `CLM-GEN-005`, `CLM-GEN-018`, team
   label `high`): score 0.4, sent to `human_review` as labelled, so a person sees them, but neither the score nor the
   route marks them as possible fraud.
-- **Voice statement with another date** (`CLM-EVAL-010`, `CLM-GEN-027`, `CLM-GEN-031`, handler label `low`): sent to
+- **Voice statement with another date** (`CLM-EVAL-010`, `CLM-GEN-027`, `CLM-GEN-031`, team label `low`): sent to
   `human_review` as labelled, score 0.0. The system's fraud label is `unknown` instead of `low`, which does not
   change precision, recall or F1.
 
