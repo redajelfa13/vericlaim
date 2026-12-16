@@ -1,5 +1,7 @@
-"""Vehicle sides and zones named in free text (French or English), shared by vision and consistency.
+"""Vehicle sides and zones named in free text, shared by vision, voice and consistency.
 
+Languages: French, English, Darija in Latin script (lisr, limn, 9ddam, lour and their spellings) and Arabic
+(written below as escapes, see `ARABIC_WORDS`, D62).
 `sides_in("portiere avant gauche")` -> {"front", "left"}. Two axes are compared across modalities:
 lateral (left / right) and longitudinal (front / rear). `side` means "a lateral impact, side not stated"
 and is compatible with left and right. Only whole words are matched, accents are ignored.
@@ -11,18 +13,29 @@ import unicodedata
 
 LATERAL = frozenset({"left", "right"})
 LONGITUDINAL = frozenset({"front", "rear"})
+# Arabic words as escapes, so the source never depends on how an editor shows right-to-left text (D62)
+ARABIC_WORDS = {
+    "left": "\u0627\u0644\u064a\u0633\u0627\u0631",   # alif lam ya sin alif ra
+    "right": "\u0627\u0644\u064a\u0645\u064a\u0646",  # alif lam ya mim ya nun
+    "front": "\u0627\u0644\u0642\u062f\u0627\u0645",  # alif lam qaf dal alif mim
+    "rear": "\u0627\u0644\u0644\u0648\u0631",         # alif lam lam waw ra
+    "dirham": "\u062f\u0631\u0647\u0645",             # dal ra ha mim
+    "machi": "\u0645\u0627\u0634\u064a",              # mim alif shin ya ("not", Darija)
+    "ma": "\u0645\u0627",                             # mim alif ("not")
+}
 _WORDS = {
-    "left": ("gauche", "left"),
-    "right": ("droite", "droit", "right"),
-    "front": ("avant", "front"),
-    "rear": ("arriere", "rear"),
+    "left": ("gauche", "left", "lisr", "lisser", "l'isar", "lysar", ARABIC_WORDS["left"]),
+    "right": ("droite", "droit", "right", "limn", "limen", "l'imin", ARABIC_WORDS["right"]),
+    "front": ("avant", "front", "9ddam", "qddam", "gddam", ARABIC_WORDS["front"]),
+    "rear": ("arriere", "rear", "lour", "lor", "l'lour", ARABIC_WORDS["rear"]),
     "side": ("lateral", "laterale", "cote", "side"),
 }
-_PATTERNS = {side: re.compile(r"\b(?:" + "|".join(words) + r")\b") for side, words in _WORDS.items()}
+_PATTERNS = {side: re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b") for side, words in _WORDS.items()}
 
 
 def _plain(text: str) -> str:
-    return "".join(c for c in unicodedata.normalize("NFKD", text.lower()) if not unicodedata.combining(c))
+    text = text.lower().replace("\u2019", "'").replace("\u2018", "'")  # typographic apostrophes read as plain ones
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
 
 
 def sides_in(text: object) -> frozenset[str]:
