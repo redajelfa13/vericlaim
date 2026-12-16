@@ -11,7 +11,7 @@ this section).
 | Synthetic pack (dev) | `data/synthetic-dataset/` | 4 (`CLM-SYN-001` to `004`) | Starter project (AXA) | `expected-results.json`, visible | Writing and testing the rules (design set) |
 | Sample claim | `data/sample-claim/` | 1 (`CLM-DEMO-001` in the portal) | Starter project (AXA) | Expected EvidenceStore only | Demo of an incomplete claim; its 3 SVG drawings are reused by the dev claims |
 | Dev voice set | `data/dev-audio/` | 6 (the 4 dev claims + `CLM-AUD-005`, `006`) | Our script `scripts/generate_statements.py` | Same as dev + the spoken text | Voice extractor and its word error rate (D42) |
-| Held-out, hand-labelled | `data/eval/` | 16 (`CLM-EVAL-001` to `016`) | Written by hand, one scenario per claim | Labelled by the team (Marwa Hanini) | Final results only |
+| Held-out, hand-labelled | `data/eval/` | 16 (`CLM-EVAL-001` to `016`) | Written by hand, one scenario per claim | Labelled by the team (Reda Jelfa, Marwa Hanini) | Final results only |
 | Held-out, generated | `data/eval/generated/` | 40 (`CLM-GEN-001` to `040`) | Our script `scripts/generate_claims.py`, seed 42 | Known by construction | Final results only |
 | Attack benchmark | temporary folder, never saved in `data/` | 230 | `scripts/attack.py`, seed 42, from the 4 dev claims | Expected safe behaviour, from the claim facts | Robustness (section 7) |
 
@@ -39,7 +39,7 @@ voice-versus-form check. It is a dev set: one synthetic voice, short sentences.
 consistency, fraud and arbiter rules, and never seen by the rules author before the rules were final. Frozen with
 SHA-256 hashes before the pipeline was ever run on it (section 7).
 
-- *16 hand-labelled claims*: one scenario each, labelled one by one by the team (Marwa Hanini), aiming at what a careful claims handler would decide.
+- *16 hand-labelled claims*: one scenario each, labelled one by one by the team (Reda Jelfa, Marwa Hanini), aiming at what a careful claims handler would decide.
   Scenarios: missing estimate; incident outside the policy period with a consistent estimate, then with a
   contradicting estimate; estimate dated before the incident; empty estimate; PDF estimate without text;
   honest text-PDF estimate; unknown policy; photo showing the other side; voice statement giving another date;

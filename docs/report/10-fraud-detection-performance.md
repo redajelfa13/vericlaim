@@ -77,7 +77,7 @@ because rule 4 sends a claim to fraud review when the consistency check finds a 
 
 ## Errors expected by construction (written into the labels before any run)
 
-The held-out labels are the team's view (Marwa Hanini), not a claims handler's, so some disagreements with the rules are known in advance and
+The held-out labels are the team's view (Reda Jelfa, Marwa Hanini), not a claims handler's, so some disagreements with the rules are known in advance and
 marked in the `notes` field:
 
 - **False positives expected:** photo-side conflicts (`CLM-EVAL-009` and 2 generated claims). The form and the
