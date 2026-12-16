@@ -42,3 +42,9 @@ def test_a_changed_file_stops_the_evaluation(tmp_path):
 def test_the_saved_report_is_for_the_committed_set():
     report = json.loads((ROOT / "reports" / "eval_v2.json").read_text(encoding="utf-8"))
     assert report["manifest_sha256"] == _module().check_frozen() and report["n_claims"] == 125
+
+
+def test_the_evaluation_runs_on_five_claims():
+    module = _module()
+    result = module.score(module.rules_rows(module.load()[:5]))
+    assert result["decision"]["n"] == result["route"]["n"] == 5 and result["latency_ms"]["max"] > 0

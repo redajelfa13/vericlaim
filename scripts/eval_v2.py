@@ -54,6 +54,8 @@ def wilson(correct: int, n: int) -> list[float]:
 
 def accuracy(rows: list[dict[str, Any]], key: str, expected: str) -> dict[str, Any]:
     correct = sum(1 for r in rows if r[key] == r["expected"][expected])
+    if not rows:
+        return {"correct": 0, "n": 0, "accuracy": None, "ci95": None}
     return {"correct": correct, "n": len(rows), "accuracy": round(correct / len(rows), 4),
             "ci95": wilson(correct, len(rows))}
 
@@ -82,9 +84,9 @@ def score(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def save(system: str, result: dict[str, Any], manifest_sha256: str) -> None:
-    """Write one system's result into reports/eval_v2.json, keeping the others."""
-    report = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.is_file() else {}
+def save(system: str, result: dict[str, Any], manifest_sha256: str, path: Path = REPORT) -> None:
+    """Write one system's result into the report at `path`, keeping the other systems already there."""
+    report = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     if report.get("manifest_sha256") != manifest_sha256:
         report = {}
     labels = [item["label"] for item in load()]
@@ -93,7 +95,7 @@ def save(system: str, result: dict[str, Any], manifest_sha256: str) -> None:
     report.update({"set": "data/val_v2", "manifest_sha256": manifest_sha256, "n_claims": len(labels),
                    "majority_class_accuracy": {k: round(v, 4) for k, v in majority.items()}})
     report.setdefault("systems", {})[system] = result
-    REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def rules_rows(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
