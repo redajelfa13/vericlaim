@@ -1,0 +1,1830 @@
+[
+  {
+    "claim_id": "CLM-V2-001",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-09-02",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with te rear right oodr."
+    },
+    "estimated_amount_eur": 1584,
+    "attachments": [
+      "claims/CLM-V2-001/photo.svg",
+      "claims/CLM-V2-001/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-002",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-03-04",
+      "type": "collision",
+      "description": "Petit crash hier soir, the rear left door needs repair svp."
+    },
+    "estimated_amount_eur": 2403,
+    "attachments": [
+      "claims/CLM-V2-002/photo.svg",
+      "claims/CLM-V2-002/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-003",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-06-28",
+      "type": "collision",
+      "description": "Delivery van backed into me, the front left door is dented."
+    },
+    "estimated_amount_eur": 5691,
+    "attachments": [
+      "claims/CLM-V2-003/photo.svg",
+      "claims/CLM-V2-003/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-004",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-01",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (pare-chocs arriere)."
+    },
+    "estimated_amount_eur": 11051,
+    "attachments": [
+      "claims/CLM-V2-004/photo.svg",
+      "claims/CLM-V2-004/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-005",
+    "policy_id": "POL-V2-989",
+    "incident": {
+      "date": "2026-06-28",
+      "type": "collision",
+      "description": "Retrouve la voiture cabossee au marche, c'est la portiere avant gauche."
+    },
+    "estimated_amount_eur": 3794,
+    "attachments": [
+      "claims/CLM-V2-005/photo.svg",
+      "claims/CLM-V2-005/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-006",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-09-09",
+      "description": "Petit crash hier soir, the rear right door needs repair svp."
+    },
+    "estimated_amount_eur": 2339,
+    "attachments": [
+      "claims/CLM-V2-006/photo.svg",
+      "claims/CLM-V2-006/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-007",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-05-13",
+      "type": "collision",
+      "description": "En sortant du garage j'ai touche un ptoeau : prae-chocs avnt enfoncee."
+    },
+    "estimated_amount_eur": 5736,
+    "attachments": [
+      "claims/CLM-V2-007/photo.svg",
+      "claims/CLM-V2-007/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-008",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-10-29",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, portiere avant droite abimee."
+    },
+    "estimated_amount_eur": 4041,
+    "attachments": [
+      "claims/CLM-V2-008/photo.svg",
+      "claims/CLM-V2-008/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-009",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-01-21",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, aile avant gauche abimee."
+    },
+    "estimated_amount_eur": 1290,
+    "attachments": [
+      "claims/CLM-V2-009/photo.svg",
+      "claims/CLM-V2-009/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-010",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-07-28",
+      "description": "Low speed bump in traffic; front left door cracked."
+    },
+    "estimated_amount_eur": 2827,
+    "attachments": [
+      "claims/CLM-V2-010/photo.svg",
+      "claims/CLM-V2-010/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-011",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2025-11-22",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the rear right door."
+    },
+    "estimated_amount_eur": 758,
+    "attachments": [
+      "claims/CLM-V2-011/photo.svg",
+      "claims/CLM-V2-011/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-012",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-09-17",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creeau, rear right dor / portiere arriere droite."
+    },
+    "estimated_amount_eur": 3201,
+    "attachments": [
+      "claims/CLM-V2-012/photo.svg",
+      "claims/CLM-V2-012/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-013",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-10-24",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lache sur l'autoroute, aucun choc."
+    },
+    "estimated_amount_eur": 4162,
+    "attachments": [
+      "claims/CLM-V2-013/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-014",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-09-27",
+      "type": "collision",
+      "description": "En sortant du garage j'ai touche un poteau : portiere arriere droite enfoncee."
+    },
+    "estimated_amount_eur": 3300,
+    "attachments": [
+      "claims/CLM-V2-014/photo.svg",
+      "claims/CLM-V2-014/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-015",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-03-26",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, portiere avant gauche abimee."
+    },
+    "estimated_amount_eur": 4623,
+    "attachments": [
+      "claims/CLM-V2-015/photo.svg",
+      "claims/CLM-V2-015/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-016",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-11-06",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the front right wing."
+    },
+    "estimated_amount_eur": 2958,
+    "attachments": [
+      "claims/CLM-V2-016/photo.svg",
+      "claims/CLM-V2-016/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-017",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-09",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au rond-point, degats sur portiere avant droite."
+    },
+    "estimated_amount_eur": 6471,
+    "attachments": [
+      "claims/CLM-V2-017/photo.svg",
+      "claims/CLM-V2-017/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-018",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-06-23",
+      "type": "collision",
+      "description": "Petit crash hier sor, teh rear bumper needs repair svp."
+    },
+    "estimated_amount_eur": 3913,
+    "attachments": [
+      "claims/CLM-V2-018/photo.svg",
+      "claims/CLM-V2-018/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-019",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-05-19",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the front bumper."
+    },
+    "estimated_amount_eur": 4061,
+    "attachments": [
+      "claims/CLM-V2-019/photo.svg",
+      "claims/CLM-V2-019/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-020",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-09-12",
+      "type": "collision",
+      "description": "Found the car scratched n the office paring, front eft door."
+    },
+    "attachments": [
+      "claims/CLM-V2-020/photo.svg",
+      "claims/CLM-V2-020/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-021",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-05-14",
+      "type": "collision",
+      "description": "Found the car cratched in the office parking, rear left door."
+    },
+    "estimated_amount_eur": 18561,
+    "attachments": [
+      "claims/CLM-V2-021/photo.svg",
+      "claims/CLM-V2-021/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-022",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-04-18",
+      "description": "Found the cr scratched in the office parkig, front left odor."
+    },
+    "estimated_amount_eur": 764,
+    "attachments": [
+      "claims/CLM-V2-022/photo.svg",
+      "claims/CLM-V2-022/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-023",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-10-23",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lache sur l'autoroute, aucun choc."
+    },
+    "estimated_amount_eur": 3878,
+    "attachments": [
+      "claims/CLM-V2-023/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-024",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-07-14",
+      "type": "collision",
+      "description": "En sortant du garage j'i touche un poteau : pare-chocs arriere enfnece."
+    },
+    "estimated_amount_eur": 4389,
+    "attachments": [
+      "claims/CLM-V2-024/photo.svg",
+      "claims/CLM-V2-024/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-025",
+    "policy_id": "POL-V2-942",
+    "incident": {
+      "date": "2026-06-26",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au rond-point, degats sur portiere arriere gauche."
+    },
+    "estimated_amount_eur": 4809,
+    "attachments": [
+      "claims/CLM-V2-025/photo.svg",
+      "claims/CLM-V2-025/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-026",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": "Quelqu'un m'a accrcohe au rond-point, degats sur aile avant droite."
+    },
+    "estimated_amount_eur": 6244,
+    "attachments": [
+      "claims/CLM-V2-026/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-027",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-03-11",
+      "type": "collision",
+      "description": "Accrochage sur e boulevard e matin, portiere avant roite abimee."
+    },
+    "estimated_amount_eur": 4012,
+    "attachments": [
+      "claims/CLM-V2-027/photo.svg",
+      "claims/CLM-V2-027/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-028",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-03-13",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (pare-chocs arriere)."
+    },
+    "estimated_amount_eur": 5316,
+    "attachments": [
+      "claims/CLM-V2-028/photo.svg",
+      "claims/CLM-V2-028/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-029",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-06-19",
+      "type": "collision",
+      "description": "Retrouve la voiture cabossee au marche, c'est la pare-chocs avant."
+    },
+    "estimated_amount_eur": 3781,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-030",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Low speed bump in traffic; ear rigt door crackd."
+    },
+    "attachments": [
+      "claims/CLM-V2-030/photo.svg",
+      "claims/CLM-V2-030/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-031",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-10-29",
+      "type": "collision",
+      "description": "Un camion ed livraison a recule ans ma voiture (pare-chocs avnt)."
+    },
+    "estimated_amount_eur": 1712,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-032",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-02-01",
+      "type": "collision",
+      "description": "Retruove la voiture caossee au marche, c'est la pare-chos arriere."
+    },
+    "estimated_amount_eur": 6589,
+    "attachments": [
+      "claims/CLM-V2-032/photo.svg",
+      "claims/CLM-V2-032/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-033",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-11-13",
+      "description": "Un camion de livraison a recule dans ma voiture (aile avant droite)."
+    },
+    "estimated_amount_eur": 1358,
+    "attachments": [
+      "claims/CLM-V2-033/photo.svg",
+      "claims/CLM-V2-033/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-034",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-10-21",
+      "type": "collision",
+      "description": "I misjudged the gate and iht it with the rear right door."
+    },
+    "estimated_amount_eur": 3776,
+    "attachments": [
+      "claims/CLM-V2-034/photo.svg",
+      "claims/CLM-V2-034/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-035",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-10-02",
+      "type": "collision",
+      "description": "Found the car scratched in the office parking, front right door."
+    },
+    "estimated_amount_eur": 4666,
+    "attachments": [
+      "claims/CLM-V2-035/photo.svg",
+      "claims/CLM-V2-035/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-036",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-09-11",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creneau, front bumper / pare-chocs avant."
+    },
+    "estimated_amount_eur": 5264,
+    "attachments": [
+      "claims/CLM-V2-036/photo.svg",
+      "claims/CLM-V2-036/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-037",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-04-29",
+      "type": "collision",
+      "description": "Un scooter m'a percte, big ednt on the front left wing."
+    },
+    "estimated_amount_eur": 806,
+    "attachments": [
+      "claims/CLM-V2-037/photo.svg",
+      "claims/CLM-V2-037/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-038",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-19",
+      "type": "mechanical_failure",
+      "description": "Embrayage casse dans une coet, no collision at al."
+    },
+    "estimated_amount_eur": 2425,
+    "attachments": [
+      "claims/CLM-V2-038/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-039",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-09-18",
+      "type": "collision",
+      "description": "Hti a pillar ne faisant un creneau, rear right door / portiere arriere droite."
+    },
+    "estimated_amount_eur": 5409,
+    "attachments": [
+      "claims/CLM-V2-039/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-040",
+    "policy_id": "POL-V2-966",
+    "incident": {
+      "date": "2026-09-11",
+      "type": "collision",
+      "description": "Accrochage at the parking, portiere avant droite is damaged, the other driver left."
+    },
+    "estimated_amount_eur": 937,
+    "attachments": [
+      "claims/CLM-V2-040/photo.svg",
+      "claims/CLM-V2-040/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-041",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-07-18",
+      "type": "collision",
+      "description": "Low speed bump in trffic; rera right door cracked."
+    },
+    "estimated_amount_eur": 3749,
+    "attachments": [
+      "claims/CLM-V2-041/photo.svg",
+      "claims/CLM-V2-041/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-042",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-04-19",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (pare-chocs avant)."
+    },
+    "estimated_amount_eur": 1011,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-043",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-06-09",
+      "type": "collision",
+      "description": "Un scooter m'a percute, big dent on the front bumper."
+    },
+    "estimated_amount_eur": 3442,
+    "attachments": [
+      "claims/CLM-V2-043/photo.svg",
+      "claims/CLM-V2-043/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-044",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-07-05",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 4728,
+    "attachments": [
+      "claims/CLM-V2-044/photo.svg",
+      "claims/CLM-V2-044/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-045",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-15",
+      "type": "collision",
+      "description": "Accrochage sur el bolevard ce matin, potiere avant gauche abimee."
+    },
+    "estimated_amount_eur": 4351,
+    "attachments": [
+      "claims/CLM-V2-045/photo.svg",
+      "claims/CLM-V2-045/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-046",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-05-31",
+      "type": "collision",
+      "description": "Low speed bump in traffic; front bumper crcked."
+    },
+    "attachments": [
+      "claims/CLM-V2-046/photo.svg",
+      "claims/CLM-V2-046/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-047",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-01-22",
+      "type": "collision",
+      "description": "Un camion de livraison a ecule dans ma voiture (prtiere arriere gauche)."
+    },
+    "estimated_amount_eur": 4278,
+    "attachments": [
+      "claims/CLM-V2-047/photo.svg",
+      "claims/CLM-V2-047/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-048",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-07-26",
+      "type": "collision",
+      "description": "Delivery van backed into me, the rear bumper is dented."
+    },
+    "estimated_amount_eur": 3215,
+    "attachments": [
+      "claims/CLM-V2-048/photo.svg",
+      "claims/CLM-V2-048/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-049",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-25",
+      "type": "collision",
+      "description": "Petit crahs hier soir, the rear left door needs repair svp."
+    },
+    "attachments": [
+      "claims/CLM-V2-049/photo.svg",
+      "claims/CLM-V2-049/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-050",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-07",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 3786,
+    "attachments": [
+      "claims/CLM-V2-050/photo.svg",
+      "claims/CLM-V2-050/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-051",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-07-20",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lace usr l'autoroute, acun choc."
+    },
+    "estimated_amount_eur": 6336,
+    "attachments": [
+      "claims/CLM-V2-051/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-052",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-04-28",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the front left wing."
+    },
+    "estimated_amount_eur": 5760,
+    "attachments": [
+      "claims/CLM-V2-052/photo.svg",
+      "claims/CLM-V2-052/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-053",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-05-28",
+      "type": "mechanical_failure",
+      "description": "Embrayage casse dans une cote, no collision at all."
+    },
+    "estimated_amount_eur": 6573,
+    "attachments": [
+      "claims/CLM-V2-053/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-054",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-07-25",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au rond-point, degats sur pare-chocs avant."
+    },
+    "estimated_amount_eur": 5970,
+    "attachments": [
+      "claims/CLM-V2-054/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-055",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-08-30",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the rear right door."
+    },
+    "estimated_amount_eur": 1755,
+    "attachments": [
+      "claims/CLM-V2-055/photo.svg",
+      "claims/CLM-V2-055/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-056",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-08-16",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the rear left door."
+    },
+    "estimated_amount_eur": 2039,
+    "attachments": [
+      "claims/CLM-V2-056/photo.svg",
+      "claims/CLM-V2-056/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-057",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-03-26",
+      "type": "collision",
+      "description": "Un scooter m'a percute, big dent on the frnot left door."
+    },
+    "estimated_amount_eur": 3394,
+    "attachments": [
+      "claims/CLM-V2-057/photo.svg",
+      "claims/CLM-V2-057/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-058",
+    "policy_id": "POL-V2-945",
+    "incident": {
+      "date": "2026-09-23",
+      "type": "collision",
+      "description": "Petit crash hier soir, the front right door needs repair svp."
+    },
+    "estimated_amount_eur": 5059,
+    "attachments": [
+      "claims/CLM-V2-058/photo.svg",
+      "claims/CLM-V2-058/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-059",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-07-21",
+      "type": "collision",
+      "description": "Accrochage sur le bouleavrd ce matin, pare-chocs arriere abimee."
+    },
+    "estimated_amount_eur": 3761,
+    "attachments": [
+      "claims/CLM-V2-059/photo.svg",
+      "claims/CLM-V2-059/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-060",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-14",
+      "type": "collision",
+      "description": "Petit crash hier soir, the front left door needs repair svp."
+    },
+    "estimated_amount_eur": 5570,
+    "attachments": [
+      "claims/CLM-V2-060/photo.svg",
+      "claims/CLM-V2-060/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-061",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-07-31",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au rond-point, degats sur pare-chocs avant."
+    },
+    "estimated_amount_eur": 3503,
+    "attachments": [
+      "claims/CLM-V2-061/photo.svg",
+      "claims/CLM-V2-061/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-062",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-25",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, pare-chocs avat abimee."
+    },
+    "estimated_amount_eur": 6036,
+    "attachments": [
+      "claims/CLM-V2-062/photo.svg",
+      "claims/CLM-V2-062/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-063",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-12",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 2800,
+    "attachments": [
+      "claims/CLM-V2-063/photo.svg",
+      "claims/CLM-V2-063/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-064",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-03-20",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the front bumper."
+    },
+    "estimated_amount_eur": 3022,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-065",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-01-27",
+      "type": "mechanical_failure",
+      "description": "Le moteur a ache sur l'autoroute, auun choc."
+    },
+    "estimated_amount_eur": 5388,
+    "attachments": [
+      "claims/CLM-V2-065/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-066",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-25",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (portiere arriere gauche)."
+    },
+    "attachments": [
+      "claims/CLM-V2-066/photo.svg",
+      "claims/CLM-V2-066/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-067",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-09-09",
+      "type": "collision",
+      "description": "Accroacge sur le boulevard ce matin, portiree avant droite abimee."
+    },
+    "estimated_amount_eur": 6416,
+    "attachments": [
+      "claims/CLM-V2-067/photo.svg",
+      "claims/CLM-V2-067/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-068",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Retrouve la voiture cabossee au marche, c'est la portiere avant gauche."
+    },
+    "estimated_amount_eur": 2736,
+    "attachments": [
+      "claims/CLM-V2-068/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-069",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-08",
+      "type": "collision",
+      "description": "Retrouve la voiture cabossee au marche, c'est la portiere avant gauche."
+    },
+    "estimated_amount_eur": 6516,
+    "attachments": [
+      "claims/CLM-V2-069/photo.svg",
+      "claims/CLM-V2-069/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-070",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-05-06",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, portiere arriere droite abimee."
+    },
+    "estimated_amount_eur": 6135,
+    "attachments": [
+      "claims/CLM-V2-070/photo.svg",
+      "claims/CLM-V2-070/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-071",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-13",
+      "type": "collision",
+      "description": "Found the car scratched in the office parking, front right door."
+    },
+    "estimated_amount_eur": 1789,
+    "attachments": [
+      "claims/CLM-V2-071/photo.svg",
+      "claims/CLM-V2-071/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-072",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-10-19",
+      "type": "mechanical_failure",
+      "description": "Battery and alternator died ovenright, pas d'accident."
+    },
+    "estimated_amount_eur": 1931,
+    "attachments": [
+      "claims/CLM-V2-072/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-073",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-09-17",
+      "type": "collision",
+      "description": "Delivery van backed into me, the front right door is dented."
+    },
+    "estimated_amount_eur": 7720,
+    "attachments": [
+      "claims/CLM-V2-073/photo.svg",
+      "claims/CLM-V2-073/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-074",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-05-05",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lache sur l'autoroute, aucun choc."
+    },
+    "estimated_amount_eur": 4501,
+    "attachments": [
+      "claims/CLM-V2-074/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-075",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-01-22",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creneau, front right door / portiere avant droite."
+    },
+    "estimated_amount_eur": 5997,
+    "attachments": [
+      "claims/CLM-V2-075/photo.svg",
+      "claims/CLM-V2-075/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-076",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-06-21",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (pare-chocs arriere)."
+    },
+    "estimated_amount_eur": 4583,
+    "attachments": [
+      "claims/CLM-V2-076/photo.svg",
+      "claims/CLM-V2-076/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-077",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-11-18",
+      "type": "collision",
+      "description": "Petit crash hier soir, the front right door needs repair svp."
+    },
+    "estimated_amount_eur": 2688,
+    "attachments": [
+      "claims/CLM-V2-077/photo.svg",
+      "claims/CLM-V2-077/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-078",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-05-13",
+      "type": "collision",
+      "description": "Retrovue la voitue cabossee au marche, c'est la aile avant droite."
+    },
+    "estimated_amount_eur": 4578,
+    "attachments": [
+      "claims/CLM-V2-078/photo.svg",
+      "claims/CLM-V2-078/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-079",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-09-26",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, pare-chocs arriere abimee."
+    },
+    "estimated_amount_eur": 2998,
+    "attachments": [
+      "claims/CLM-V2-079/photo.svg",
+      "claims/CLM-V2-079/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-080",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-03-19",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce amtin, pare-chocs arriere abimee."
+    },
+    "estimated_amount_eur": 1573,
+    "attachments": [
+      "claims/CLM-V2-080/photo.svg",
+      "claims/CLM-V2-080/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-081",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-04-13",
+      "type": "collision",
+      "description": "Low speed bump in traffic; frotn left door raced."
+    },
+    "estimated_amount_eur": 1570,
+    "attachments": [
+      "claims/CLM-V2-081/photo.svg",
+      "claims/CLM-V2-081/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-082",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-27",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lache sur l'autoroute, aucun choc."
+    },
+    "estimated_amount_eur": 5494,
+    "attachments": [
+      "claims/CLM-V2-082/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-083",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-03-08",
+      "type": "collision",
+      "description": "Un scotoer m'a percute, big dent on the front bumper."
+    },
+    "estimated_amount_eur": 2352,
+    "attachments": [
+      "claims/CLM-V2-083/photo.svg",
+      "claims/CLM-V2-083/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-084",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2025-11-25",
+      "type": "collision",
+      "description": "I misjudged the gate and hit t with the front bmuper."
+    },
+    "estimated_amount_eur": 5783,
+    "attachments": [
+      "claims/CLM-V2-084/photo.svg",
+      "claims/CLM-V2-084/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-085",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-10-02",
+      "type": "collision",
+      "description": "Petit crsah her soir, the front lft wing needs repair svp."
+    },
+    "estimated_amount_eur": 6358,
+    "attachments": [
+      "claims/CLM-V2-085/photo.svg",
+      "claims/CLM-V2-085/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-086",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-07-17",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the rear bumper."
+    },
+    "estimated_amount_eur": 4510,
+    "attachments": [
+      "claims/CLM-V2-086/photo.svg",
+      "claims/CLM-V2-086/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-087",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-04-22",
+      "type": "collision",
+      "description": "Low speed bump in traffic; front right wing cracked."
+    },
+    "estimated_amount_eur": 2700,
+    "attachments": [
+      "claims/CLM-V2-087/photo.svg",
+      "claims/CLM-V2-087/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-088",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-11-03",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au rond-point, degats sur portiere avant gauche."
+    },
+    "estimated_amount_eur": 3345,
+    "attachments": [
+      "claims/CLM-V2-088/photo.svg",
+      "claims/CLM-V2-088/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-089",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-03-11",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creneau, rear right door / portiree arriere droite."
+    },
+    "estimated_amount_eur": 4588,
+    "attachments": [
+      "claims/CLM-V2-089/photo.svg",
+      "claims/CLM-V2-089/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-090",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-11-12",
+      "description": "Found the car scratched in the office parking, rear left door."
+    },
+    "estimated_amount_eur": 5200,
+    "attachments": [
+      "claims/CLM-V2-090/photo.svg",
+      "claims/CLM-V2-090/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-091",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-11-12",
+      "type": "collision",
+      "description": "Un cmion de livraison a recule dasn ma voiture (portiere arriere gauche)."
+    },
+    "estimated_amount_eur": 15808,
+    "attachments": [
+      "claims/CLM-V2-091/photo.svg",
+      "claims/CLM-V2-091/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-092",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Delivery van backed into me, the front left wing is dented."
+    },
+    "estimated_amount_eur": 1485,
+    "attachments": [
+      "claims/CLM-V2-092/photo.svg",
+      "claims/CLM-V2-092/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-093",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-07-27",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 3128,
+    "attachments": [
+      "claims/CLM-V2-093/photo.svg",
+      "claims/CLM-V2-093/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-094",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-04-29",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creneau, front right door / portiere avant droite."
+    },
+    "estimated_amount_eur": 1177,
+    "attachments": [
+      "claims/CLM-V2-094/photo.svg",
+      "claims/CLM-V2-094/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-095",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-07-14",
+      "type": "mechanical_failure",
+      "description": "Le moteur a lache sur l'autoroute, aucun choc."
+    },
+    "estimated_amount_eur": 2697,
+    "attachments": [
+      "claims/CLM-V2-095/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-096",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-07-29",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the rear bumper."
+    },
+    "estimated_amount_eur": 4223,
+    "attachments": [
+      "claims/CLM-V2-096/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-097",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-04-27",
+      "type": "collision",
+      "description": "Un scooter m'a percute, big dent on the rear left door."
+    },
+    "estimated_amount_eur": 5204,
+    "attachments": [
+      "claims/CLM-V2-097/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-098",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-10-06",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the rear left door."
+    },
+    "estimated_amount_eur": 1726,
+    "attachments": [
+      "claims/CLM-V2-098/photo.svg",
+      "claims/CLM-V2-098/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-099",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-10-02",
+      "description": "Hit a pillar en faisant un creneau, rear right door / portiere arriere droite."
+    },
+    "estimated_amount_eur": 2957,
+    "attachments": [
+      "claims/CLM-V2-099/photo.svg",
+      "claims/CLM-V2-099/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-100",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-11-11",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the front left door."
+    },
+    "estimated_amount_eur": 5086,
+    "attachments": [
+      "claims/CLM-V2-100/photo.svg",
+      "claims/CLM-V2-100/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-101",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-28",
+      "type": "mechanical_failure",
+      "description": "Embrayage casse dans une cote, no collision at all."
+    },
+    "estimated_amount_eur": 5988,
+    "attachments": [
+      "claims/CLM-V2-101/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-102",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2025-12-17",
+      "type": "collision",
+      "description": "Low speed ubmp in traffic; front right odor craced."
+    },
+    "estimated_amount_eur": 4381,
+    "attachments": [
+      "claims/CLM-V2-102/photo.svg",
+      "claims/CLM-V2-102/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-103",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-06-22",
+      "type": "collision",
+      "description": "Low speed bump ni traffic; frot right door crcaked."
+    },
+    "estimated_amount_eur": 6278,
+    "attachments": [
+      "claims/CLM-V2-103/photo.svg",
+      "claims/CLM-V2-103/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-104",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-08-22",
+      "type": "collision",
+      "description": "Accrochage at the parking, portiere avant gauche is damaged, the other driver left."
+    },
+    "attachments": [
+      "claims/CLM-V2-104/photo.svg",
+      "claims/CLM-V2-104/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-105",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-02-20",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the front right door."
+    },
+    "estimated_amount_eur": 4015,
+    "attachments": [
+      "claims/CLM-V2-105/photo.svg",
+      "claims/CLM-V2-105/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-106",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-02-22",
+      "type": "collision",
+      "description": "Un scooter m'a percute, big dent on hte front rihgt door."
+    },
+    "estimated_amount_eur": 3307,
+    "attachments": [
+      "claims/CLM-V2-106/photo.svg",
+      "claims/CLM-V2-106/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-107",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-11-16",
+      "type": "collision",
+      "description": "Quelqu'un m'a accroche au ornd-point, degas sur pare-chcs avant."
+    },
+    "estimated_amount_eur": 2507,
+    "attachments": [
+      "claims/CLM-V2-107/photo.svg",
+      "claims/CLM-V2-107/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-108",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-08-15",
+      "type": "collision",
+      "description": "Low speed bup in taffic; front right wing cracked."
+    },
+    "estimated_amount_eur": 4318,
+    "attachments": [
+      "claims/CLM-V2-108/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-109",
+    "policy_id": "POL-V2-909",
+    "incident": {
+      "date": "2026-07-08",
+      "type": "collision",
+      "description": "Another driver clpped my car at a roundabout, damage to the rear bumper."
+    },
+    "estimated_amount_eur": 4307,
+    "attachments": [
+      "claims/CLM-V2-109/photo.svg",
+      "claims/CLM-V2-109/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-110",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-09-07",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the front bumper."
+    },
+    "estimated_amount_eur": 2562,
+    "attachments": [
+      "claims/CLM-V2-110/photo.svg",
+      "claims/CLM-V2-110/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-111",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-02-04",
+      "type": "collision",
+      "description": "Accrochage at the parking, portiere arriere droite is damaged, the other driver left."
+    },
+    "estimated_amount_eur": 2010,
+    "attachments": [
+      "claims/CLM-V2-111/photo.svg",
+      "claims/CLM-V2-111/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-112",
+    "policy_id": "POL-V2-957",
+    "incident": {
+      "date": "2026-02-28",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the front left wing."
+    },
+    "estimated_amount_eur": 2030,
+    "attachments": [
+      "claims/CLM-V2-112/photo.svg",
+      "claims/CLM-V2-112/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-113",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-08-13",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un rceneau, front right door / portiere avant droite."
+    },
+    "estimated_amount_eur": 2450,
+    "attachments": [
+      "claims/CLM-V2-113/photo.svg",
+      "claims/CLM-V2-113/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-114",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-01-19",
+      "type": "collision",
+      "description": "Found the car scratched in the office parking, rear bumper."
+    },
+    "estimated_amount_eur": 4503,
+    "attachments": [
+      "claims/CLM-V2-114/photo.svg",
+      "claims/CLM-V2-114/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-115",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-09-24",
+      "type": "collision",
+      "description": "Petit crash her soir, the rear bumper needs rpeair svp."
+    },
+    "estimated_amount_eur": 4657,
+    "attachments": [
+      "claims/CLM-V2-115/photo.svg",
+      "claims/CLM-V2-115/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-116",
+    "policy_id": "POL-V2-201",
+    "incident": {
+      "date": "2026-09-23",
+      "type": "collision",
+      "description": "Another driver clipped my car at a roundabout, damage to the front right wing."
+    },
+    "estimated_amount_eur": 3518,
+    "attachments": [
+      "claims/CLM-V2-116/photo.svg",
+      "claims/CLM-V2-116/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-117",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-04-16",
+      "type": "collision",
+      "description": "Un scooter m'a percute, big dent on the front right door."
+    },
+    "estimated_amount_eur": 2395,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-118",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-11-19",
+      "type": "collision",
+      "description": "Low speed ubmp in traffic; rear bumper cracked."
+    },
+    "estimated_amount_eur": 4831,
+    "attachments": [
+      "claims/CLM-V2-118/photo.svg",
+      "claims/CLM-V2-118/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-119",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-04-09",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, portiere avant gauche abimee."
+    },
+    "estimated_amount_eur": 1385,
+    "attachments": [
+      "claims/CLM-V2-119/photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-120",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-01-29",
+      "type": "collision",
+      "description": "Hit a pillar en faisant un creneau, front right door / portiere avant droite."
+    },
+    "estimated_amount_eur": 3331,
+    "attachments": [
+      "claims/CLM-V2-120/photo.svg",
+      "claims/CLM-V2-120/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-121",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-03-25",
+      "type": "collision",
+      "description": "I misjudged the gate and hit it with the front bumper."
+    },
+    "estimated_amount_eur": 1519,
+    "attachments": [
+      "claims/CLM-V2-121/photo.svg",
+      "claims/CLM-V2-121/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-122",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-09-22",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 4227,
+    "attachments": [
+      "claims/CLM-V2-122/photo.svg",
+      "claims/CLM-V2-122/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-123",
+    "policy_id": "POL-V2-102",
+    "incident": {
+      "date": "2026-06-27",
+      "type": "collision",
+      "description": "Un camion de livraison a recule dans ma voiture (pare-chocs arriere)."
+    },
+    "estimated_amount_eur": 3208,
+    "attachments": [
+      "claims/CLM-V2-123/photo.svg",
+      "claims/CLM-V2-123/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-124",
+    "policy_id": "POL-V2-101",
+    "incident": {
+      "date": "2026-03-17",
+      "type": "mechanical_failure",
+      "description": "Battery and alternaotr died overinght, pas d'accident."
+    },
+    "estimated_amount_eur": 3005,
+    "attachments": [
+      "claims/CLM-V2-124/devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-V2-125",
+    "policy_id": "POL-V2-103",
+    "incident": {
+      "date": "2026-04-23",
+      "type": "collision",
+      "description": "Accrochage sur le boulevard ce matin, aile avant droite abimee."
+    },
+    "estimated_amount_eur": 3437,
+    "attachments": [
+      "claims/CLM-V2-125/photo.svg",
+      "claims/CLM-V2-125/devis.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]
