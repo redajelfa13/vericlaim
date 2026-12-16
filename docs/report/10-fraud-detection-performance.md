@@ -93,7 +93,7 @@ marked in the `notes` field:
 
 **What happened in the run.** Before the run, 9 of the 56 held-out claims were given a written note saying
 that the rules would probably disagree with the team's label, and how (3 groups of 3, listed above). All 9
-disagreed exactly as predicted. On the other 47 claims, the system's fraud label matches the handler's.
+disagreed exactly as predicted. On the other 47 claims, the system's fraud label matches the team's.
 - **Photo-side conflicts** (`CLM-EVAL-009`, `CLM-GEN-004`, `CLM-GEN-023`, handler label `low`): score 0.4, sent to
   `fraud_review` instead of `human_review`. These are the only 3 route errors in the held-out set (section 11).
   They are also the 3 claims wrongly sent to fraud review, and the 3 false alarms if the threshold were 0.3. At the
