@@ -304,7 +304,7 @@ function renderResults() {
     parts.push(el("p", { class: "notice", text: "No measured results yet: run python scripts/evaluate.py, then export again." }));
   } else {
     const heldOut = GROUPS.slice(1).some(([k]) => (m.groups || {})[k]);
-    parts.push(el("p", { class: "lede" }, `Measured on ${m.generated_at.replace("T", " at ")}, commit ${String(m.protocol.git_commit).slice(0, 7)}. Labels are what a careful claims handler would decide.`));
+    parts.push(el("p", { class: "lede" }, `Measured on ${m.generated_at.replace("T", " at ")}, commit ${String(m.protocol.git_commit).slice(0, 7)}. Held-out labels are set by the team (Marwa) or by the claim generator, not by a claims handler.`));
     if (!heldOut) {
       parts.push(el("p", { class: "notice" }, "Held-out not run yet. The 56 held-out claims are frozen and run once, after the rules are final. Until then only the dev claims are measured, and those are the claims the rules were written on: they show the design cases pass, not how well the system works on new claims."));
     }

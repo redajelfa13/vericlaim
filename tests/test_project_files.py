@@ -76,7 +76,8 @@ def test_license_is_mit_for_both_authors():
 def test_notice_credits_the_axa_starter_kit():
     text = (ROOT / "NOTICE").read_text(encoding="utf-8")
     assert ("contracts/ and data/synthetic-dataset/ come from the AXA HackShield Graduate Hackathon 2026 "
-            "starter kit, reused with the organizers' permission.") in text
+            "starter kit (templates and synthetic data) and remain the property of the organizers. "
+            "They are included only so the project runs as it was submitted.") in text
     assert "These files are not covered by the MIT licence in LICENSE; their terms are those set by the organizers." in text
 
 

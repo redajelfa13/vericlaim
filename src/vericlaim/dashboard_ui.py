@@ -119,7 +119,7 @@ def render_dashboard() -> None:
     else:
         run = metrics.get("groups_run", [])
         st.caption(f"Measured on {metrics.get('generated_at', '?')}, commit {str(metrics['protocol'].get('git_commit'))[:7]}. "
-                   "Labels are claims-handler ground truth; dev numbers are optimistic (the rules were written on it).")
+                   "Held-out labels are set by the team or the claim generator, not by a claims handler; dev numbers are optimistic (the rules were written on it).")
         if not any(g in run for g in HELD_OUT):
             st.info("Held-out results: not run yet. The frozen held-out set (56 claims) is run once, after the rules "
                     "are final, with `python scripts/evaluate.py --held-out`. Only dev numbers are shown below.")
