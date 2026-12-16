@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from vericlaim.extractors.estimate import parse_amount
+from vericlaim.french_dates import MONTH_RE
+from vericlaim.french_dates import MONTHS as _MONTHS
 from vericlaim.models import ErrorRecord, ErrorState, Evidence
 from vericlaim.zones import sides_in
 
@@ -36,25 +38,20 @@ CONFIDENCE = 0.8
 MAX_BYTES = 50_000_000
 Transcriber = Callable[[Path], str]
 
-_MONTHS = {
-    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6, "july": 7, "august": 8,
-    "september": 9, "october": 10, "november": 11, "december": 12,
-    "janvier": 1, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "aout": 8,
-    "septembre": 9, "octobre": 10, "novembre": 11, "decembre": 12,
-}
-_MONTH = "|".join(_MONTHS)
+_MONTH = MONTH_RE  # full names and French abbreviations, longest first (D62); an abbreviation may end with a dot
 _DATE_PATTERNS = (
     (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), lambda m: (m[1], m[2], m[3])),
     (re.compile(r"\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b"), lambda m: (m[3], m[2], m[1])),  # day first, like the form
-    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th|er)?\s+(?:of\s+|de\s+)?({_MONTH})\s*,?\s+(\d{{4}})\b"),
+    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th|er)?\s+(?:of\s+|de\s+)?({_MONTH})\.?\s*,?\s+(\d{{4}})\b"),
      lambda m: (m[3], _MONTHS[m[2]], m[1])),
-    (re.compile(rf"\b({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s+(\d{{4}})\b"),
+    (re.compile(rf"\b({_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s+(\d{{4}})\b"),
      lambda m: (m[3], _MONTHS[m[1]], m[2])),
 )
-# no year: "17 novembre", "17th of November", "November 17", or a day/month with a slash only after "le", "on", "the" or "du" ("le 17/11")
+# no year: "17 novembre", "le 17 nov.", "17th of November", "November 17", or a day/month with a slash only after "le", "on", "the" or "du" ("le 17/11")
 _PARTIAL_PATTERNS = (
-    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th|er)?\s+(?:of\s+|de\s+)?({_MONTH})\b(?!\s*,?\s+\d{{4}})"), lambda m: (m[2], m[1])),
-    (re.compile(rf"\b({_MONTH})\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*,?\s*\d)"), lambda m: (m[1], m[2])),
+    (re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th|er)?\s+(?:of\s+|de\s+)?({_MONTH})(?![a-z])(?!\.?\s*,?\s+\d{{4}})"),
+     lambda m: (m[2], m[1])),
+    (re.compile(rf"\b({_MONTH})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?!\s*,?\s*\d)"), lambda m: (m[1], m[2])),
     (re.compile(r"\b(?:le|on|the|du)\s+(\d{1,2})/(\d{1,2})\b(?![/.]\d)"), lambda m: (m[2], m[1])),
 )
 _AMOUNT = re.compile(r"(?:€\s*(?P<a>\d[\d\s.,]*\d|\d)|(?P<b>\d[\d\s.,]*\d|\d)\s*(?:€|eur\b|euros?\b))", re.IGNORECASE)

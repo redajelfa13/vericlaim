@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Optional
 
 from vericlaim.extractors import ocr
+from vericlaim.french_dates import MONTH_RE, MONTHS, plain
 from vericlaim.formatting import format_amount
 from vericlaim.models import ErrorRecord, ErrorState, Evidence
 
@@ -68,8 +69,13 @@ def parse_amount(text: str) -> Optional[float]:
     return int(value) if value.is_integer() else value
 
 
+_NAMED_DATE = re.compile(rf"\b(\d{{1,2}})(?:er)?\s+({MONTH_RE})\.?\s+(\d{{4}})\b")
+
+
 def parse_date(text: str) -> Optional[dt.date]:
-    """Parse an ISO date (2026-11-18) or a day-first date (18/11/2026); None if invalid."""
+    """Parse an ISO date (2026-11-18), a day-first date (18/11/2026) or a French date with the month written
+    out or abbreviated ("18 novembre 2026", "18 nov. 2026", "1er decembre 2026", D62); None if invalid.
+    A date without a year ("le 18 nov.") is not a date here: the consistency checks need the year."""
     for pattern, order in ((r"(\d{4})-(\d{2})-(\d{2})", "ymd"), (r"(\d{2})[/.](\d{2})[/.](\d{4})", "dmy")):
         m = re.search(pattern, text)
         if m:
@@ -78,6 +84,12 @@ def parse_date(text: str) -> Optional[dt.date]:
                 return dt.date(a, b, c) if order == "ymd" else dt.date(c, b, a)
             except ValueError:
                 return None
+    m = _NAMED_DATE.search(plain(text))
+    if m:
+        try:
+            return dt.date(int(m[3]), MONTHS[m[2]], int(m[1]))
+        except ValueError:
+            return None
     return None
 
 
