@@ -5,7 +5,7 @@ Protocol (docs/decisions.md, "Evaluation protocol"): every metric is reported se
   held_out_hand_labelled   the 16 claims of data/eval/claims.json
   held_out_generated       the 40 claims of data/eval/generated/
   held_out_all             the 56 held-out claims together
-Labels are claims-handler ground truth (D31); a claim whose label says the rules are expected to disagree has
+The hand-labelled held-out claims were labelled by the team (Marwa), not by a claims handler (D31); a claim whose label says the rules are expected to disagree has
 a `notes` field. Fraud metrics follow D12: positive = label `high`, predicted positive = score >= threshold
 (whatever the route), `unknown` labels excluded and counted; reported at 0.3, 0.5 (official) and 0.7.
 
@@ -420,7 +420,7 @@ def evaluate(groups: list[str]) -> dict[str, Any]:
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "groups_run": groups,
         "protocol": {"definition": "docs/decisions.md, Evaluation protocol", "group_sources": sources,
-                     "labels": "claims-handler ground truth (D31); `notes` marks expected disagreements",
+                     "labels": "hand-labelled set: labelled by the team (Marwa), not by a claims handler (D31); generated: scenario label; dev: starter pack; `notes` marks expected disagreements",
                      "fraud_positive": "label high; predicted = score >= threshold whatever the route (D12)",
                      "thresholds": list(THRESHOLDS), "official_threshold": OFFICIAL_THRESHOLD,
                      "asr_engine": os.environ.get("VERICLAIM_ASR", "transcript"), "git_commit": _git_commit()},
