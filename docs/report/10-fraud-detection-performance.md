@@ -77,7 +77,7 @@ because rule 4 sends a claim to fraud review when the consistency check finds a 
 
 ## Errors expected by construction (written into the labels before any run)
 
-The held-out labels are a claims handler's view, so some disagreements with the rules are known in advance and
+The held-out labels are the team's view (Marwa Hanini), not a claims handler's, so some disagreements with the rules are known in advance and
 marked in the `notes` field:
 
 - **False positives expected:** photo-side conflicts (`CLM-EVAL-009` and 2 generated claims). The form and the
@@ -105,7 +105,7 @@ disagreed exactly as predicted. On the other 47 claims, the system's fraud label
   `human_review` as labelled, score 0.0. The system's fraud label is `unknown` instead of `low`, which does not
   change precision, recall or F1.
 
-**Missed high-risk claims at threshold 0.5.** A "miss" here is a claim the handler labelled `high` whose fraud
+**Missed high-risk claims at threshold 0.5.** A "miss" here is a claim the team labelled `high` whose fraud
 score stays below 0.5. There are 12 such `high` claims; the score catches 2 and misses 10:
 - **3 misses were expected:** the 3 outside-period claims above, predicted in their notes.
 - **7 misses were not expected**, because no note predicted them. Each has a single fraud indicator, worth 0.4:

@@ -72,7 +72,7 @@ The only cost is the laptop's electricity and the reviewer's time for the claims
 **Of the evaluation**
 - Only **4 dev claims** carry the organisers' labels. The 56 held-out claims are ours: synthetic, written by a team
   member, so they reflect our idea of the hard cases, not the real distribution of claims.
-- The held-out labels are one person's claims-handler judgement; there is no second annotator.
+- The held-out labels were set by the team (Marwa Hanini), not by a claims handler or insurance expert; there is no second annotator.
 - The attack benchmark perturbs the 4 dev claims; it measures robustness, not accuracy on new claims.
 - Latency is measured on one laptop with tiny files; real PDFs and photos would be slower.
 
