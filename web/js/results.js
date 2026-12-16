@@ -28,7 +28,7 @@ function reviewers(R, kpi) {
     h("p", { class: "muted" }, "From the review store on the machine that exported this page: a handful of demo reviews, not an evaluation. An override is a person changing the system's decision or route."));
 }
 
-/* Fraud rings: the dev history and the independent set side by side, never mixed. */
+/* Fraud rings: the dev history and the second set side by side, never mixed. */
 const scaleSection = (m) => h("section", { class: "sec" }, h("h2", {}, "Throughput on 1,000 claims"),
   h("p", { class: "lead" }, `${m.claims.toLocaleString("en")} generated claims, one process, no OCR and no vision model: ${m.claims_per_minute.toLocaleString("en")} claims per minute (mean ${m.latency_ms.mean} ms, 95th percentile ${m.latency_ms.p95} ms, slowest ${m.latency_ms.max} ms), peak memory ${m.peak_memory_mb} MB, ${m.crashes} crashes.`),
   h("p", { class: "muted" }, `${m.setup.machine.cpu_count} logical CPUs, ${m.setup.machine.platform}. ${m.setup.note || ""} Synthetic claims from our own generator: a speed check, not a forecast for real files.`));
@@ -83,9 +83,9 @@ export function renderResults(root) {
     out.append(
       h("section", { class: "sec" }, h("h2", {}, "Robustness"), h("p", { class: "lead" }, `${R.handled} of ${R.n_attacks} attacks handled: the output stays valid and the behaviour stays safe. Run any of them yourself in the Attack lab.`),
         hbars(Object.entries(R.by_type).map(([k, v]) => ({ label: TYPES[k] || k, value: v.handled / v.n })), { max: 1, fmt: (v) => pct(v), color: "--ok" })),
-      rm ? h("section", { class: "sec" }, h("h2", {}, "Fraud rings"), h("p", { class: "lead" }, `Two synthetic sets, kept apart. The independent set was written and labelled by another team member, then run once; no rule was changed after it: it is the figure to quote. The dev history (${rm.history_claims} past claims) was written by the rules author.`),
-        h("dl", { class: "kpis" }, ri ? ringCard(ri, `Independent set (${ri.history_claims} claims, labelled by Marwa)`, kpi) : null, ringCard(rm, "Dev set (rule author's history)", kpi)),
-        h("p", { class: "muted" }, "Decoys flagged, dev: ", decoys(rm)), ri ? h("p", { class: "muted" }, "Decoys flagged, independent: ", decoys(ri)) : null) : null,
+      rm ? h("section", { class: "sec" }, h("h2", {}, "Fraud rings"), h("p", { class: "lead" }, `Two synthetic sets, kept apart. The second ring set was written by the team (Reda, Marwa), separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent. It was run once and no rule was changed after it: quote it rather than the dev figure. The dev history (${rm.history_claims} past claims) was written by the rules author.`),
+        h("dl", { class: "kpis" }, ri ? ringCard(ri, `Second ring set (${ri.history_claims} claims, by the team: Reda, Marwa)`, kpi) : null, ringCard(rm, "Dev set (rule author's history)", kpi)),
+        h("p", { class: "muted" }, "Decoys flagged, dev: ", decoys(rm)), ri ? h("p", { class: "muted" }, "Decoys flagged, second set: ", decoys(ri)) : null) : null,
       DATA.scale ? scaleSection(DATA.scale) : null,
       DATA.vehide_metrics ? photoSection(DATA.vehide_metrics) : null,
       DATA.ocr_metrics ? ocrSection(DATA.ocr_metrics) : null);

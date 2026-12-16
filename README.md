@@ -20,7 +20,7 @@
 | --- | --- | --- | --- |
 | 100.0 % | 94.6 % | 88.9 % (reported only; official threshold is 0.5) | **16.7 %** (the score alone misses most; routing catches more) |
 
-**Fraud rings:** independent set (42 history claims written and labelled by Marwa, run once) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [Results](#results-baseline-v1-held-out-run-once).
+**Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [Results](#results-baseline-v1-held-out-run-once).
 
 **What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
 
@@ -31,7 +31,7 @@
 AXA HackShield Graduate Hackathon 2026, Data & AI track. Built on the AXA HackShield Graduate Hackathon 2026 starter kit (problem statement, exchange contracts, synthetic data) provided by AXA GBS Morocco.
 
 - **Reda Jelfa**: reasoning side and the web demo: consistency, fraud indicators, blind arbiter, pipeline orchestration, review portal, photo and voice steps, the scroll-story landing page and claim file, static-site publishing, optional OCR and YOLO experiments, honest-metrics clean-up.
-- **Marwa Hanini**: data and evaluation side: claim form, estimate and PDF extractors, evidence store, synthetic data generation, the held-out and independent ring sets, evaluation script, attack benchmark, dashboard, report PDF and CI.
+- **Marwa Hanini**: data and evaluation side: claim form, estimate and PDF extractors, evidence store, synthetic data generation, the held-out set, the second ring set (with Reda), evaluation script, attack benchmark, dashboard, report PDF and CI.
 
 ## Quick start
 
@@ -196,7 +196,7 @@ python scripts/generate_history.py                     # rebuild data/history an
 ```
 
 The portal shows the demo claim with `VERICLAIM_DATA=data/demo-ring streamlit run app/streamlit_app.py` (Windows
-PowerShell: `$env:VERICLAIM_DATA="data/demo-ring"` first); the claim page draws the ring. **Independent set** (42 history claims written and labelled by Marwa, run once, `reports/ring_metrics_independent.json`): **precision 57.1 %, recall 66.7 %**. **Dev set**
+PowerShell: `$env:VERICLAIM_DATA="data/demo-ring"` first); the claim page draws the ring. **Second ring set** (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once, `reports/ring_metrics_independent.json`; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent): **precision 57.1 %, recall 66.7 %**. **Dev set**
 (200 history claims written by the rules author, `reports/ring_metrics.json`): precision 100 %, recall 100 % (before the household refinement it was 76.9 % / 100 % with 3 false positives
 from one household decoy); this is not an independent result. Limits: `docs/decisions.md`, "Known limits".
 
