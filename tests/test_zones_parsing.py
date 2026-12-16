@@ -115,3 +115,20 @@ def test_negation_more_than_two_words_away_does_not_apply():
 
 def test_no_is_not_a_negation_word():
     assert sides_in("no notable damage (front)") == {"front"}
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Car not drivable after rear impact", {"rear"}),
+    ("airbag did not deploy left door dented", {"left"}),
+    ("Il ne m'a pas vu \u00e0 droite", {"right"}),
+    ("not left but right", {"right"}),
+    ("pas gauche mais droite", {"right"}),
+])
+def test_a_negated_verb_does_not_cancel_the_side_after_it(text, expected):
+    """Only small linking words may stand between the negation and the side: losing a stated side would hide a conflict."""
+    assert sides_in(text) == expected
+
+
+@pytest.mark.parametrize("text", ["pas de gauche", "n'est pas \u00e0 gauche", "machi f lisr", "is not on the left"])
+def test_negation_reaches_over_linking_words(text):
+    assert "left" not in sides_in(text)

@@ -31,10 +31,14 @@ _WORDS = {
     "side": ("lateral", "laterale", "cote", "side"),
 }
 _PATTERNS = {side: re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b") for side, words in _WORDS.items()}
-# A negation word cancels a side named after it, at most 2 words between and no punctuation between (D62).
+# A negation word cancels a side named after it, in the same clause, with at most 2 small linking words between
+# ("pas a gauche", "not on the left", "machi f lisr"). Any other word in between ends the negation: in "not drivable
+# after rear impact" the negation is about the verb, and losing the stated side would hide a conflict (D62).
 # "no", "never" and "n't" are not negation words here: "no notable damage (front)" still names the front.
 NEGATIONS = frozenset({"not", "pas", "machi", "mashi", "mchi", "machy", ARABIC_WORDS["machi"], ARABIC_WORDS["ma"]})
-NEGATION_WINDOW = 3  # the negation word and up to 2 words between it and the side
+NEGATION_WINDOW = 3  # the negation word and up to 2 linking words between it and the side
+_LINKING = frozenset({"a", "au", "aux", "de", "du", "des", "d", "la", "le", "les", "l", "en", "sur", "est", "cote",
+                      "the", "on", "at", "to", "of", "is", "side", "f", "fi", "men", "mn"})
 _BREAK = re.compile(r"[.,;:!?()\n\u060c\u061b\u061f]")  # also the Arabic comma, semicolon and question mark
 _TOKEN = re.compile(r"[\w']+")
 
@@ -47,7 +51,14 @@ def _plain(text: str) -> str:
 def _negated(plain: str, start: int) -> bool:
     """True when a negation word comes just before position `start` (same clause, within the window)."""
     clause = _BREAK.split(plain[:start])[-1]
-    return any(word in NEGATIONS for word in _TOKEN.findall(clause)[-NEGATION_WINDOW:])
+    skipped = 0
+    for word in reversed(_TOKEN.findall(clause)):
+        if word in NEGATIONS:
+            return True
+        if word not in _LINKING or skipped == NEGATION_WINDOW - 1:
+            return False
+        skipped += 1
+    return False
 
 
 def sides_in(text: object) -> frozenset[str]:

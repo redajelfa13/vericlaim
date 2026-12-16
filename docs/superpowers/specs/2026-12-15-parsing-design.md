@@ -27,7 +27,8 @@ give no evidence instead of a guess.
    - Arabic: left `اليسار`, right `اليمين`, front `القدام`, rear `اللور`.
    - French and English: as today.
 5. **Negation**: a negation word followed by a side, with at most 2 words between and no punctuation
-   between, removes that side. Negation words: `not`, `pas`, `machi`, `mashi`, `mchi`, `machy`, `ماشي`, `ما`.
+   between, removes that side. (Review, 2026-12-16: the words between must be small linking words such as
+   a, de, du, the, on, f, men; otherwise "not drivable after rear impact" would lose rear.) Negation words: `not`, `pas`, `machi`, `mashi`, `mchi`, `machy`, `ماشي`, `ما`.
    "not the left side", "pas à gauche", "machi lisr", "ماشي اليسار" give no side.
    Only the negated side is removed: "machi lisr, limn" gives right. A side both negated and affirmed in
    the same text is a contradiction: the text gives **no side at all**.
