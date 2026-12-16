@@ -52,7 +52,7 @@ SHA-256 hashes before the pipeline was ever run on it (section 7).
   except the photo-conflict scenarios where the drawing shows the other side. Estimates are `.txt` files or text
   PDFs written with `reportlab` (17 claims have a PDF). 6 claims have a `statement.wav` + `statement.txt` (D42).
 - Labels are **ground truth, not rule output**: where a handler would decide differently from our rules, the label
-  keeps the handler's view and a `notes` field says so (9 of 56 claims, e.g. `CLM-EVAL-009`: a handler first
+  keeps the team's view and a `notes` field says so (9 of 56 claims, e.g. `CLM-EVAL-009`: a person first
   asks for the right photo, the rules send it to fraud review).
 
 | Labels in the held-out set | Hand-labelled (16) | Generated (40) | All (56) |
