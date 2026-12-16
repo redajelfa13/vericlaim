@@ -4,7 +4,8 @@ Two stages, one interface. A *transcriber* turns the audio file into text; plain
 - `ev-audio-transcript`: the full text and the engine that produced it;
 - `ev-audio-date`: (year flagged unreliable when the text comes from speech recognition) a date written as 2026-11-17, 17/11/2026, "17th of November 2026", "November 17, 2026" or, in French, "le 17 novembre 2026", "1er décembre 2026".
   With no year ("17 novembre", "le 17/11", "on 17/11") the evidence holds the day and month only; consistency then compares day and month (D58);
-- `ev-audio-amount`: a number followed (or preceded) by a euro word or sign;
+- `ev-audio-amount`: a number followed (or preceded) by a euro word or sign, or by a dirham word (DH, MAD, dirham, the
+  Arabic word; D62), with its currency; amounts in two currencies give no amount evidence;
 - `ev-audio-side`: the sides named (left, right, front, rear; gauche, droite, avant, arrière, avant-gauche...), read with `vericlaim.zones`.
 English and French share one vocabulary (the month, side and euro words do not collide), so the language needs no setting here;
 the speech engine has its own (`VERICLAIM_ASR_LANGUAGE`, D48).
@@ -55,6 +56,9 @@ _PARTIAL_PATTERNS = (
     (re.compile(r"\b(?:le|on|the|du)\s+(\d{1,2})/(\d{1,2})\b(?![/.]\d)"), lambda m: (m[2], m[1])),
 )
 _AMOUNT = re.compile(r"(?:€\s*(?P<a>\d[\d\s.,]*\d|\d)|(?P<b>\d[\d\s.,]*\d|\d)\s*(?:€|eur\b|euros?\b))", re.IGNORECASE)
+# dirhams (D62): a number then DH / MAD / dirham(s) / the Arabic word, or the Arabic word then a number; "mad" alone is a word
+_MAD_AMOUNT = re.compile(r"(?P<b>\d[\d\s.,]*\d|\d)\s*(?:dh|mad|dirhams?|\u062f\u0631\u0647\u0645)(?![^\W\d])"
+                         r"|(?<![^\W\d])\u062f\u0631\u0647\u0645\s*(?P<a>\d[\d\s.,]*\d|\d)", re.IGNORECASE)
 
 
 def _plain(text: str) -> str:
@@ -100,6 +104,17 @@ def parse_spoken_amounts(text: str) -> list[float]:
         if value is not None:
             values.append(value)
     return list(dict.fromkeys(values))
+
+
+def parse_spoken_money(text: str) -> list[tuple[float | int, str]]:
+    """Every `(amount, currency)` said next to a euro or dirham word, in order, without duplicates (D62)."""
+    found = []
+    for pattern, currency in ((_AMOUNT, "EUR"), (_MAD_AMOUNT, "MAD")):
+        for m in pattern.finditer(text):
+            value = parse_amount(m.group("a") or m.group("b"))
+            if value is not None:
+                found.append((m.start(), (value, currency)))
+    return list(dict.fromkeys(item for _, item in sorted(found)))
 
 
 def transcript_file_transcriber(path: Path) -> str:
@@ -171,7 +186,7 @@ def extract_audio(path: Path, transcriber: Optional[Transcriber] = None,
                         confidence=CONFIDENCE, attributes=attributes)
 
     evidences = [make("ev-audio-transcript", f'The voice statement says: "{text}"', transcript=text, engine=engine)]
-    dates, amounts, sides = parse_spoken_dates(text), parse_spoken_amounts(text), sorted(sides_in(text))
+    dates, amounts, sides = parse_spoken_dates(text), parse_spoken_money(text), sorted(sides_in(text))
     full = {(d.month, d.day) for d in dates}
     extra = [dm for dm in parse_spoken_day_months(text) if dm not in full]  # a day and month already given with a year is not another date
     if not dates and len(extra) == 1:
@@ -185,9 +200,10 @@ def extract_audio(path: Path, transcriber: Optional[Transcriber] = None,
         note = "" if exact else " (year not reliable: speech recognition)"
         evidences.append(make("ev-audio-date", f"The voice statement gives the date {dates[0].isoformat()}{note}.",
                               statement_date=dates[0].isoformat(), year_reliable=exact))
-    if len(amounts) == 1:
-        evidences.append(make("ev-audio-amount", f"The voice statement gives the amount {amounts[0]:g} EUR.",
-                              amount_eur=amounts[0]))
+    if len(amounts) == 1:  # two values or two currencies: no amount, never a guess
+        value, currency = amounts[0]
+        money = {"amount_eur": value} if currency == "EUR" else {"amount": value, "currency": currency}
+        evidences.append(make("ev-audio-amount", f"The voice statement gives the amount {value:g} {currency}.", **money))
     if sides:
         evidences.append(make("ev-audio-side", f"The voice statement names the side: {', '.join(sides)}.", sides=sides))
     return evidences, []
