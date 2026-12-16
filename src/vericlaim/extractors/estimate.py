@@ -41,6 +41,9 @@ _PATTERNS = {
 _OCR_PATTERNS = {name: re.compile(pattern.pattern.replace(r"\s+", r"\s*"), pattern.flags) for name, pattern in _PATTERNS.items()}
 _CURRENCY = re.compile(r"\b(?:eur|euros?|ttc)\b|€", re.IGNORECASE)
 _NUMBER = re.compile(r"[0-9][0-9\s\u00a0.,]*")  # ASCII digits only; no sign, no exponent
+# Dirhams (D62): DH, MAD, dirham(s) or the Arabic word, also glued to the number ("1850DH"); not inside a word
+_MAD = re.compile(r"(?<![^\W\d])(?:dh|mad|dirhams?|\u062f\u0631\u0647\u0645)(?![^\W\d])", re.IGNORECASE)
+_EUR = re.compile(r"\b(?:eur|euros?)\b|\u20ac", re.IGNORECASE)
 
 
 def parse_amount(text: str) -> Optional[float]:
@@ -67,6 +70,21 @@ def parse_amount(text: str) -> Optional[float]:
     if value <= 0:
         return None
     return int(value) if value.is_integer() else value
+
+
+def parse_money(text: str) -> Optional[tuple[float | int, str]]:
+    """`(amount, currency)` with currency "EUR" or "MAD" (D62); a number without a currency word is in euros.
+
+    "1 850,00 DH", "1.850 dh", "1850 MAD", "1850 dirhams" -> (1850, "MAD"). A value naming both currencies
+    ("1850 DH (171 EUR)") gives None: two currencies are never chosen between, and never converted.
+    """
+    if _MAD.search(text):
+        if _EUR.search(text):
+            return None
+        amount = parse_amount(_MAD.sub(" ", text))
+        return None if amount is None else (amount, "MAD")
+    amount = parse_amount(text)
+    return None if amount is None else (amount, "EUR")
 
 
 _NAMED_DATE = re.compile(rf"\b(\d{{1,2}})(?:er)?\s+({MONTH_RE})\.?\s+(\d{{4}})\b")
@@ -170,7 +188,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
     suffix = "" if score is None else " (read by OCR)"
     patterns = _PATTERNS if score is None else _OCR_PATTERNS
     # OCR may glue the currency to the number ("2000EUR"): separate them, the number rules stay strict
-    amount_parser = parse_amount if score is None else (lambda v: parse_amount(re.sub(r"(?<=\d)(?=[^\W\d_])", " ", v)))
+    amount_parser = parse_money if score is None else (lambda v: parse_money(re.sub(r"(?<=\d)(?=[^\W\d_])", " ", v)))
     # OCR drops spaces inside a zone: put them back from the zone vocabulary (nothing else is changed)
     zone_parser = (lambda v: v.strip() or None) if score is None else (lambda v: ocr.normalise_zone(v.strip()) or None)
     extra = {} if score is None else {"ocr": True, "ocr_score": round(score, 3)}
@@ -180,11 +198,13 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
 
     found, reason = _find("amount", text, amount_parser, patterns)
     if found:
-        label, amount = found
+        label, (amount, currency) = found
+        # euros keep the `amount_eur` attribute every check reads; another currency is never compared with it (D62)
+        money = {"amount_eur": amount} if currency == "EUR" else {"amount": amount, "currency": currency}
         evidences.append(Evidence(
             evidence_id="ev-pdf-estimate-amount", source_type="pdf", source_ref=f"{path.name}#{label}",
-            claim=f"The repair estimate states a total amount of {format_amount(amount)} EUR{suffix}.",
-            confidence=confidence, attributes={"amount_eur": amount, **extra},
+            claim=f"The repair estimate states a total amount of {format_amount(amount)} {currency}{suffix}.",
+            confidence=confidence, attributes={**money, **extra},
         ))
     else:
         errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason))
