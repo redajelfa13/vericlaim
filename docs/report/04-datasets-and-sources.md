@@ -35,8 +35,8 @@ this section).
 error rate). Four repeat the dev claims; two (`CLM-AUD-005`, `CLM-AUD-006`) contradict their form, to test the
 voice-versus-form check. It is a dev set: one synthetic voice, short sentences.
 
-**Held-out set** (`data/eval/`, 56 claims, frozen). Written alone by the team member who does not write the
-consistency, fraud and arbiter rules, and never seen by the rules author before the rules were final. Frozen with
+**Held-out set** (`data/eval/`, 56 claims, frozen). Planned to be written by the team member who does not write the
+consistency, fraud and arbiter rules; the 16 hand labels were made by the team (Reda Jelfa, Marwa Hanini), including the rules author, so they are not fully independent of the rules. Frozen with
 SHA-256 hashes before the pipeline was ever run on it (section 7).
 
 - *16 hand-labelled claims*: one scenario each, labelled one by one by the team (Reda Jelfa, Marwa Hanini), aiming at what a careful claims handler would decide.

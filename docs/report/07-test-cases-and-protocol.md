@@ -30,8 +30,8 @@ held-out), and the attack benchmark. The rules were never tuned on the held-out 
 
 Protocol (also in `docs/decisions.md`, "Evaluation protocol"):
 
-1. **Separation of roles.** The held-out set was written alone by Marwa, who does not write the consistency,
-   fraud or arbiter rules; Reda (rules author) does not open it before his rules are final, and nobody tunes a
+1. **Separation of roles.** The plan was for Marwa, who does not write the consistency, fraud or arbiter
+   rules, to write the held-out set; the 16 hand labels were made by the team (Reda Jelfa, Marwa Hanini), including the rules author, so they are not fully independent of the rules. Nobody tunes a
    rule on it.
 2. **Ground-truth labels.** A label is what a careful claims handler would decide, not what our rules output.
    When the two are expected to differ, the label is kept and a `notes` field explains why (9 of 56 claims), so
