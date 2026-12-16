@@ -27,3 +27,8 @@ def test_the_generator_is_deterministic_and_labels_follow_the_scenario(tmp_path)
     for label in json.loads((tmp_path / "a" / "labels.json").read_text(encoding="utf-8")):
         assert (label["fraud_risk"] == "high") == (label["scenario"] in module.FRAUD)
         assert (label["route"] == "human_review") == (label["scenario"] in module.MISSING)
+
+
+def test_the_committed_set_matches_its_manifest():
+    listed = (VAL / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines()
+    assert listed == _generator().manifest_lines(VAL)
