@@ -2,7 +2,7 @@
 import { DATA, countUp, h, pageTitle } from "./ui.js";
 import { hbars, matrix, strip } from "./charts.js";
 
-const GROUPS = [["held_out_all", "Held-out, all", "56 claims the rules never saw"], ["held_out_hand_labelled", "Held-out, hand-labelled", "written by hand, labels by a claims handler"],
+const GROUPS = [["held_out_all", "Held-out, all", "56 claims the rules never saw"], ["held_out_hand_labelled", "Held-out, hand-labelled", "written by hand, labelled by the team (Marwa)"],
   ["held_out_generated", "Held-out, generated", "generated with fixed seeds"], ["dev", "Dev", "the 4 claims used while building: not independent"]];
 const pct = (v) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(1)}%`);
 const TYPES = { shift_incident_date: "Move the incident date", shift_estimate_date: "Move the estimate date", inflate_declared_amount: "Inflate the declared amount", change_estimate_amount: "Change the estimate amount",
@@ -73,7 +73,7 @@ export function renderResults(root) {
       h("section", { class: "sec tight" }, h("h2", {}, "Multimodal checks and safety"), h("dl", { class: "kpis" }, ...safety(g, DATA.robustness, kpi))),
       h("section", { class: "sec tight" }, h("h2", {}, "What the human reviewers did"), reviewers(DATA.review_metrics, kpi)),
       h("section", { class: "sec" }, h("h2", {}, "What it decided, against what it should have"), h("div", { class: "pair" }, h("figure", {}, matrix(g.decision_confusion, "Decision confusion"), h("figcaption", {}, "Decision")), h("figure", {}, matrix(g.route_confusion, "Route confusion"), h("figcaption", {}, "Route")))),
-      h("section", { class: "sec" }, h("h2", {}, "Fraud score against the claims handler's label"),
+      h("section", { class: "sec" }, h("h2", {}, "Fraud score against the held-out label"),
         h("p", { class: "lead" }, `At the official threshold 0.5 the score alone catches ${pct(official.recall)} of the fraud-labelled claims with ${official.fp} false alarms. Routing catches more: ${pct(route.recall)} of them reach fraud review, because one contradiction is enough to send a claim to a person (rule 4).`),
         h("div", { class: "slider-row" }, h("label", { for: "thr" }, "Threshold"), slider), h("p", { id: "thr-note", class: "fine" }, "Official threshold 0.5, fixed before the held-out set was seen. The slider is a reading aid, not tuning: it changes nothing in the pipeline."),
         h("div", { class: "pair wide" }, chart, read)),

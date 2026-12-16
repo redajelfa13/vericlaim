@@ -26,7 +26,7 @@ export function renderImpact(root) {
       h("div", { class: "kpi" }, h("dd", {}, "< 0.00001 EUR"), h("dt", {}, "Electricity per claim, laptop CPU"), tag("assumption"), h("p", { class: "muted" }, `${num(cpu * 1000, 1)} ms of CPU at ${I.electricity.watts} W and ${I.electricity.eur_per_kwh} EUR per kWh. ${I.electricity.note}`))),
       h("section", { class: "sec" }, h("h2", {}, "What it would mean for a team"),
         h("p", { class: "lead" }, `If a person needs ${minutes} minutes per claim, then out of 1,000 claims the ${pct(auto)} decided automatically would free about ${num(perThousand)} hours of handling time. The other ${pct(person)} still go to a person: this is a prioritiser and a drafter, not a replacement.`),
-        h("p", { class: "fine" }, "Hours freed = 1,000 × automatic share × minutes ÷ 60. The automatic share is measured on held-out claims written by us, so a real portfolio will differ. Reviewing the 56 held-out routes against the claims handler's labels: route accuracy ", pct(g.route_accuracy), "; the 3 claims routed wrongly went to fraud review instead of human review: still a person, never an automatic decision.")));
+        h("p", { class: "fine" }, "Hours freed = 1,000 × automatic share × minutes ÷ 60. The automatic share is measured on held-out claims written by us, so a real portfolio will differ. Reviewing the 56 held-out routes against our own labels: route accuracy ", pct(g.route_accuracy), "; the 3 claims routed wrongly went to fraud review instead of human review: still a person, never an automatic decision.")));
   };
   draw();
   const f = I.public_figure;
