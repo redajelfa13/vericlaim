@@ -69,3 +69,49 @@ def test_source_files_hold_arabic_only_as_escapes():
     root = Path(__file__).resolve().parents[1]
     for path in (root / "src" / "vericlaim" / "zones.py", Path(__file__)):
         assert path.read_bytes().isascii(), path
+
+
+MACHI = "\u0645\u0627\u0634\u064a"
+MA = "\u0645\u0627"
+
+
+@pytest.mark.parametrize("text", [
+    "not the left side", "pas \u00e0 gauche", "pas du c\u00f4t\u00e9 gauche",
+    "machi lisr", "mashi lisr", "mchi lisr", "machy lisr",
+])
+def test_negated_side_gives_no_side(text):
+    assert "left" not in sides_in(text)
+
+
+def test_arabic_machi_negation_gives_no_side():
+    assert sides_in(MACHI + " " + ARABIC["left"]) == frozenset()
+
+
+def test_arabic_ma_negation_gives_no_side():
+    assert sides_in(MA + " " + ARABIC["left"]) == frozenset()
+
+
+def test_only_the_negated_side_is_removed():
+    assert sides_in("machi lisr, limn") == {"right"}
+    assert sides_in("pas \u00e0 gauche mais \u00e0 droite") == {"right"}
+
+
+def test_side_both_negated_and_affirmed_gives_no_side_at_all():
+    assert sides_in("pas \u00e0 gauche ... choc \u00e0 gauche, avant") == frozenset()
+
+
+def test_negation_stops_at_punctuation_including_the_arabic_question_mark():
+    what_happened = MA + " \u0648\u0642\u0639\u061f "  # "what happened?"
+    assert sides_in(what_happened + HIT_ME_FROM + ARABIC["left"]) == {"left"}
+
+
+def test_negation_stops_at_the_arabic_comma():
+    assert sides_in(MACHI + " " + ARABIC["left"] + "\u060c " + ARABIC["right"]) == {"right"}
+
+
+def test_negation_more_than_two_words_away_does_not_apply():
+    assert sides_in("pas de souci le choc est a gauche") == {"left"}
+
+
+def test_no_is_not_a_negation_word():
+    assert sides_in("no notable damage (front)") == {"front"}

@@ -31,6 +31,12 @@ _WORDS = {
     "side": ("lateral", "laterale", "cote", "side"),
 }
 _PATTERNS = {side: re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b") for side, words in _WORDS.items()}
+# A negation word cancels a side named after it, at most 2 words between and no punctuation between (D62).
+# "no", "never" and "n't" are not negation words here: "no notable damage (front)" still names the front.
+NEGATIONS = frozenset({"not", "pas", "machi", "mashi", "mchi", "machy", ARABIC_WORDS["machi"], ARABIC_WORDS["ma"]})
+NEGATION_WINDOW = 3  # the negation word and up to 2 words between it and the side
+_BREAK = re.compile(r"[.,;:!?()\n\u060c\u061b\u061f]")  # also the Arabic comma, semicolon and question mark
+_TOKEN = re.compile(r"[\w']+")
 
 
 def _plain(text: str) -> str:
@@ -38,12 +44,29 @@ def _plain(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
 
 
+def _negated(plain: str, start: int) -> bool:
+    """True when a negation word comes just before position `start` (same clause, within the window)."""
+    clause = _BREAK.split(plain[:start])[-1]
+    return any(word in NEGATIONS for word in _TOKEN.findall(clause)[-NEGATION_WINDOW:])
+
+
 def sides_in(text: object) -> frozenset[str]:
-    """The sides (`left`, `right`, `front`, `rear`, `side`) a text mentions."""
+    """The sides (`left`, `right`, `front`, `rear`, `side`) a text states.
+
+    A negated side ("pas a gauche", "machi lisr") is not stated. A side that is both negated and stated in the
+    same text is a contradiction: the text then gives no side at all, never a guess.
+    """
     if not isinstance(text, str):
         return frozenset()
     plain = _plain(text)
-    return frozenset(side for side, pattern in _PATTERNS.items() if pattern.search(plain))
+    stated: set[str] = set()
+    negated: set[str] = set()
+    for side, pattern in _PATTERNS.items():
+        for m in pattern.finditer(plain):
+            (negated if _negated(plain, m.start()) else stated).add(side)
+    if stated & negated:
+        return frozenset()
+    return frozenset(stated)
 
 
 def conflicts(a: frozenset[str], b: frozenset[str]) -> list[str]:
