@@ -2,7 +2,7 @@
 
 Runs on Ollama (local, free, no data leaves the machine). The model gets the contract clauses, the policy, the claim
 and the text of each attachment (for a drawing: its title, description and captions, not the pixels). No examples,
-no labels. Results are added to `reports/eval_v2.json` under the system name `llm:<model>`.
+no labels. The prompt is scripts/prompts/llm_baseline.txt. Results go to `reports/eval_v2_llm.json` under the system name `llm:<model>`.
 
     ollama serve &
     ollama pull qwen2.5:7b-instruct
@@ -29,27 +29,8 @@ import evaluate  # noqa: E402
 HOST = "http://127.0.0.1:11434"
 CLAUSES = ROOT / "data" / "synthetic-dataset" / "contracts" / "auto-policy-synthetic.md"
 OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 300}
-PROMPT = """You triage car insurance claims. Use only the contract and the file below.
-
-CONTRACT
-{clauses}
-
-POLICY
-{policy}
-
-CLAIM
-{claim}
-
-ATTACHMENTS
-{attachments}
-
-Answer with one JSON object and nothing else:
-{{"decision": "covered" | "not_covered" | "undetermined",
-  "route": "automatic" | "human_review" | "fraud_review",
-  "fraud_score": number from 0 to 1}}
-route: "automatic" = settled or refused without a person; "human_review" = a person must check;
-"fraud_review" = a fraud investigator must check.
-"""
+PROMPT = ROOT / "scripts" / "prompts" / "llm_baseline.txt"  # filled with str.format
+LLM_REPORT = ROOT / "reports" / "eval_v2_llm.json"
 
 
 def attachment_text(path: Path) -> str:
@@ -70,7 +51,7 @@ def build_prompt(item: dict[str, Any]) -> str:
     files = claim.pop("attachments", [])
     policy = next((p.model_dump(mode="json") for p in item["policies"] if p.policy_id == claim["policy_id"]), None)
     attachments = "\n\n".join(f"[{Path(f).name}]\n{attachment_text(item['base_dir'] / f)}" for f in files)
-    return PROMPT.format(clauses=CLAUSES.read_text(encoding="utf-8"),
+    return PROMPT.read_text(encoding="utf-8").format(clauses=CLAUSES.read_text(encoding="utf-8"),
                          policy=json.dumps(policy) if policy else "No policy with this number was found.",
                          claim=json.dumps(claim, ensure_ascii=False), attachments=attachments or "None.")
 
@@ -144,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
                    "unparseable": sum(r["unparseable"] for r in rows),
                    "invalid_field": sum(r["invalid_field"] for r in rows), "hardware": evaluate.hardware(),
                    "claims": [{k: v for k, v in r.items() if k not in ("expected", "fraud_risk")} for r in rows]})
-    eval_v2.save(f"llm:{args.model}", result, digest)
+    eval_v2.save(f"llm:{args.model}", result, digest, LLM_REPORT)
     print(json.dumps({k: result[k] for k in ("decision", "route", "fraud", "latency_ms", "unparseable",
                                              "invalid_field")}, indent=2))
     return 0
