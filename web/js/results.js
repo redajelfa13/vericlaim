@@ -2,7 +2,7 @@
 import { DATA, countUp, h, pageTitle } from "./ui.js";
 import { hbars, matrix, strip } from "./charts.js";
 
-const GROUPS = [["held_out_all", "Held-out, all", "56 claims the rules never saw"], ["held_out_hand_labelled", "Held-out, hand-labelled", "written by hand, labelled by the team (Marwa)"],
+const GROUPS = [["held_out_all", "Held-out, all", "56 claims the rules never saw"], ["held_out_hand_labelled", "Held-out, hand-labelled", "written by hand, labelled by the team (Reda, Marwa)"],
   ["held_out_generated", "Held-out, generated", "generated with fixed seeds"], ["dev", "Dev", "the 4 claims used while building: not independent"]];
 const pct = (v) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(1)}%`);
 const TYPES = { shift_incident_date: "Move the incident date", shift_estimate_date: "Move the estimate date", inflate_declared_amount: "Inflate the declared amount", change_estimate_amount: "Change the estimate amount",
