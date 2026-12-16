@@ -44,11 +44,26 @@ def git(*args: str, cwd: Path) -> str:
     return done.stdout.strip()
 
 
+def identity() -> list[str]:
+    """Return the `-c` options that author the gh-pages commit with your git identity, or exit if none is set."""
+    options = []
+    for key in ("user.name", "user.email"):
+        try:
+            value = git("config", key, cwd=ROOT)
+        except SystemExit:
+            value = ""
+        if not value:
+            raise SystemExit(f'No git identity: {key} is not set. Run: git config {key} "..." and publish again.')
+        options += ["-c", f"{key}={value}"]
+    return options
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--dry-run", action="store_true", help="commit in a temporary folder and push nothing")
     parser.add_argument("--remote", default=DEFAULT_REMOTE, help=f"remote to publish to (default: {DEFAULT_REMOTE})")
     args = parser.parse_args(argv)
+    author = identity()
     from build_pages import build
 
     site = build()
@@ -59,9 +74,8 @@ def main(argv: list[str] | None = None) -> int:
         work = Path(tmp) / "site"
         shutil.copytree(site, work)
         git("init", "-q", "-b", BRANCH, cwd=work)
-        git("-c", "user.name=VeriClaim build", "-c", "user.email=build@users.noreply.github.com", "add", "-A", cwd=work)
-        git("-c", "user.name=VeriClaim build", "-c", "user.email=build@users.noreply.github.com",
-            "commit", "-q", "-m", f"Static site built from {head}", cwd=work)
+        git("add", "-A", cwd=work)
+        git(*author, "commit", "-q", "-m", f"Static site built from {head}", cwd=work)
         if args.dry_run:
             print(f"dry run: {git('rev-list', '--count', 'HEAD', cwd=work)} commit, {len(git('ls-files', cwd=work).splitlines())} files, nothing pushed")
             return 0

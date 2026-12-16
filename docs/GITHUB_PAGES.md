@@ -15,6 +15,8 @@ impact) works the same. Run the repository locally for live attacks (`python scr
   *push* url and refuses, with an error, any url containing `HANINIMarwa/HackShield-Graduate-Hackathon-2026` or
   `NO_PUSH_TO_AXA_FORK`: the AXA submission fork is frozen and is never published to. `--dry-run` builds and commits in
   a temporary folder and pushes nothing.
+  The `gh-pages` commit is authored with your own git identity (`git config user.name` and `user.email`); the script
+  stops with an error if either one is not set.
 - `python scripts/export_attack_replay.py` regenerates `web/data/attack_replay.json` (only needed after a change to the
   attacks or the pipeline; the output is deterministic).
 
