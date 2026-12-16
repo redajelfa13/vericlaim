@@ -51,6 +51,30 @@ def _day_month(evidences: list[Evidence]) -> Optional[tuple[int, int]]:
     return (month, day) if isinstance(day, int) and isinstance(month, int) else None
 
 
+def currency_of(evidences: list[Evidence], evidence_id: str) -> Optional[str]:
+    """Currency of an amount evidence: "EUR" for `amount_eur`, else its `currency` attribute (D62); None if absent."""
+    for ev in evidences:
+        if ev.evidence_id == evidence_id:
+            return "EUR" if ev.attributes.get("amount_eur") is not None else ev.attributes.get("currency")
+    return None
+
+
+_AMOUNT_SOURCES = (("estimate amount", "ev-pdf-estimate-amount"), ("voice amount", "ev-audio-amount"))
+
+
+def currency_issues(evidences: list[Evidence]) -> list[str]:
+    """Soft issues (D62): an amount in another currency than the declared amount is never compared or converted;
+    the claim goes to a human (ambiguous, rule 4) and the fraud score is not touched."""
+    declared = currency_of(evidences, "ev-form-amount")
+    issues = []
+    for label, evidence_id in _AMOUNT_SOURCES:
+        other = currency_of(evidences, evidence_id)
+        if declared and other and other != declared:
+            issues.append(f"The {label} is in {other} ({evidence_id}) and the declared amount in {declared} "
+                          "(ev-form-amount): different currencies are not compared.")
+    return issues
+
+
 def parse_date(value) -> Optional[dt.date]:
     try:
         return dt.date.fromisoformat(value) if value else None
@@ -165,6 +189,6 @@ def audit(evidences: list[Evidence]) -> Consistency:
 
     cross_hard, cross_soft = cross_modal(evidences)
     hard += cross_hard
-    soft += cross_soft + audio_conflicts(evidences)
+    soft += cross_soft + audio_conflicts(evidences) + currency_issues(evidences)
     status = "inconsistent" if hard else "ambiguous" if soft else "consistent"
     return Consistency(status=status, issues=hard + soft)
