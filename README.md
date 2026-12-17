@@ -20,6 +20,8 @@
 | --- | --- | --- | --- |
 | 100.0 % | 94.6 % | 88.9 % (reported only; official threshold is 0.5) | **16.7 %** (the score alone misses most; routing catches more) |
 
+**Harder set (v2, 125 new synthetic claims):** the same rules drop to **64.0 % decision and 50.4 % route accuracy**, mostly because the estimate reader misses new wording. [Results v2](#results-v2-125-synthetic-claims-with-new-wording).
+
 **Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [Results](#results-baseline-v1-held-out-run-once).
 
 **What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
@@ -265,3 +267,19 @@ Measured by `python scripts/evaluate.py --held-out` (`reports/metrics.json`). No
 | Cost per claim | 0 API calls, 0 EUR | 0 API calls, 0 EUR |
 
 **Fraud limit:** at 0.5 the score finds only 2 of 12 high-risk claims; the routing finds 9 of 12 through the consistency rule. Next step: calibrate the threshold on a separate validation set. Details by group (hand-labelled, generated), latency and cost: `docs/decisions.md`, "Results".
+
+## Results v2 (125 synthetic claims with new wording)
+
+A second set (`data/val_v2/`), frozen before either system ran on it, to compare the unchanged rules engine with a small local LLM (`qwen2.5:7b-instruct`, zero-shot). Synthetic claims, written by an AI assistant: not real insurance data.
+
+| Metric (v2) | rules engine | local LLM | most frequent answer |
+| --- | --- | --- | --- |
+| Decision accuracy (125) | 64.0 % | 46.4 % | 40.8 % |
+| Route accuracy (125) | 50.4 % | 64.8 % | 59.2 % |
+| Decision, estimate with the old wording (51) | 86.3 % | 54.9 % | |
+| Decision, estimate with new wording (61) | 37.7 % | 49.2 % | |
+| Fraud recall @0.5 (27 positives) | 0 % | 22.2 % | |
+| Fraud recall @0.3 | 37.0 % | 22.2 % | |
+| Mean latency | 4.8 ms (CPU) | 566 ms (laptop GPU) | |
+
+Method, examples, causes and limits: [docs/EVALUATION_V2.md](docs/EVALUATION_V2.md). Sources: `reports/eval_v2.json`, `reports/eval_v2_llm.json`.
