@@ -232,15 +232,15 @@ def test_polish_results_rows_wording_and_thumbnails():
     _run(check)
 
 
-def test_results_page_shows_the_independent_ring_set_next_to_the_dev_one():
+def test_results_page_shows_the_second_ring_set_next_to_the_dev_one():
     def check(page, base):
         page.goto(f"{base}/index.html#/results")
         page.wait_for_selector(".kpis")
         cards = [" ".join(t.split()) for t in page.locator(".kpi").all_inner_texts()]
         dev = next(c for c in cards if "Dev set (rule author's history)" in c)
-        independent = next(c for c in cards if "Independent set (42 claims, labelled by Marwa)" in c)
+        second = next(c for c in cards if "Second ring set (42 claims, by the team: Reda, Marwa)" in c)
         assert "3 of 3 rings" in dev and "precision 100.0%, recall 100.0%" in dev
-        assert "2 of 3 rings" in independent and "precision 57.1%, recall 66.7%" in independent
+        assert "2 of 3 rings" in second and "precision 57.1%, recall 66.7%" in second
         assert "until a separate set is tested" not in page.inner_text("#screen")
     _run(check)
 
@@ -481,8 +481,8 @@ def test_voice_evidence_is_labelled_honestly_everywhere():
     assert "S.voice.note" in (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
 
 
-def test_metrics_lead_with_honest_numbers_and_the_independent_ring_set():
-    """Headline = rules engine on 56 frozen synthetic claims, four numbers side by side; rings: independent set before dev."""
+def test_metrics_lead_with_honest_numbers_and_the_second_ring_set():
+    """Headline = rules engine on 56 frozen synthetic claims, four numbers side by side; rings: second set before dev."""
     reports = WEB.parent / "reports"
     group = json.loads((reports / "metrics.json").read_text(encoding="utf-8"))["groups"]["held_out_all"]
     ring = json.loads((reports / "ring_metrics_independent.json").read_text(encoding="utf-8"))["claim_level"]
@@ -493,9 +493,9 @@ def test_metrics_lead_with_honest_numbers_and_the_independent_ring_set():
         text = (WEB.parent / rel).read_text(encoding="utf-8")
         assert "Rules engine evaluated on 56 frozen synthetic claims" in text, rel
         assert all(n in text for n in headline + rings), rel
-        assert text.index("Independent set") < text.index("Dev set") if rel == "README.md" else text.index("independent set first") < text.index("Dev set"), rel
+        assert text.index("Second ring set") < text.index("Dev set") if rel == "README.md" else text.index("second ring set first") < text.index("Dev set"), rel
     story = (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
     assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and 'label: "decisions correct", note: `${g.n} held-out claims`' not in story
     results = (WEB / "js" / "results.js").read_text(encoding="utf-8")
-    assert "Rules engine evaluated on" in results and results.index("Independent set") < results.index("Dev set")
+    assert "Rules engine evaluated on" in results and results.index("Second ring set") < results.index("Dev set")
 

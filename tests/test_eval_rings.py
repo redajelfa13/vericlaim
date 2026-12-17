@@ -1,4 +1,4 @@
-"""The independent ring test set `data/eval-rings/` is valid and frozen.
+"""The second ring test set `data/eval-rings/` is valid and frozen.
 
 `data/eval-rings/FROZEN.sha256` lists the SHA-256 of every file of the set (sha256sum format, paths relative to
 `data/eval-rings/`). Any change, addition or removal of a file breaks `test_ring_set_matches_frozen_hashes`.

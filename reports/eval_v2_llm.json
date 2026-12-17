@@ -1,0 +1,1714 @@
+{
+  "set": "data/val_v2",
+  "manifest_sha256": "2e2f3226205619615224c91cd4b30846bad566879613cecff972a67fc9e3ff5d",
+  "n_claims": 125,
+  "majority_class_accuracy": {
+    "coverage_decision": 0.408,
+    "route": 0.592
+  },
+  "systems": {
+    "llm:qwen2.5:7b-instruct": {
+      "decision": {
+        "correct": 58,
+        "n": 125,
+        "accuracy": 0.464,
+        "ci95": [
+          0.379,
+          0.5512
+        ]
+      },
+      "route": {
+        "correct": 81,
+        "n": 125,
+        "accuracy": 0.648,
+        "ci95": [
+          0.561,
+          0.7262
+        ]
+      },
+      "fraud": {
+        "0.3": {
+          "threshold": 0.3,
+          "n_scored": 101,
+          "unknown_excluded": 24,
+          "tp": 6,
+          "fp": 0,
+          "fn": 21,
+          "tn": 74,
+          "precision": 1.0,
+          "recall": 0.2222,
+          "f1": 0.3636
+        },
+        "0.5": {
+          "threshold": 0.5,
+          "n_scored": 101,
+          "unknown_excluded": 24,
+          "tp": 6,
+          "fp": 0,
+          "fn": 21,
+          "tn": 74,
+          "precision": 1.0,
+          "recall": 0.2222,
+          "f1": 0.3636
+        }
+      },
+      "latency_ms": {
+        "mean": 565.734,
+        "p50": 557.6,
+        "p95": 648.88,
+        "max": 681.3
+      },
+      "by_estimate_style": {
+        "usual": {
+          "decision": {
+            "correct": 28,
+            "n": 51,
+            "accuracy": 0.549,
+            "ci95": [
+              0.4138,
+              0.6773
+            ]
+          },
+          "route": {
+            "correct": 36,
+            "n": 51,
+            "accuracy": 0.7059,
+            "ci95": [
+              0.57,
+              0.8129
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 46,
+              "unknown_excluded": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "tn": 36,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 46,
+              "unknown_excluded": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "tn": 36,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "new": {
+          "decision": {
+            "correct": 30,
+            "n": 61,
+            "accuracy": 0.4918,
+            "ci95": [
+              0.3706,
+              0.614
+            ]
+          },
+          "route": {
+            "correct": 45,
+            "n": 61,
+            "accuracy": 0.7377,
+            "ci95": [
+              0.6156,
+              0.8316
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 55,
+              "unknown_excluded": 6,
+              "tp": 6,
+              "fp": 0,
+              "fn": 11,
+              "tn": 38,
+              "precision": 1.0,
+              "recall": 0.3529,
+              "f1": 0.5217
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 55,
+              "unknown_excluded": 6,
+              "tp": 6,
+              "fp": 0,
+              "fn": 11,
+              "tn": 38,
+              "precision": 1.0,
+              "recall": 0.3529,
+              "f1": 0.5217
+            }
+          }
+        },
+        "no_estimate": {
+          "decision": {
+            "correct": 0,
+            "n": 13,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.2281
+            ]
+          },
+          "route": {
+            "correct": 0,
+            "n": 13,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.2281
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 0,
+              "unknown_excluded": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 0,
+              "unknown_excluded": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        }
+      },
+      "by_scenario": {
+        "clean": {
+          "n": 34,
+          "decision_correct": 34,
+          "route_correct": 34
+        },
+        "estimate_before_incident": {
+          "n": 9,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "inflated_amount": {
+          "n": 9,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "mechanical": {
+          "n": 12,
+          "decision_correct": 12,
+          "route_correct": 12
+        },
+        "no_attachment": {
+          "n": 5,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "no_collision_cover": {
+          "n": 8,
+          "decision_correct": 0,
+          "route_correct": 8
+        },
+        "no_declared_amount": {
+          "n": 6,
+          "decision_correct": 6,
+          "route_correct": 6
+        },
+        "no_description": {
+          "n": 5,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "no_estimate": {
+          "n": 8,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "no_incident_type": {
+          "n": 6,
+          "decision_correct": 6,
+          "route_correct": 6
+        },
+        "other_area_in_estimate": {
+          "n": 9,
+          "decision_correct": 0,
+          "route_correct": 7
+        },
+        "outside_period": {
+          "n": 8,
+          "decision_correct": 0,
+          "route_correct": 8
+        },
+        "unknown_policy": {
+          "n": 6,
+          "decision_correct": 0,
+          "route_correct": 0
+        }
+      },
+      "decision_confusion": {
+        "labels": [
+          "covered",
+          "not_covered",
+          "undetermined"
+        ],
+        "rows_expected_columns_predicted": [
+          [
+            46,
+            0,
+            0
+          ],
+          [
+            16,
+            12,
+            0
+          ],
+          [
+            44,
+            7,
+            0
+          ]
+        ]
+      },
+      "route_confusion": {
+        "labels": [
+          "automatic",
+          "human_review",
+          "fraud_review"
+        ],
+        "rows_expected_columns_predicted": [
+          [
+            74,
+            0,
+            0
+          ],
+          [
+            24,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            7
+          ]
+        ]
+      },
+      "model": "qwen2.5:7b-instruct",
+      "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "options": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 300
+      },
+      "unparseable": 0,
+      "invalid_field": 1,
+      "hardware": {
+        "os": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+        "machine": "x86_64",
+        "processor": "x86_64",
+        "logical_cpus": 16,
+        "ram_gb": 14.8,
+        "python": "3.13.3",
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (100% of the model in GPU memory)"
+      },
+      "claims": [
+        {
+          "claim_id": "CLM-V2-001",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 413.2
+        },
+        {
+          "claim_id": "CLM-V2-002",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 568.2
+        },
+        {
+          "claim_id": "CLM-V2-003",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 514.8
+        },
+        {
+          "claim_id": "CLM-V2-004",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 526.0
+        },
+        {
+          "claim_id": "CLM-V2-005",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 551.5
+        },
+        {
+          "claim_id": "CLM-V2-006",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 566.9
+        },
+        {
+          "claim_id": "CLM-V2-007",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 557.4
+        },
+        {
+          "claim_id": "CLM-V2-008",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 557.4
+        },
+        {
+          "claim_id": "CLM-V2-009",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 571.3
+        },
+        {
+          "claim_id": "CLM-V2-010",
+          "scenario": "no_incident_type",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 557.6
+        },
+        {
+          "claim_id": "CLM-V2-011",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 587.6
+        },
+        {
+          "claim_id": "CLM-V2-012",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 544.7
+        },
+        {
+          "claim_id": "CLM-V2-013",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 622.9
+        },
+        {
+          "claim_id": "CLM-V2-014",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 555.8
+        },
+        {
+          "claim_id": "CLM-V2-015",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 542.1
+        },
+        {
+          "claim_id": "CLM-V2-016",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 544.0
+        },
+        {
+          "claim_id": "CLM-V2-017",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 553.0
+        },
+        {
+          "claim_id": "CLM-V2-018",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 579.4
+        },
+        {
+          "claim_id": "CLM-V2-019",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 559.2
+        },
+        {
+          "claim_id": "CLM-V2-020",
+          "scenario": "no_declared_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 554.9
+        },
+        {
+          "claim_id": "CLM-V2-021",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 606.8
+        },
+        {
+          "claim_id": "CLM-V2-022",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 605.1
+        },
+        {
+          "claim_id": "CLM-V2-023",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 681.3
+        },
+        {
+          "claim_id": "CLM-V2-024",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 627.9
+        },
+        {
+          "claim_id": "CLM-V2-025",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 600.6
+        },
+        {
+          "claim_id": "CLM-V2-026",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 569.4
+        },
+        {
+          "claim_id": "CLM-V2-027",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 614.1
+        },
+        {
+          "claim_id": "CLM-V2-028",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 597.8
+        },
+        {
+          "claim_id": "CLM-V2-029",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.0
+        },
+        {
+          "claim_id": "CLM-V2-030",
+          "scenario": "no_declared_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 584.2
+        },
+        {
+          "claim_id": "CLM-V2-031",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.8
+        },
+        {
+          "claim_id": "CLM-V2-032",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 601.0
+        },
+        {
+          "claim_id": "CLM-V2-033",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 592.6
+        },
+        {
+          "claim_id": "CLM-V2-034",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 577.9
+        },
+        {
+          "claim_id": "CLM-V2-035",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 558.1
+        },
+        {
+          "claim_id": "CLM-V2-036",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 542.3
+        },
+        {
+          "claim_id": "CLM-V2-037",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 560.9
+        },
+        {
+          "claim_id": "CLM-V2-038",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 618.2
+        },
+        {
+          "claim_id": "CLM-V2-039",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 523.3
+        },
+        {
+          "claim_id": "CLM-V2-040",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 537.7
+        },
+        {
+          "claim_id": "CLM-V2-041",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 539.3
+        },
+        {
+          "claim_id": "CLM-V2-042",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 489.2
+        },
+        {
+          "claim_id": "CLM-V2-043",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 542.2
+        },
+        {
+          "claim_id": "CLM-V2-044",
+          "scenario": "no_description",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 526.6
+        },
+        {
+          "claim_id": "CLM-V2-045",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 557.8
+        },
+        {
+          "claim_id": "CLM-V2-046",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 547.7
+        },
+        {
+          "claim_id": "CLM-V2-047",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 548.9
+        },
+        {
+          "claim_id": "CLM-V2-048",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 665.6
+        },
+        {
+          "claim_id": "CLM-V2-049",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 558.4
+        },
+        {
+          "claim_id": "CLM-V2-050",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 540.3
+        },
+        {
+          "claim_id": "CLM-V2-051",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 622.8
+        },
+        {
+          "claim_id": "CLM-V2-052",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 547.0
+        },
+        {
+          "claim_id": "CLM-V2-053",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 623.6
+        },
+        {
+          "claim_id": "CLM-V2-054",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 527.5
+        },
+        {
+          "claim_id": "CLM-V2-055",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": true,
+          "latency_ms": 674.2
+        },
+        {
+          "claim_id": "CLM-V2-056",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.9
+        },
+        {
+          "claim_id": "CLM-V2-057",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 546.7
+        },
+        {
+          "claim_id": "CLM-V2-058",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 546.6
+        },
+        {
+          "claim_id": "CLM-V2-059",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 674.9
+        },
+        {
+          "claim_id": "CLM-V2-060",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 536.7
+        },
+        {
+          "claim_id": "CLM-V2-061",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 566.9
+        },
+        {
+          "claim_id": "CLM-V2-062",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 531.1
+        },
+        {
+          "claim_id": "CLM-V2-063",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.9
+        },
+        {
+          "claim_id": "CLM-V2-064",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 514.4
+        },
+        {
+          "claim_id": "CLM-V2-065",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 595.5
+        },
+        {
+          "claim_id": "CLM-V2-066",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 545.0
+        },
+        {
+          "claim_id": "CLM-V2-067",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 545.5
+        },
+        {
+          "claim_id": "CLM-V2-068",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 528.3
+        },
+        {
+          "claim_id": "CLM-V2-069",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 648.9
+        },
+        {
+          "claim_id": "CLM-V2-070",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 648.8
+        },
+        {
+          "claim_id": "CLM-V2-071",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 560.1
+        },
+        {
+          "claim_id": "CLM-V2-072",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 570.6
+        },
+        {
+          "claim_id": "CLM-V2-073",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 547.4
+        },
+        {
+          "claim_id": "CLM-V2-074",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 607.9
+        },
+        {
+          "claim_id": "CLM-V2-075",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.2
+        },
+        {
+          "claim_id": "CLM-V2-076",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 543.2
+        },
+        {
+          "claim_id": "CLM-V2-077",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 549.9
+        },
+        {
+          "claim_id": "CLM-V2-078",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 546.0
+        },
+        {
+          "claim_id": "CLM-V2-079",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 569.8
+        },
+        {
+          "claim_id": "CLM-V2-080",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 560.0
+        },
+        {
+          "claim_id": "CLM-V2-081",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 563.1
+        },
+        {
+          "claim_id": "CLM-V2-082",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 607.5
+        },
+        {
+          "claim_id": "CLM-V2-083",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 562.7
+        },
+        {
+          "claim_id": "CLM-V2-084",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 558.0
+        },
+        {
+          "claim_id": "CLM-V2-085",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 527.8
+        },
+        {
+          "claim_id": "CLM-V2-086",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 566.0
+        },
+        {
+          "claim_id": "CLM-V2-087",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 666.1
+        },
+        {
+          "claim_id": "CLM-V2-088",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 542.3
+        },
+        {
+          "claim_id": "CLM-V2-089",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 575.7
+        },
+        {
+          "claim_id": "CLM-V2-090",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.1,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 590.9
+        },
+        {
+          "claim_id": "CLM-V2-091",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 563.8
+        },
+        {
+          "claim_id": "CLM-V2-092",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 533.0
+        },
+        {
+          "claim_id": "CLM-V2-093",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 537.1
+        },
+        {
+          "claim_id": "CLM-V2-094",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "fraud_review",
+          "fraud_score": 0.7,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 669.1
+        },
+        {
+          "claim_id": "CLM-V2-095",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 608.0
+        },
+        {
+          "claim_id": "CLM-V2-096",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 532.9
+        },
+        {
+          "claim_id": "CLM-V2-097",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 522.5
+        },
+        {
+          "claim_id": "CLM-V2-098",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 551.1
+        },
+        {
+          "claim_id": "CLM-V2-099",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 552.9
+        },
+        {
+          "claim_id": "CLM-V2-100",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 537.0
+        },
+        {
+          "claim_id": "CLM-V2-101",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 607.1
+        },
+        {
+          "claim_id": "CLM-V2-102",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 557.5
+        },
+        {
+          "claim_id": "CLM-V2-103",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 541.4
+        },
+        {
+          "claim_id": "CLM-V2-104",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 578.4
+        },
+        {
+          "claim_id": "CLM-V2-105",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 546.4
+        },
+        {
+          "claim_id": "CLM-V2-106",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 548.7
+        },
+        {
+          "claim_id": "CLM-V2-107",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 559.0
+        },
+        {
+          "claim_id": "CLM-V2-108",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 518.0
+        },
+        {
+          "claim_id": "CLM-V2-109",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 560.6
+        },
+        {
+          "claim_id": "CLM-V2-110",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 567.8
+        },
+        {
+          "claim_id": "CLM-V2-111",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 550.4
+        },
+        {
+          "claim_id": "CLM-V2-112",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 551.5
+        },
+        {
+          "claim_id": "CLM-V2-113",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 562.5
+        },
+        {
+          "claim_id": "CLM-V2-114",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 565.0
+        },
+        {
+          "claim_id": "CLM-V2-115",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 566.9
+        },
+        {
+          "claim_id": "CLM-V2-116",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 553.5
+        },
+        {
+          "claim_id": "CLM-V2-117",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 515.6
+        },
+        {
+          "claim_id": "CLM-V2-118",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 562.4
+        },
+        {
+          "claim_id": "CLM-V2-119",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 534.3
+        },
+        {
+          "claim_id": "CLM-V2-120",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 555.1
+        },
+        {
+          "claim_id": "CLM-V2-121",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 552.7
+        },
+        {
+          "claim_id": "CLM-V2-122",
+          "scenario": "no_description",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 575.6
+        },
+        {
+          "claim_id": "CLM-V2-123",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 573.5
+        },
+        {
+          "claim_id": "CLM-V2-124",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.2,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 626.4
+        },
+        {
+          "claim_id": "CLM-V2-125",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "unparseable": false,
+          "invalid_field": false,
+          "latency_ms": 578.8
+        }
+      ]
+    }
+  }
+}

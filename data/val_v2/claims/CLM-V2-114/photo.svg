@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Schema fictif des degats (rear)</title>
+  <desc id="desc">Voiture vue de l'arriere ; la partie touchee est pare-chocs arriere.</desc>
+  <rect width="1200" height="700" fill="#eef2f5"/>
+  <path d="M250 470 L305 260 Q330 205 390 180 L810 180 Q870 205 895 260 L950 470 Z" fill="#f9fbfa" stroke="#243746" stroke-width="12"/>
+  <path d="M460 355 L740 355 L740 455 L460 455 Z" fill="#dc4b4b" fill-opacity=".72" stroke="#a82222" stroke-width="10"/>
+  <text x="55" y="80" font-family="sans-serif" font-size="30" fill="#243746">IMAGE INVENTEE - pare-chocs arriere</text>
+</svg>

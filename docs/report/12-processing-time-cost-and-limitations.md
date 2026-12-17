@@ -72,7 +72,7 @@ The only cost is the laptop's electricity and the reviewer's time for the claims
 **Of the evaluation**
 - Only **4 dev claims** carry the organisers' labels. The 56 held-out claims are ours: synthetic, written by a team
   member, so they reflect our idea of the hard cases, not the real distribution of claims.
-- The held-out labels were set by the team (Marwa Hanini), not by a claims handler or insurance expert; there is no second annotator.
+- The held-out labels were set by the team (Reda Jelfa, Marwa Hanini), not by a claims handler or insurance expert; there is no second annotator.
 - The attack benchmark perturbs the 4 dev claims; it measures robustness, not accuracy on new claims.
 - Latency is measured on one laptop with tiny files; real PDFs and photos would be slower.
 
@@ -98,7 +98,7 @@ The only cost is the laptop's electricity and the reviewer's time for the claims
   (recall 16.7 %), because one indicator weighs 0.4 (section 10). The threshold was not changed after the run;
   calibrating weights needs a separate validation set.
 - **Fraud rings:** the ring check needs every pair in a ring to be linked, so it misses a star-shaped ring and flags
-  honest groups that share a car or a company phone (independent set: precision 57.1 %, recall 66.7 %, section 10).
+  honest groups that share a car or a company phone (second ring set, not fully independent: precision 57.1 %, recall 66.7 %, section 10).
 - **Estimates:** labelled lines only (`Montant total TTC:`, `Date du devis:`, English equivalents); PDFs need a
   text layer unless the optional OCR is switched on (D57, section 8); a UTF-16 text file is reported as `extraction_failed` instead of `low_quality`.
 - **Starter data:** `CLM-SYN-004` shares its estimate with `CLM-SYN-001`, which makes it a fraud false positive

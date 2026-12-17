@@ -14,7 +14,7 @@ Rule: every number comes from `results/`, `docs/decisions.md` or the test suite;
 | 7 Test cases and protocol | [07-test-cases-and-protocol.md](07-test-cases-and-protocol.md) | tests, evaluation protocol and attack benchmark |
 | 8 Results and metrics | [08-results-and-metrics.md](08-results-and-metrics.md) | dev, held-out baseline v1 (`reports/metrics.json`), attack bench |
 | 9 Examples: correct, errors, false positives | [09-examples.md](09-examples.md) | dev, attack benchmark, 3 held-out examples from baseline v1 |
-| 10 Fraud-detection performance | [10-fraud-detection-performance.md](10-fraud-detection-performance.md) | dev, held-out baseline v1, rings (dev + independent set) |
+| 10 Fraud-detection performance | [10-fraud-detection-performance.md](10-fraud-detection-performance.md) | dev, held-out baseline v1, rings (dev + second set) |
 | 11 Decision accuracy and human-review rate | [11-decision-accuracy-and-human-review-rate.md](11-decision-accuracy-and-human-review-rate.md) | dev, held-out baseline v1 |
 | 12 Processing time, cost and limitations | [12-processing-time-cost-and-limitations.md](12-processing-time-cost-and-limitations.md) | dev, held-out baseline v1, Whisper small vs base |
 | 13 Challenges and future improvements | [13-challenges-and-future-improvements.md](13-challenges-and-future-improvements.md) | difficulties met and next steps |

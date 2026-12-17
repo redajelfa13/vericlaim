@@ -5767,7 +5767,7 @@ window.VERICLAIM_DATA = {
      "data/eval/generated"
     ]
    },
-   "labels": "hand-labelled set: labelled by the team (Marwa), not by a claims handler (D31); generated: scenario label; dev: starter pack; `notes` marks expected disagreements",
+   "labels": "hand-labelled set: labelled by the team (Reda, Marwa), not by a claims handler (D31); generated: scenario label; dev: starter pack; `notes` marks expected disagreements",
    "fraud_positive": "label high; predicted = score >= threshold whatever the route (D12)",
    "thresholds": [
     0.3,
@@ -12736,7 +12736,7 @@ window.VERICLAIM_DATA = {
   "generated_at": "2026-12-09T23:16:36"
  },
  "ring_metrics_independent": {
-  "set": "independent (Marwa)",
+  "set": "team-written (Reda, Marwa), not fully independent",
   "rule": {
    "min_claims": 3,
    "min_shared_types": 2,
@@ -12837,7 +12837,7 @@ window.VERICLAIM_DATA = {
   "figures/fig_held_out_hand_labelled_latency.png"
  ],
  "known_limits": [
-  "Fraud ring (D44): the history is synthetic and written by the rules author, so the ring numbers (`reports/ring_metrics.json`) are dev numbers, not independent results (an independent set of 42 claims labelled by Marwa found 2 of 3 rings (precision 57.1 %, recall 66.7 %, reports/ring_metrics_independent.json)). The match is exact after normalisation (case, spaces, dashes in phones, plates and accounts): a typo or another spelling of an address is not matched. The rule needs every pair of the cluster to share 2 identifier types, so a chain of claims or a ring whose pairs share only one type is missed. Two claims that share only an address and a phone are shown as household context (no score); the refinement that does this was tuned on our own dev history (before: 3 false positives on the household decoy, after: 0), so its 100 % precision is optimistic. A family that also shares a car (plate) or a bank account can still look like a ring, which is why the indicator goes to a human and is never a finding. The 4 dev and 56 held-out claims carry no identifiers, so the ring check was not measured on them. Pseudonyms (salted SHA-256) keep raw values off screens, logs and files, but a guessable value such as a phone number could be brute-forced by someone holding the salt: this is not anonymisation against a stolen database. A real deployment would need a legal basis for comparing identifiers across claims.",
+  "Fraud ring (D44): the history is synthetic and written by the rules author, so the ring numbers (`reports/ring_metrics.json`) are dev numbers, not independent results (a second set of 42 claims, written and labelled by the team (Reda, Marwa) and not fully independent, found 2 of 3 rings (precision 57.1 %, recall 66.7 %, reports/ring_metrics_independent.json)). The match is exact after normalisation (case, spaces, dashes in phones, plates and accounts): a typo or another spelling of an address is not matched. The rule needs every pair of the cluster to share 2 identifier types, so a chain of claims or a ring whose pairs share only one type is missed. Two claims that share only an address and a phone are shown as household context (no score); the refinement that does this was tuned on our own dev history (before: 3 false positives on the household decoy, after: 0), so its 100 % precision is optimistic. A family that also shares a car (plate) or a bank account can still look like a ring, which is why the indicator goes to a human and is never a finding. The 4 dev and 56 held-out claims carry no identifiers, so the ring check was not measured on them. Pseudonyms (salted SHA-256) keep raw values off screens, logs and files, but a guessable value such as a phone number could be brute-forced by someone holding the salt: this is not anonymisation against a stolen database. A real deployment would need a legal basis for comparing identifiers across claims.",
   "CLM-SYN-004 shares its repair estimate with CLM-SYN-001; its fraud label (`low`) disagrees with the contradictions present in its files (see D10).",
   "A UTF-16 `.txt` estimate (Notepad \"Unicode\") is read as garbage and reported as `extraction_failed` (\"amount not found\") instead of `low_quality`. UTF-8 (with or without BOM) and latin-1 are supported.",
   "In the sample-claim format (`data/sample-claim/claim.json`), the inline `policy.coverage` and `policy.deductible_eur` are ignored: the policy always comes from `policies.json`.",

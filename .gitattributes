@@ -2,3 +2,5 @@
 data/eval/** -text
 # Independent ring test set: frozen by data/eval-rings/FROZEN.sha256, same rule.
 data/eval-rings/** -text
+# Validation set v2: files are hashed in data/val_v2/MANIFEST.sha256, so Git must never change line endings there.
+data/val_v2/** -text

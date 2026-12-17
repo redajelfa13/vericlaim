@@ -1,0 +1,1815 @@
+{
+  "set": "data/val_v2",
+  "manifest_sha256": "2e2f3226205619615224c91cd4b30846bad566879613cecff972a67fc9e3ff5d",
+  "n_claims": 125,
+  "majority_class_accuracy": {
+    "coverage_decision": 0.408,
+    "route": 0.592
+  },
+  "systems": {
+    "rules": {
+      "decision": {
+        "correct": 80,
+        "n": 125,
+        "accuracy": 0.64,
+        "ci95": [
+          0.5528,
+          0.7188
+        ]
+      },
+      "route": {
+        "correct": 63,
+        "n": 125,
+        "accuracy": 0.504,
+        "ci95": [
+          0.4175,
+          0.5902
+        ]
+      },
+      "fraud": {
+        "0.3": {
+          "threshold": 0.3,
+          "n_scored": 101,
+          "unknown_excluded": 24,
+          "tp": 10,
+          "fp": 0,
+          "fn": 17,
+          "tn": 74,
+          "precision": 1.0,
+          "recall": 0.3704,
+          "f1": 0.5406
+        },
+        "0.5": {
+          "threshold": 0.5,
+          "n_scored": 101,
+          "unknown_excluded": 24,
+          "tp": 0,
+          "fp": 0,
+          "fn": 27,
+          "tn": 74,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "latency_ms": {
+        "mean": 4.788,
+        "p50": 3.839,
+        "p95": 6.713,
+        "max": 84.779
+      },
+      "by_estimate_style": {
+        "usual": {
+          "decision": {
+            "correct": 44,
+            "n": 51,
+            "accuracy": 0.8627,
+            "ci95": [
+              0.7428,
+              0.9319
+            ]
+          },
+          "route": {
+            "correct": 44,
+            "n": 51,
+            "accuracy": 0.8627,
+            "ci95": [
+              0.7428,
+              0.9319
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 46,
+              "unknown_excluded": 5,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "tn": 36,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 46,
+              "unknown_excluded": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 10,
+              "tn": 36,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "new": {
+          "decision": {
+            "correct": 23,
+            "n": 61,
+            "accuracy": 0.377,
+            "ci95": [
+              0.2661,
+              0.5025
+            ]
+          },
+          "route": {
+            "correct": 6,
+            "n": 61,
+            "accuracy": 0.0984,
+            "ci95": [
+              0.0459,
+              0.1984
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 55,
+              "unknown_excluded": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 17,
+              "tn": 38,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 55,
+              "unknown_excluded": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 17,
+              "tn": 38,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          }
+        },
+        "no_estimate": {
+          "decision": {
+            "correct": 13,
+            "n": 13,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7719,
+              1.0
+            ]
+          },
+          "route": {
+            "correct": 13,
+            "n": 13,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7719,
+              1.0
+            ]
+          },
+          "fraud": {
+            "0.3": {
+              "threshold": 0.3,
+              "n_scored": 0,
+              "unknown_excluded": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "0.5": {
+              "threshold": 0.5,
+              "n_scored": 0,
+              "unknown_excluded": 13,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            }
+          }
+        }
+      },
+      "by_scenario": {
+        "clean": {
+          "n": 34,
+          "decision_correct": 14,
+          "route_correct": 14
+        },
+        "estimate_before_incident": {
+          "n": 9,
+          "decision_correct": 9,
+          "route_correct": 4
+        },
+        "inflated_amount": {
+          "n": 9,
+          "decision_correct": 9,
+          "route_correct": 5
+        },
+        "mechanical": {
+          "n": 12,
+          "decision_correct": 9,
+          "route_correct": 9
+        },
+        "no_attachment": {
+          "n": 5,
+          "decision_correct": 5,
+          "route_correct": 5
+        },
+        "no_collision_cover": {
+          "n": 8,
+          "decision_correct": 5,
+          "route_correct": 5
+        },
+        "no_declared_amount": {
+          "n": 6,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "no_description": {
+          "n": 5,
+          "decision_correct": 3,
+          "route_correct": 3
+        },
+        "no_estimate": {
+          "n": 8,
+          "decision_correct": 8,
+          "route_correct": 8
+        },
+        "no_incident_type": {
+          "n": 6,
+          "decision_correct": 0,
+          "route_correct": 0
+        },
+        "other_area_in_estimate": {
+          "n": 9,
+          "decision_correct": 9,
+          "route_correct": 1
+        },
+        "outside_period": {
+          "n": 8,
+          "decision_correct": 3,
+          "route_correct": 3
+        },
+        "unknown_policy": {
+          "n": 6,
+          "decision_correct": 6,
+          "route_correct": 6
+        }
+      },
+      "decision_confusion": {
+        "labels": [
+          "covered",
+          "not_covered",
+          "undetermined"
+        ],
+        "rows_expected_columns_predicted": [
+          [
+            14,
+            0,
+            32
+          ],
+          [
+            0,
+            17,
+            11
+          ],
+          [
+            2,
+            0,
+            49
+          ]
+        ]
+      },
+      "route_confusion": {
+        "labels": [
+          "automatic",
+          "human_review",
+          "fraud_review"
+        ],
+        "rows_expected_columns_predicted": [
+          [
+            31,
+            43,
+            0
+          ],
+          [
+            2,
+            22,
+            0
+          ],
+          [
+            0,
+            17,
+            10
+          ]
+        ]
+      },
+      "code_commit": "5df814685c8933d288c92e8e291516b70e28e792",
+      "hardware": {
+        "os": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+        "machine": "x86_64",
+        "processor": "x86_64",
+        "logical_cpus": 16,
+        "ram_gb": 14.8,
+        "python": "3.13.3",
+        "gpu": "none used"
+      },
+      "claims": [
+        {
+          "claim_id": "CLM-V2-001",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.934
+        },
+        {
+          "claim_id": "CLM-V2-002",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.749
+        },
+        {
+          "claim_id": "CLM-V2-003",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 84.779
+        },
+        {
+          "claim_id": "CLM-V2-004",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.018
+        },
+        {
+          "claim_id": "CLM-V2-005",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input"
+          ],
+          "latency_ms": 4.701
+        },
+        {
+          "claim_id": "CLM-V2-006",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.8
+        },
+        {
+          "claim_id": "CLM-V2-007",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.041
+        },
+        {
+          "claim_id": "CLM-V2-008",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.161
+        },
+        {
+          "claim_id": "CLM-V2-009",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 4.203
+        },
+        {
+          "claim_id": "CLM-V2-010",
+          "scenario": "no_incident_type",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed"
+          ],
+          "latency_ms": 4.331
+        },
+        {
+          "claim_id": "CLM-V2-011",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 4.507
+        },
+        {
+          "claim_id": "CLM-V2-012",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.293
+        },
+        {
+          "claim_id": "CLM-V2-013",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.098
+        },
+        {
+          "claim_id": "CLM-V2-014",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 8.138
+        },
+        {
+          "claim_id": "CLM-V2-015",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.211
+        },
+        {
+          "claim_id": "CLM-V2-016",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.456
+        },
+        {
+          "claim_id": "CLM-V2-017",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 4.457
+        },
+        {
+          "claim_id": "CLM-V2-018",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 4.311
+        },
+        {
+          "claim_id": "CLM-V2-019",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.134
+        },
+        {
+          "claim_id": "CLM-V2-020",
+          "scenario": "no_declared_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.279
+        },
+        {
+          "claim_id": "CLM-V2-021",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.71
+        },
+        {
+          "claim_id": "CLM-V2-022",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.646
+        },
+        {
+          "claim_id": "CLM-V2-023",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 2.726
+        },
+        {
+          "claim_id": "CLM-V2-024",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.986
+        },
+        {
+          "claim_id": "CLM-V2-025",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 6.187
+        },
+        {
+          "claim_id": "CLM-V2-026",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.617
+        },
+        {
+          "claim_id": "CLM-V2-027",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 7.162
+        },
+        {
+          "claim_id": "CLM-V2-028",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 4.472
+        },
+        {
+          "claim_id": "CLM-V2-029",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 2.087
+        },
+        {
+          "claim_id": "CLM-V2-030",
+          "scenario": "no_declared_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.855
+        },
+        {
+          "claim_id": "CLM-V2-031",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 2.775
+        },
+        {
+          "claim_id": "CLM-V2-032",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 4.109
+        },
+        {
+          "claim_id": "CLM-V2-033",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.648
+        },
+        {
+          "claim_id": "CLM-V2-034",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 6.18
+        },
+        {
+          "claim_id": "CLM-V2-035",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 8.871
+        },
+        {
+          "claim_id": "CLM-V2-036",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.692
+        },
+        {
+          "claim_id": "CLM-V2-037",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.776
+        },
+        {
+          "claim_id": "CLM-V2-038",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.653
+        },
+        {
+          "claim_id": "CLM-V2-039",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.136
+        },
+        {
+          "claim_id": "CLM-V2-040",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.28
+        },
+        {
+          "claim_id": "CLM-V2-041",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.98
+        },
+        {
+          "claim_id": "CLM-V2-042",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 2.334
+        },
+        {
+          "claim_id": "CLM-V2-043",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.42
+        },
+        {
+          "claim_id": "CLM-V2-044",
+          "scenario": "no_description",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.586
+        },
+        {
+          "claim_id": "CLM-V2-045",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.842
+        },
+        {
+          "claim_id": "CLM-V2-046",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed"
+          ],
+          "latency_ms": 3.7
+        },
+        {
+          "claim_id": "CLM-V2-047",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 3.966
+        },
+        {
+          "claim_id": "CLM-V2-048",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.572
+        },
+        {
+          "claim_id": "CLM-V2-049",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed"
+          ],
+          "latency_ms": 3.847
+        },
+        {
+          "claim_id": "CLM-V2-050",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.353
+        },
+        {
+          "claim_id": "CLM-V2-051",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.832
+        },
+        {
+          "claim_id": "CLM-V2-052",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 6.271
+        },
+        {
+          "claim_id": "CLM-V2-053",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 6.281
+        },
+        {
+          "claim_id": "CLM-V2-054",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.887
+        },
+        {
+          "claim_id": "CLM-V2-055",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.205
+        },
+        {
+          "claim_id": "CLM-V2-056",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.095
+        },
+        {
+          "claim_id": "CLM-V2-057",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.823
+        },
+        {
+          "claim_id": "CLM-V2-058",
+          "scenario": "unknown_policy",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.741
+        },
+        {
+          "claim_id": "CLM-V2-059",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.642
+        },
+        {
+          "claim_id": "CLM-V2-060",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.844
+        },
+        {
+          "claim_id": "CLM-V2-061",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 6.882
+        },
+        {
+          "claim_id": "CLM-V2-062",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.761
+        },
+        {
+          "claim_id": "CLM-V2-063",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.35
+        },
+        {
+          "claim_id": "CLM-V2-064",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 2.309
+        },
+        {
+          "claim_id": "CLM-V2-065",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.179
+        },
+        {
+          "claim_id": "CLM-V2-066",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed"
+          ],
+          "latency_ms": 5.892
+        },
+        {
+          "claim_id": "CLM-V2-067",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.812
+        },
+        {
+          "claim_id": "CLM-V2-068",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.647
+        },
+        {
+          "claim_id": "CLM-V2-069",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.317
+        },
+        {
+          "claim_id": "CLM-V2-070",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.783
+        },
+        {
+          "claim_id": "CLM-V2-071",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.762
+        },
+        {
+          "claim_id": "CLM-V2-072",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.941
+        },
+        {
+          "claim_id": "CLM-V2-073",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 4.371
+        },
+        {
+          "claim_id": "CLM-V2-074",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.971
+        },
+        {
+          "claim_id": "CLM-V2-075",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.919
+        },
+        {
+          "claim_id": "CLM-V2-076",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 4.119
+        },
+        {
+          "claim_id": "CLM-V2-077",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.881
+        },
+        {
+          "claim_id": "CLM-V2-078",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.786
+        },
+        {
+          "claim_id": "CLM-V2-079",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 6.821
+        },
+        {
+          "claim_id": "CLM-V2-080",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.124
+        },
+        {
+          "claim_id": "CLM-V2-081",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 4.26
+        },
+        {
+          "claim_id": "CLM-V2-082",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.56
+        },
+        {
+          "claim_id": "CLM-V2-083",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.767
+        },
+        {
+          "claim_id": "CLM-V2-084",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.378
+        },
+        {
+          "claim_id": "CLM-V2-085",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.658
+        },
+        {
+          "claim_id": "CLM-V2-086",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.839
+        },
+        {
+          "claim_id": "CLM-V2-087",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.435
+        },
+        {
+          "claim_id": "CLM-V2-088",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.878
+        },
+        {
+          "claim_id": "CLM-V2-089",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.603
+        },
+        {
+          "claim_id": "CLM-V2-090",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.724
+        },
+        {
+          "claim_id": "CLM-V2-091",
+          "scenario": "inflated_amount",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.647
+        },
+        {
+          "claim_id": "CLM-V2-092",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.684
+        },
+        {
+          "claim_id": "CLM-V2-093",
+          "scenario": "no_description",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.351
+        },
+        {
+          "claim_id": "CLM-V2-094",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.83
+        },
+        {
+          "claim_id": "CLM-V2-095",
+          "scenario": "mechanical",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 2.865
+        },
+        {
+          "claim_id": "CLM-V2-096",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.03
+        },
+        {
+          "claim_id": "CLM-V2-097",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.634
+        },
+        {
+          "claim_id": "CLM-V2-098",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.81
+        },
+        {
+          "claim_id": "CLM-V2-099",
+          "scenario": "no_incident_type",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.398
+        },
+        {
+          "claim_id": "CLM-V2-100",
+          "scenario": "other_area_in_estimate",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.363
+        },
+        {
+          "claim_id": "CLM-V2-101",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 2.765
+        },
+        {
+          "claim_id": "CLM-V2-102",
+          "scenario": "outside_period",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.782
+        },
+        {
+          "claim_id": "CLM-V2-103",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 6.98
+        },
+        {
+          "claim_id": "CLM-V2-104",
+          "scenario": "no_declared_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed"
+          ],
+          "latency_ms": 4.189
+        },
+        {
+          "claim_id": "CLM-V2-105",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 6.001
+        },
+        {
+          "claim_id": "CLM-V2-106",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.816
+        },
+        {
+          "claim_id": "CLM-V2-107",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.737
+        },
+        {
+          "claim_id": "CLM-V2-108",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.669
+        },
+        {
+          "claim_id": "CLM-V2-109",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input"
+          ],
+          "latency_ms": 4.543
+        },
+        {
+          "claim_id": "CLM-V2-110",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.746
+        },
+        {
+          "claim_id": "CLM-V2-111",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.856
+        },
+        {
+          "claim_id": "CLM-V2-112",
+          "scenario": "unknown_policy",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "invalid_input"
+          ],
+          "latency_ms": 3.9
+        },
+        {
+          "claim_id": "CLM-V2-113",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.894
+        },
+        {
+          "claim_id": "CLM-V2-114",
+          "scenario": "no_collision_cover",
+          "estimate_style": "usual",
+          "decision": "not_covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.703
+        },
+        {
+          "claim_id": "CLM-V2-115",
+          "scenario": "inflated_amount",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 4.154
+        },
+        {
+          "claim_id": "CLM-V2-116",
+          "scenario": "no_collision_cover",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.919
+        },
+        {
+          "claim_id": "CLM-V2-117",
+          "scenario": "no_attachment",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 2.417
+        },
+        {
+          "claim_id": "CLM-V2-118",
+          "scenario": "estimate_before_incident",
+          "estimate_style": "usual",
+          "decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_score": 0.4,
+          "errors": [],
+          "latency_ms": 3.798
+        },
+        {
+          "claim_id": "CLM-V2-119",
+          "scenario": "no_estimate",
+          "estimate_style": null,
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "needs_human_review"
+          ],
+          "latency_ms": 3.931
+        },
+        {
+          "claim_id": "CLM-V2-120",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 4.228
+        },
+        {
+          "claim_id": "CLM-V2-121",
+          "scenario": "outside_period",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.73
+        },
+        {
+          "claim_id": "CLM-V2-122",
+          "scenario": "no_description",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.659
+        },
+        {
+          "claim_id": "CLM-V2-123",
+          "scenario": "clean",
+          "estimate_style": "usual",
+          "decision": "covered",
+          "route": "automatic",
+          "fraud_score": 0.0,
+          "errors": [],
+          "latency_ms": 3.742
+        },
+        {
+          "claim_id": "CLM-V2-124",
+          "scenario": "mechanical",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 5.881
+        },
+        {
+          "claim_id": "CLM-V2-125",
+          "scenario": "clean",
+          "estimate_style": "new",
+          "decision": "undetermined",
+          "route": "human_review",
+          "fraud_score": 0.0,
+          "errors": [
+            "extraction_failed",
+            "extraction_failed"
+          ],
+          "latency_ms": 3.67
+        }
+      ]
+    }
+  }
+}
