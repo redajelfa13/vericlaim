@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -93,6 +94,20 @@ def ask(model: str, prompt: str) -> str:
     return call("/api/generate", {"model": model, "prompt": prompt, "stream": False, "options": OPTIONS})["response"]
 
 
+def gpu_used(model: str) -> str:
+    """How much of the loaded model Ollama holds in GPU memory, and on which card."""
+    loaded = next((m for m in call("/api/ps")["models"] if m["name"] == model), {})
+    share = loaded.get("size_vram", 0) / loaded.get("size", 1)
+    if not share:
+        return "none used"
+    try:
+        card = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True,
+                              text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        card = ""
+    return f"{card or 'GPU'} ({share:.0%} of the model in GPU memory)"
+
+
 def run(model: str, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     ask(model, build_prompt(items[0]))  # warm-up: loading the model is not counted in the latency
     rows = []
@@ -123,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     result = eval_v2.score(rows)
     result.update({"model": args.model, "model_digest": info["digest"], "options": OPTIONS,
                    "unparseable": sum(r["unparseable"] for r in rows),
-                   "invalid_field": sum(r["invalid_field"] for r in rows), "hardware": evaluate.hardware(),
+                   "invalid_field": sum(r["invalid_field"] for r in rows), "hardware": {**evaluate.hardware(), "gpu": gpu_used(args.model)},
                    "claims": [{k: v for k, v in r.items() if k not in ("expected", "fraud_risk")} for r in rows]})
     eval_v2.save(f"llm:{args.model}", result, digest, LLM_REPORT)
     print(json.dumps({k: result[k] for k in ("decision", "route", "fraud", "latency_ms", "unparseable",
