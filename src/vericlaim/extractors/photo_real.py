@@ -1,4 +1,4 @@
-"""Real damage photos (.jpg, .png) read by an optional YOLOv8s detector trained on VehiDE (D60, D72). Experimental.
+"""Real damage photos (.jpg, .png) read by an optional YOLOv8s detector trained on VehiDE (D60, D62). Experimental.
 
 Perception only, OFF by default. Switched on with `VERICLAIM_REAL_PHOTO=1`, it needs `requirements-vision.txt` and the weights
 (`VERICLAIM_YOLO_WEIGHTS`, default `data/vehide/runs/yolov8s-vehide-v2/weights/best.pt`, git-ignored). It writes one evidence per
