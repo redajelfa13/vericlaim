@@ -46,6 +46,13 @@ def test_detections_become_one_low_confidence_evidence(tmp_path, monkeypatch):
     assert "damaged" not in ev.attributes and "sides" not in ev.attributes  # no side or damage flag for any check to read
 
 
+def test_the_default_detector_is_the_second_one_and_the_evidence_names_it(tmp_path, monkeypatch):
+    monkeypatch.delenv(photo_real.WEIGHTS_ENV, raising=False)
+    monkeypatch.setattr(photo_real, "detect", lambda path: FOUND)
+    (ev,), _ = extract_real_photo(_jpg(tmp_path / "car.jpg"))
+    assert ev.attributes["model"] == "yolov8s-vehide-v2" and not photo_real.real_photo_enabled()
+
+
 def test_no_detection_is_a_weak_statement_not_a_decision(tmp_path, monkeypatch):
     monkeypatch.setattr(photo_real, "detect", lambda path: [])
     (ev,), _ = extract_real_photo(_jpg(tmp_path / "car.png".replace("png", "jpg")))
