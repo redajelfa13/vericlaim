@@ -1,9 +1,9 @@
-"""Real damage photos (.jpg, .png) read by an optional YOLOv8n detector fine-tuned on VehiDE (D60). Experimental.
+"""Real damage photos (.jpg, .png) read by an optional YOLOv8s detector trained on VehiDE (D60, D62). Experimental.
 
 Perception only, OFF by default. Switched on with `VERICLAIM_REAL_PHOTO=1`, it needs `requirements-vision.txt` and the weights
-(`VERICLAIM_YOLO_WEIGHTS`, default `data/vehide/runs/yolov8n-vehide/weights/best.pt`, git-ignored). It writes one evidence per
+(`VERICLAIM_YOLO_WEIGHTS`, default `data/vehide/runs/yolov8s-vehide-v2/weights/best.pt`, git-ignored). It writes one evidence per
 photo, `ev-photo-real-<n>`, with the boxes found and a low confidence (at most 0.5, measured quality in
-`reports/vehide_metrics.json`). No rule, no consistency check, no fraud signal and no arbiter decision reads it: the evidence is
+`reports/yolo_v2.json`). No rule, no consistency check, no fraud signal and no arbiter decision reads it: the evidence is
 shown to the reviewer next to the others and nothing more. The arbiter never sees an image, only this text.
 
 Errors (recorded, never fatal): low_quality (file unreadable, not an image, model or weights not available).
@@ -18,7 +18,7 @@ from vericlaim.models import ErrorRecord, ErrorState, Evidence
 STEP = "vision"
 REAL_PHOTO_ENV = "VERICLAIM_REAL_PHOTO"
 WEIGHTS_ENV = "VERICLAIM_YOLO_WEIGHTS"
-DEFAULT_WEIGHTS = Path(__file__).resolve().parents[3] / "data" / "vehide" / "runs" / "yolov8n-vehide" / "weights" / "best.pt"
+DEFAULT_WEIGHTS = Path(__file__).resolve().parents[3] / "data" / "vehide" / "runs" / "yolov8s-vehide-v2" / "weights" / "best.pt"
 CONFIDENCE_CAP = 0.5      # never above this: an experiment, not a measured reading
 CONFIDENCE_NONE = 0.3     # "nothing detected" is weaker still
 MIN_BOX_SCORE = 0.25      # detections below this score are not reported
@@ -36,11 +36,15 @@ def real_photo_enabled() -> bool:
     return os.environ.get(REAL_PHOTO_ENV, "").strip().lower() in {"1", "true", "yes"}
 
 
+def _weights() -> Path:
+    return Path(os.environ.get(WEIGHTS_ENV) or DEFAULT_WEIGHTS)
+
+
 def _load_model():
     """The YOLO model, loaded once. Raises ImportError (no ultralytics) or FileNotFoundError (no weights)."""
     global _model
     if _model is None:
-        weights = Path(os.environ.get(WEIGHTS_ENV) or DEFAULT_WEIGHTS)
+        weights = _weights()
         if not weights.is_file():
             raise FileNotFoundError(weights.name)
         from ultralytics import YOLO  # noqa: PLC0415 - optional dependency (AGPL-3.0, see docs/THIRD_PARTY.md)
@@ -90,5 +94,5 @@ def extract_real_photo(path: Path, index: int = 1) -> tuple[list[Evidence], list
     else:
         confidence, claim = CONFIDENCE_NONE, "An experimental damage detector found no damage in the photo."
     return [Evidence(evidence_id=f"ev-photo-real-{index}", source_type="image", source_ref=f"{path.name}#detector", claim=claim,
-                     confidence=confidence, attributes={"experimental": True, "model": "yolov8n-vehide", "detections": found,
+                     confidence=confidence, attributes={"experimental": True, "model": _weights().parent.parent.name, "detections": found,
                                                         "counts": counts})], []

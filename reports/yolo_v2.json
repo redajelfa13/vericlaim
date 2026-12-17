@@ -1,0 +1,126 @@
+{
+ "note": "Test = official VehiDE validation annotations, not used for training or early stopping of either detector. Both measured with the same settings.",
+ "split": {
+  "seed": 42,
+  "classes": [
+   "be_den",
+   "mat_bo_phan",
+   "mop_lom",
+   "rach",
+   "thung",
+   "tray_son",
+   "vo_kinh"
+  ],
+  "images": {
+   "train": 10431,
+   "val": 1158,
+   "test": 2322
+  }
+ },
+ "epochs_trained": 68,
+ "old_yolov8n": {
+  "map50": 0.168,
+  "map50_95": 0.086,
+  "precision": 0.258,
+  "recall": 0.212,
+  "per_class": {
+   "be_den": {
+    "precision": 0.204,
+    "recall": 0.197,
+    "ap50": 0.105,
+    "ap50_95": 0.033
+   },
+   "mat_bo_phan": {
+    "precision": 0.37,
+    "recall": 0.386,
+    "ap50": 0.325,
+    "ap50_95": 0.169
+   },
+   "mop_lom": {
+    "precision": 0.119,
+    "recall": 0.043,
+    "ap50": 0.023,
+    "ap50_95": 0.007
+   },
+   "rach": {
+    "precision": 0.155,
+    "recall": 0.069,
+    "ap50": 0.049,
+    "ap50_95": 0.02
+   },
+   "thung": {
+    "precision": 0.4,
+    "recall": 0.163,
+    "ap50": 0.17,
+    "ap50_95": 0.082
+   },
+   "tray_son": {
+    "precision": 0.175,
+    "recall": 0.115,
+    "ap50": 0.061,
+    "ap50_95": 0.024
+   },
+   "vo_kinh": {
+    "precision": 0.383,
+    "recall": 0.513,
+    "ap50": 0.442,
+    "ap50_95": 0.265
+   }
+  },
+  "cpu_ms_mean": 36.2,
+  "cpu_images_timed": 50
+ },
+ "new_yolov8s": {
+  "map50": 0.471,
+  "map50_95": 0.289,
+  "precision": 0.568,
+  "recall": 0.473,
+  "per_class": {
+   "be_den": {
+    "precision": 0.642,
+    "recall": 0.533,
+    "ap50": 0.534,
+    "ap50_95": 0.288
+   },
+   "mat_bo_phan": {
+    "precision": 0.684,
+    "recall": 0.645,
+    "ap50": 0.66,
+    "ap50_95": 0.451
+   },
+   "mop_lom": {
+    "precision": 0.432,
+    "recall": 0.266,
+    "ap50": 0.254,
+    "ap50_95": 0.113
+   },
+   "rach": {
+    "precision": 0.423,
+    "recall": 0.318,
+    "ap50": 0.298,
+    "ap50_95": 0.171
+   },
+   "thung": {
+    "precision": 0.569,
+    "recall": 0.495,
+    "ap50": 0.485,
+    "ap50_95": 0.285
+   },
+   "tray_son": {
+    "precision": 0.439,
+    "recall": 0.311,
+    "ap50": 0.286,
+    "ap50_95": 0.153
+   },
+   "vo_kinh": {
+    "precision": 0.789,
+    "recall": 0.745,
+    "ap50": 0.777,
+    "ap50_95": 0.56
+   }
+  },
+  "cpu_ms_mean": 114.1,
+  "cpu_images_timed": 50
+ },
+ "new_is_better": true
+}

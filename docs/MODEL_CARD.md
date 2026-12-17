@@ -7,7 +7,7 @@ A pipeline that reads one car-insurance claim (form, repair estimate, photo, voi
 
 | Component | What it is | Role |
 | --- | --- | --- |
-| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default |
+| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default |
 | Voice | The transcript text file by default; optional faster-whisper "small", int8, CPU (`--asr whisper`; "small" is its default size since D46) | Evidence: date, side, amount of the statement. Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29) |
 | Clause retrieval | BM25 over 5 contract clauses | A measured side-check; the rules choose the cited clauses (D38, D47) |
 | Fraud indicators | Explainable signals: inconsistencies between sources, a fraud ring in the history graph | A score, never a verdict (D12, D44) |
@@ -39,14 +39,19 @@ Held-out: 56 claims (16 hand-written and labelled by the team (Reda Jelfa, Marwa
 
 Voice (dev only, 6 statements, one synthetic voice): word error rate 0.009 with "small" (0.123 with "base"); year read correctly in 5 of 6. French (2 statements): 0.293 with the language set to French; dates, amounts and sides are read in French too (D58): on what "small" heard, 4 of 6 fields right, 2 missing, none wrong. Clause retrieval against the rule-cited clauses: 0.75 recall at best (v2) on the dev claims; a dense hybrid did not beat it (D47).
 
-Real photos (experimental, off by default, D60): a YOLOv8n fine-tuned for 1.4 hours on a CPU with 300 VehiDE photos reaches mAP50 0.268 (mAP50-95 0.172) on 50 held-out photos, 47 ms per image; it is nearly blind on dents and tears. Its output is low-confidence perception evidence that no rule, score or arbiter decision reads. Details: `reports/vehide_metrics.json`.
+Real photos (experimental, off by default, D60 and D62): the optional detector is a YOLOv8s trained for 2.2 hours on a laptop GPU with 10,431 VehiDE photos. On 2,322 test photos it reaches mAP50 0.471 (mAP50-95 0.289), precision 0.568, recall 0.473, 114 ms per image on the CPU. It still misses about half of the damage, most often dents (AP50 0.25), scratches (0.29) and tears (0.30). Its output is low-confidence perception evidence that no rule, score or arbiter decision reads. Details: `reports/yolo_v2.json`.
+
+The first detector (YOLOv8n, 300 photos, CPU) scored mAP50 0.268 (mAP50-95 0.172) on 50 photos (`reports/vehide_metrics.json`), and 0.168 (0.086) on the 2,322 test photos.
+
+![Detector comparison](img/yolo_v2_overall.jpg)
+![AP50 by damage class](img/yolo_v2_per_class.jpg)
 
 ## Limits and risks
 - Synthetic data only; photos are SVG drawings and voice is text-to-speech, so real-world noise, accents and dark photos are untested; scanned PDFs are read only by the optional OCR (off by default, D57), measured on 6 synthetic scans.
 - The rules were written by the team and are tuned for these claim types: collision and mechanical failure, 5 clauses. Other incident types go to a person.
 - The fraud score misses most high-risk claims on its own at 0.5; the system relies on the route and on a person.
 - Exact matching of identifiers (phone, bank account, plate) in the ring check: a typo is not matched.
-- Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default. Left/right never comes from image understanding.
+- Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default. Left/right never comes from image understanding.
 - Whisper still gets some years and numbers wrong, so the year of a spoken date is not compared and a voice conflict only sends a claim to a person.
 - Personal-data and fairness risks: the claim form has no age, gender or nationality field and the rules read none; identifiers in the history are pseudonymised. A real deployment would need a bias review on real data.
 

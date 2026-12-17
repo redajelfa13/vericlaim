@@ -32,9 +32,10 @@ function reviewers(R, kpi) {
 const scaleSection = (m) => h("section", { class: "sec" }, h("h2", {}, "Throughput on 1,000 claims"),
   h("p", { class: "lead" }, `${m.claims.toLocaleString("en")} generated claims, one process, no OCR and no vision model: ${m.claims_per_minute.toLocaleString("en")} claims per minute (mean ${m.latency_ms.mean} ms, 95th percentile ${m.latency_ms.p95} ms, slowest ${m.latency_ms.max} ms), peak memory ${m.peak_memory_mb} MB, ${m.crashes} crashes.`),
   h("p", { class: "muted" }, `${m.setup.machine.cpu_count} logical CPUs, ${m.setup.machine.platform}. ${m.setup.note || ""} Synthetic claims from our own generator: a speed check, not a forecast for real files.`));
-const photoSection = (m) => { const t = m.test, best = Object.entries(t.per_class).sort((a, b) => b[1].ap50 - a[1].ap50);
+const photoSection = (m, v2) => { const t = m.test, best = Object.entries(t.per_class).sort((a, b) => b[1].ap50 - a[1].ap50);
   const names = { vo_kinh: "broken glass", be_den: "broken lamp", thung: "hole", mat_bo_phan: "missing part", tray_son: "scratch", mop_lom: "dent", rach: "tear" };
   return h("section", { class: "sec" }, h("h2", {}, "Real photos (experimental detector, off by default)"),
+    v2 ? h("p", { class: "lead" }, `The optional detector is now a YOLOv8s trained on ${v2.split.images.train.toLocaleString("en")} photos: mAP50 ${v2.new_yolov8s.map50.toFixed(2)} on ${v2.split.images.test.toLocaleString("en")} test photos, against ${v2.old_yolov8n.map50.toFixed(2)} for the first one below (${Math.round(v2.new_yolov8s.cpu_ms_mean)} ms per photo on the CPU). Below: the first detector, as first measured on a small sample.`) : null,
     h("p", { class: "lead" }, `A small YOLO detector trained for ${m.dataset.epochs_trained} epochs on 300 real photos finds damage with mAP50 ${t.map50.toFixed(2)} on ${t.images_evaluated} unseen test photos (${Math.round(m.latency_cpu.mean_ms)} ms per photo on this CPU). It is good on ${names[best[0][0]]} (${best[0][1].ap50.toFixed(2)}) and almost blind on ${names[best[best.length - 1][0]]} (${best[best.length - 1][1].ap50.toFixed(2)}). It never changes a decision: its evidence has a confidence of at most 0.5 and no rule reads it.`),
     hbars(best.map(([k, v]) => ({ label: names[k], value: v.ap50 })), { max: 1, fmt: (v) => v.toFixed(2), label: 150 }),
     h("p", { class: "muted" }, "Average precision at 0.5 by damage class. No photo is shown: the dataset's pictures carry an assessor's e-mail address and a plate number. Tiny training set, so an indication only."));
@@ -87,7 +88,7 @@ export function renderResults(root) {
         h("dl", { class: "kpis" }, ri ? ringCard(ri, `Second ring set (${ri.history_claims} claims, by the team: Reda, Marwa)`, kpi) : null, ringCard(rm, "Dev set (rule author's history)", kpi)),
         h("p", { class: "muted" }, "Decoys flagged, dev: ", decoys(rm)), ri ? h("p", { class: "muted" }, "Decoys flagged, second set: ", decoys(ri)) : null) : null,
       DATA.scale ? scaleSection(DATA.scale) : null,
-      DATA.vehide_metrics ? photoSection(DATA.vehide_metrics) : null,
+      DATA.vehide_metrics ? photoSection(DATA.vehide_metrics, DATA.yolo_v2) : null,
       DATA.ocr_metrics ? ocrSection(DATA.ocr_metrics) : null);
     countUp(out);
   };

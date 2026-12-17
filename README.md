@@ -24,7 +24,7 @@
 
 **Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [Results](#results-baseline-v1-held-out-run-once).
 
-**What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
+**What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
 
 **Voice note:** read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29).
 

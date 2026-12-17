@@ -35,11 +35,11 @@ Four design rules shape the whole system (`docs/decisions.md`, D5, D11, D23):
    step lead to `human_review` or `fraud_review`; the system never guesses.
 4. **Local and key-free.** No API key, no cloud service: everything runs on a laptop CPU. The decision is taken by
    rules. Neural models are optional and off by default (Whisper for speech, RapidOCR for scanned
-   estimates, an experimental YOLOv8n for real photos): they only produce evidence, they never decide.
+   estimates, an experimental YOLOv8s for real photos): they only produce evidence, they never decide.
 
 ## What was built (state of the prototype)
 
-Implemented and covered by tests (700 tests in 52 files: all pass on the development machine, a few skip when the browser, the speech model or an optional install is missing):
+Implemented and covered by tests (704 tests in 53 files: all pass on the development machine, a few skip when the browser, the speech model or an optional install is missing):
 
 - claim validation (domain, policy, file types, repair estimate present);
 - extraction from the claim form, the policy and the repair estimate (`.txt` or text-based `.pdf`);
