@@ -1,0 +1,5 @@
+** Devis (donnees inventees) **
+Date du devis: 2026-10-03
+Montant total TTC: 4250 EUR
+Zone: pare-chocs avant
+Notre ref Q-9573

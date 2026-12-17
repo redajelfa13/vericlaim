@@ -6,7 +6,7 @@ held-out), and the attack benchmark. The rules were never tuned on the held-out 
 
 ## 1. Automated tests (pytest)
 
-689 tests in 49 test files under `tests/` (`pytest -q`, 2026-12-16, Linux, Python 3.13: 689 passed): **all pass**, with 96% line coverage of `src/vericlaim` (`reports/coverage.json`, CI floor 90%). Tests that need a browser engine, the Whisper model in the local cache or an optional install (OCR, vision) skip cleanly when it is missing; the models download on first real use. Every pipeline step has acceptance tests (catalogue in `docs/decisions.md`). Examples:
+700 tests in 52 test files under `tests/` (`pytest -q`, 2026-12-17, Linux, Python 3.13: 700 passed): **all pass**, with 96% line coverage of `src/vericlaim` (`reports/coverage.json`, CI floor 90%). Tests that need a browser engine, the Whisper model in the local cache or an optional install (OCR, vision) skip cleanly when it is missing; the models download on first real use. Every pipeline step has acceptance tests (catalogue in `docs/decisions.md`). Examples:
 
 | What is tested | Example test |
 | --- | --- |
@@ -30,8 +30,8 @@ held-out), and the attack benchmark. The rules were never tuned on the held-out 
 
 Protocol (also in `docs/decisions.md`, "Evaluation protocol"):
 
-1. **Separation of roles.** The held-out set was written alone by Marwa, who does not write the consistency,
-   fraud or arbiter rules; Reda (rules author) does not open it before his rules are final, and nobody tunes a
+1. **Separation of roles.** The plan was for Marwa, who does not write the consistency, fraud or arbiter
+   rules, to write the held-out set; the 16 hand labels were made by the team (Reda Jelfa, Marwa Hanini), including the rules author, so they are not fully independent of the rules. Nobody tunes a
    rule on it.
 2. **Ground-truth labels.** A label is what a careful claims handler would decide, not what our rules output.
    When the two are expected to differ, the label is kept and a `notes` field explains why (9 of 56 claims), so

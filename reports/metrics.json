@@ -23,7 +23,7 @@
         "data/eval/generated"
       ]
     },
-    "labels": "hand-labelled set: labelled by the team (Marwa), not by a claims handler (D31); generated: scenario label; dev: starter pack; `notes` marks expected disagreements",
+    "labels": "hand-labelled set: labelled by the team (Reda, Marwa), not by a claims handler (D31); generated: scenario label; dev: starter pack; `notes` marks expected disagreements",
     "fraud_positive": "label high; predicted = score >= threshold whatever the route (D12)",
     "thresholds": [
       0.3,

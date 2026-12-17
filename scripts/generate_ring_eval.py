@@ -1,4 +1,6 @@
-"""Build the independent ring test set `data/eval-rings/` (written and labelled by Marwa, 2026-12-10).
+"""Build the second ring test set `data/eval-rings/` (written and labelled by the team, Reda Jelfa and Marwa Hanini,
+2026-12-10; same people as the rules, so not fully independent). The `set` text written into the frozen
+`ring_labels.json` predates this correction and is left unchanged.
 
 42 synthetic past claims in the format of `scripts/evaluate_rings.py` (`claims.json`: claim id, date, identifiers as
 pseudonyms only) and their ground truth (`ring_labels.json`). Every identifier value is an obviously fake token

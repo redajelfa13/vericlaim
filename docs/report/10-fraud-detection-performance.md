@@ -77,7 +77,7 @@ because rule 4 sends a claim to fraud review when the consistency check finds a 
 
 ## Errors expected by construction (written into the labels before any run)
 
-The held-out labels are the team's view (Marwa Hanini), not a claims handler's, so some disagreements with the rules are known in advance and
+The held-out labels are the team's view (Reda Jelfa, Marwa Hanini), not a claims handler's, so some disagreements with the rules are known in advance and
 marked in the `notes` field:
 
 - **False positives expected:** photo-side conflicts (`CLM-EVAL-009` and 2 generated claims). The form and the
@@ -124,11 +124,12 @@ claims (leave one out: each past claim is checked against all the others):
 | Set | Claims | Precision | Recall | Rings fully found | Decoys flagged |
 | --- | --- | --- | --- | --- | --- |
 | Dev history, written by the rules' author (`reports/ring_metrics.json`) | 200 | 100.0 % | 100.0 % | 3 of 3 | 0 of 41 |
-| Independent set, written and labelled by another team member before one run (`reports/ring_metrics_independent.json`, D55) | 42 | 57.1 % | 66.7 % | 2 of 3 | 6 of 27 |
+| Second ring set, written and labelled by the team (Reda Jelfa, Marwa Hanini) before one run (`reports/ring_metrics_independent.json`, D55) | 42 | 57.1 % | 66.7 % | 2 of 3 | 6 of 27 |
 
-On the independent set the rule misses a **star-shaped ring** (one organiser linked to 3 claims that are not linked
+On the second set the rule misses a **star-shaped ring** (one organiser linked to 3 claims that are not linked
 to each other: 4 false negatives), because it needs every pair of a ring to be linked. It flags 2 **honest groups**:
 a family making 3 claims with one car (address and plate) and a rental fleet sharing a plate and the company phone,
 which has the same shape as a real ring (6 false positives). It flags none of the easy decoys (a household, a joint
 account, a busy garage, a tow-truck witness, recycled phone numbers, a rental car). The dev numbers are optimistic;
-the independent ones are the honest estimate, on 42 synthetic claims.
+the second set's are the more honest estimate, on 42 synthetic claims. That set was
+written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent.

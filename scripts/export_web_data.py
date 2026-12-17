@@ -5,7 +5,7 @@ The page shows only what the pipeline and the evaluation already wrote; nothing 
   Streamlit portal also shows: the counterfactual, the evidence graph with the raw source lines, the letter draft;
 - `reports/metrics.json` and `reports/robustness.json` copied unchanged, and the figures they come with;
 - the OCR numbers (`ocr_metrics.json`, D57) the scale test (`scale.json`) and the real-photo detector (`vehide_metrics.json`, D60), copied unchanged;
-- the ring numbers, dev (`ring_metrics.json`) and independent (`ring_metrics_independent.json`), copied unchanged;
+- the ring numbers, dev (`ring_metrics.json`) and second set (`ring_metrics_independent.json`), copied unchanged;
 - the sides each source puts the damage on (`zones`: declared, photo, voice, estimate, with the evidence ids), and the
   photos and voice statement copied into `web/data/media/` (`media`), for the claim file's car diagram, with the voice
   `note` that says whether the text comes from the transcript file (default) or from Whisper;
