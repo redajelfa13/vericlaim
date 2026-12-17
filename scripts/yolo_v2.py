@@ -3,6 +3,7 @@
     python scripts/yolo_v2.py prepare            # splits and labels under data/vehide/yolo_v2/
     python scripts/yolo_v2.py train --hours 3    # weights under data/vehide/runs/ (git-ignored)
     python scripts/yolo_v2.py evaluate           # old and new detector on the same test split -> reports/yolo_v2.json
+    python scripts/yolo_v2.py figures            # charts of that report -> docs/img/
 
 Splits (seed 42): test = the official VehiDE validation annotations; train and val = 90 / 10 of the official train
 annotations. Files with identical bytes are kept once, so no image is in two splits. Images, labels and weights stay
@@ -157,9 +158,47 @@ def evaluate(data: Path, device: str) -> dict:
     return report
 
 
+def figures(out: Path = ROOT / "docs" / "img") -> list[Path]:
+    """Two small charts from reports/yolo_v2.json. Charts, not photos: VehiDE pictures carry personal data."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+
+    report = json.loads((ROOT / "reports" / "yolo_v2.json").read_text(encoding="utf-8"))
+    old, new = report["old_yolov8n"], report["new_yolov8s"]
+    classes = {"vo_kinh": "broken glass", "mat_bo_phan": "missing part", "be_den": "broken lamp", "thung": "hole",
+               "rach": "tear", "tray_son": "scratch", "mop_lom": "dent"}
+    charts = {
+        "yolo_v2_overall.jpg": (["mAP50", "mAP50-95", "precision", "recall"],
+                                lambda r: [r["map50"], r["map50_95"], r["precision"], r["recall"]]),
+        "yolo_v2_per_class.jpg": (list(classes.values()), lambda r: [r["per_class"][c]["ap50"] for c in classes]),
+    }
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for name, (labels, values) in charts.items():
+        figure, axis = plt.subplots(figsize=(7, 3.6), dpi=110)
+        x = range(len(labels))
+        for offset, result, label, colour in ((-0.2, old, "YOLOv8n (first)", "#a7b4c2"),
+                                              (0.2, new, "YOLOv8s (second)", "#1f4e79")):
+            bars = axis.bar([i + offset for i in x], values(result), 0.38, label=label, color=colour)
+            axis.bar_label(bars, fmt="%.2f", fontsize=7)
+        axis.set_xticks(list(x), labels, fontsize=8)
+        axis.set_ylim(0, 1)
+        what = "AP50 by damage class" if "class" in name else "All classes"
+        axis.set_title(f"{what}, {report['split']['images']['test']} VehiDE test photos", fontsize=10)
+        axis.legend(frameon=False, fontsize=8)
+        axis.spines[["top", "right"]].set_visible(False)
+        figure.tight_layout()
+        figure.savefig(out / name)
+        plt.close(figure)
+        written.append(out / name)
+    return written
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("step", choices=["prepare", "train", "evaluate"])
+    parser.add_argument("step", choices=["prepare", "train", "evaluate", "figures"])
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "vehide")
     parser.add_argument("--hours", type=float, default=3.0)
     parser.add_argument("--batch", type=int, default=16)
@@ -171,8 +210,10 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(prepare(data), indent=1))
     elif args.step == "train":
         train(data, args.hours, args.batch, args.model)
-    else:
+    elif args.step == "evaluate":
         print(json.dumps(evaluate(data, args.device), indent=1))
+    else:
+        print("\n".join(str(path) for path in figures()))
     return 0
 
 
