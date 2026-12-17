@@ -137,3 +137,13 @@ confidence of at most 0.5 and is read by no rule, so it cannot change a decision
 (7 broken-glass boxes), so each figure has wide error. No photo is shown: the dataset's pictures carry an assessor's e-mail
 address and a plate number in an overlay.
 
+**Second detector (D62).** Source: `reports/yolo_v2.json` (`python scripts/yolo_v2.py evaluate`). A YOLOv8s trained on a GPU with
+10,431 photos, compared with the first detector on the same 2,322 test photos. It is now the optional detector, still off by default.
+
+| Measure (2,322 test photos) | First, YOLOv8n | Second, YOLOv8s |
+| --- | --- | --- |
+| mAP50 | 0.168 | 0.471 |
+| mAP50-95 | 0.086 | 0.289 |
+| Precision, recall | 0.258, 0.212 | 0.568, 0.473 |
+| Time per image on the CPU (50 photos) | 36 ms | 114 ms |
+

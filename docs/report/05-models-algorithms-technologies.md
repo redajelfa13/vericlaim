@@ -4,7 +4,7 @@
 
 Every decision comes from explicit rules and simple statistics that can be read, tested and explained. By default
 the pipeline runs **no neural model**. Three are optional and off by default: **Whisper** (`faster-whisper`, speech
-recognition), **RapidOCR** (scanned PDF estimates, D57) and an experimental **YOLOv8n** (real photos, D60). They only
+recognition), **RapidOCR** (scanned PDF estimates, D57) and an experimental **YOLOv8s** (real photos, D62). They only
 *produce evidence with a confidence*; they never decide (decision D23). Without Whisper, the pipeline reads the transcript
 file next to the audio. This fits the constraints of the challenge: no API key, no cloud, a laptop CPU.
 
@@ -15,7 +15,7 @@ file next to the audio. This fits the constraints of the challenge: no API key, 
 | Read the repair estimate | Regular expressions on labelled lines (`Montant total TTC:`, `Date du devis:`, `Zone:` and the English equivalents); only labelled lines count, other text is ignored; conflicting values are not guessed | `extractors/estimate.py` | Deterministic and testable; ignores instructions hidden in a document (D15, D17) |
 | Parse amounts and dates | Amount: `1850`, `1 850,00`, `1.850,50`, `1,850.50`; sign, exponent, zero and free text are rejected. Date: ISO or day-first `18/11/2026`; impossible dates and US order are refused | `parse_amount`, `parse_date` | Never guess a value that would change a decision |
 | Read a PDF | `pypdf` text layer; a PDF without text is `low_quality`. Optional (off by default): RapidOCR reads a scan, then the same strict parser; evidences get confidence 0.85 at most (text 0.99) | `extractors/estimate.py`, `extractors/ocr.py` | No heavy dependency by default; a scan is flagged instead of misread, and OCR is opt-in so the measured results do not change (D15, D57) |
-| Real photos (optional, off by default) | YOLOv8n fine-tuned on a 300-image VehiDE sample (CPU, 1.37 h): boxes of 7 damage classes; one evidence with confidence at most 0.5, read by no rule | `extractors/photo_real.py`, `scripts/vehide_train.py` | An experiment on real photos with a stated, weak result; perception only, the arbiter never sees an image (D60) |
+| Real photos (optional, off by default) | YOLOv8s trained on 10,431 VehiDE photos (GPU, 2.2 h, D62; the first one was a YOLOv8n on 300 photos): boxes of 7 damage classes; one evidence with confidence at most 0.5, read by no rule | `extractors/photo_real.py`, `scripts/yolo_v2.py` | An experiment on real photos with a stated, modest result; perception only, the arbiter never sees an image (D60) |
 | Analyse a damage photo | Geometry of the synthetic SVG (red damage area over vehicle area); the side is read from the SVG text; no model | `extractors/vision.py` | Deterministic; a stand-in for real photos (D41) |
 | Read a voice statement | Transcript file by default, or Whisper "small" (int8, CPU, greedy decoding); then plain rules extract the date, amount and side | `extractors/audio.py`, `extractors/whisper_asr.py` | A conflict only sends the claim to a human, never adds to the fraud score (D42, D46) |
 | Find fraud rings | Cliques of at least 3 claims whose pairs all share 2 identifier types, one of them strong; pseudonymised identifiers | `network.py` | An explainable link between claims, an indicator and not proof (D44) |
