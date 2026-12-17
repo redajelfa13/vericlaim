@@ -386,6 +386,7 @@ def test_results_page_shows_the_real_photo_metrics_and_no_photo():
         page.wait_for_selector(".kpis")
         text = page.inner_text("#screen")
         assert "Real photos (experimental detector, off by default)" in text and "never changes a decision" in text
+        assert "now a YOLOv8s" in text and "mAP50 0.47" in text
         assert page.locator("#screen img[src*='vehide']").count() == 0
     _run(check)
 
@@ -459,12 +460,12 @@ def test_a_page_module_that_fails_to_load_shows_a_message_not_a_blank_screen():
 
 def test_photo_evidence_is_labelled_honestly_everywhere():
     """The photo is a synthetic drawing (shapes + caption); real photos need the optional detector. Never "read from the photo"."""
-    label = "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default"
+    label = "Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default"
     for rel in ("web/js/story/story.js", "web/js/claim.js", "README.md"):
         text = (WEB.parent / rel).read_text(encoding="utf-8")
         assert label.lower() in text.lower() and "read from the photo" not in text.lower(), rel
     card = (WEB.parent / "docs" / "MODEL_CARD.md").read_text(encoding="utf-8")
-    assert "Real photos: optional YOLO detector, off by default" in card
+    assert "Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default" in card
 
 
 def test_voice_evidence_is_labelled_honestly_everywhere():

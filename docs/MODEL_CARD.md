@@ -7,7 +7,7 @@ A pipeline that reads one car-insurance claim (form, repair estimate, photo, voi
 
 | Component | What it is | Role |
 | --- | --- | --- |
-| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default |
+| Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default |
 | Voice | The transcript text file by default; optional faster-whisper "small", int8, CPU (`--asr whisper`; "small" is its default size since D46) | Evidence: date, side, amount of the statement. Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29) |
 | Clause retrieval | BM25 over 5 contract clauses | A measured side-check; the rules choose the cited clauses (D38, D47) |
 | Fraud indicators | Explainable signals: inconsistencies between sources, a fraud ring in the history graph | A score, never a verdict (D12, D44) |
@@ -51,7 +51,7 @@ The first detector (YOLOv8n, 300 photos, CPU) scored mAP50 0.268 (mAP50-95 0.172
 - The rules were written by the team and are tuned for these claim types: collision and mechanical failure, 5 clauses. Other incident types go to a person.
 - The fraud score misses most high-risk claims on its own at 0.5; the system relies on the route and on a person.
 - Exact matching of identifiers (phone, bank account, plate) in the ring check: a typo is not matched.
-- Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional YOLO detector, off by default. Left/right never comes from image understanding.
+- Synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default. Left/right never comes from image understanding.
 - Whisper still gets some years and numbers wrong, so the year of a spoken date is not compared and a voice conflict only sends a claim to a person.
 - Personal-data and fairness risks: the claim form has no age, gender or nationality field and the rules read none; identifiers in the history are pseudonymised. A real deployment would need a bias review on real data.
 
