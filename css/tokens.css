@@ -1,0 +1,36 @@
+/* VeriClaim front-end, one product with the landing story: the same black, the same type, one azure accent, and colour
+   only where it means something (an outcome or a source). Depth comes from layered greys, not shadows or glass.
+   Source colours are fixed everywhere (cards, 3D car, graphs) and lifted to read on black:
+   form = light navy, photo = rose, voice = teal, estimate = amber. */
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("../fonts/geist/geist-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-display: swap; src: url("../fonts/geist/geist-mono-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --bg: #06070a;          /* the landing's black: entering the desk is not a change of room */
+  --surface: #0d0f14;     /* panels */
+  --raised: #151924;      /* selected rows, controls, the layer above a panel */
+  --ink: #f3f4f6;
+  --ink-2: #c4cad4;
+  --muted: #9aa3b2;
+  --line: rgba(243, 244, 246, 0.09);
+  --line-2: rgba(243, 244, 246, 0.17);
+  --azure: #5b9bff;
+  --azure-ink: #8ab8ff;
+  --azure-soft: rgba(91, 155, 255, 0.14);
+  --src-form: #8fb0ff;
+  --src-photo: #ff8fa3;
+  --src-voice: #2dd4bf;
+  --src-estimate: #f5b94a;
+  --risk: #ff5a5f;      --risk-soft: rgba(255, 90, 95, 0.14);
+  --ok: #3ddc97;        --ok-soft: rgba(61, 220, 151, 0.12);
+  --wait: #f0c36b;      --wait-soft: rgba(240, 195, 107, 0.12);
+  --neutral: #c4cad4;   --neutral-soft: rgba(243, 244, 246, 0.07);
+  --sans: "Geist", system-ui, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+  /* type scale 12 / 13 / 14 / 16 / 20 / 28 / 40 */
+  --t-1: 0.75rem; --t0: 0.8125rem; --t1: 0.875rem; --t2: 1rem; --t3: 1.25rem; --t4: 1.75rem; --t5: 2.5rem;
+  --r-chip: 6px; --r-ctl: 10px; --r-panel: 16px;
+  --shadow-panel: none;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

@@ -1,0 +1,195 @@
+/* VeriClaim static demo. Direction: "the adjuster's triplicate".
+   Black typed text = what the claim documents say. Ballpoint blue = what VeriClaim wrote.
+   Canary copy = what would change the decision. Pink copy = limits and the disclaimer. */
+
+@font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap;
+  src: url("fonts/public-sans/public-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 600; font-display: swap;
+  src: url("fonts/public-sans/public-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 700; font-display: swap;
+  src: url("fonts/public-sans/public-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap;
+  src: url("fonts/courier-prime/courier-prime-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap;
+  src: url("fonts/courier-prime/courier-prime-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --desk: #d9e0e3;
+  --desk-shade: #c3ccd1;
+  --sheet: #ffffff;
+  --typed: #1e1e1e;
+  --ink: #2340a0;
+  --canary: #f5e6a3;
+  --pink: #f4d3d9;
+  --stamp-red: #b3261e;
+  --muted: #5a6670;
+  --rule: #cdd8e6;      /* ruled-paper line */
+  --margin: #e2a3a3;    /* ledger margin line */
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --typewriter: "Courier Prime", Consolas, "DejaVu Sans Mono", monospace;
+  /* type scale: 13 / 15 / 17 / 22 / 30 / 44 */
+  --s-1: 0.8125rem; --s0: 0.9375rem; --s1: 1.0625rem; --s2: 1.375rem; --s3: 1.875rem; --s4: 2.75rem;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--desk); }
+body { margin: 0; font-family: var(--sans); font-size: var(--s0); line-height: 1.5; color: var(--typed);
+  font-variant-numeric: tabular-nums; }
+a { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+code { font-family: var(--typewriter); font-size: 0.95em; }
+
+/* Disclaimer: a pink carbon strip on top of every screen */
+.disclaimer { position: sticky; top: 0; z-index: 5; margin: 0; max-width: none; padding: 0.45rem 1.25rem; background: var(--pink);
+  border-bottom: 1px solid #e3b3bd; color: #5c1a1a; font-size: var(--s-1); font-weight: 600; }
+
+/* Masthead with folder tabs sitting on the sheet */
+.masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  max-width: 76rem; margin: 0 auto; padding: 1.75rem 1.25rem 0; }
+.wordmark { font-size: var(--s3); font-weight: 700; letter-spacing: -0.02em; color: var(--typed); text-decoration: none;
+  line-height: 1; padding-bottom: 0.6rem; }
+.tabs { display: flex; gap: 0.25rem; }
+.tabs a { display: block; padding: 0.55rem 1.1rem 0.5rem; border-radius: 6px 6px 0 0; background: var(--desk-shade);
+  color: var(--typed); text-decoration: none; font-weight: 600; }
+.tabs a[aria-current="page"] { background: var(--sheet); }
+
+main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
+main:focus { outline: none; }
+.sheet { position: relative; background: var(--sheet); border-radius: 0 0 4px 4px; padding: 2rem 2.25rem 2.5rem;
+  box-shadow: 0 1px 0 var(--desk-shade), 0 14px 28px -18px rgba(30, 50, 60, 0.45); }
+/* the claim file is a triplicate: canary and pink copies show under the top sheet */
+.sheet.triplicate::before, .sheet.triplicate::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0;
+  border-radius: 0 0 4px 4px; }
+.sheet.triplicate::before { bottom: -6px; height: 40px; background: var(--canary); transform: translateX(4px); }
+.sheet.triplicate::after { bottom: -12px; height: 40px; background: var(--pink); transform: translateX(8px); }
+
+h1 { font-size: var(--s4); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 0.75rem; font-weight: 700; }
+h2 { font-size: var(--s2); line-height: 1.2; margin: 2.5rem 0 0.75rem; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: var(--s1); margin: 0 0 0.5rem; font-weight: 600; }
+p { margin: 0 0 0.75rem; max-width: 68ch; }
+.lede { font-size: var(--s1); color: var(--muted); max-width: 64ch; }
+.ink { color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: var(--s-1); }
+
+/* Stamps: decision and route, word + symbol, never colour alone */
+.stamp { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.1em 0.55em; border: 2px solid currentColor;
+  border-radius: 3px; font-weight: 700; font-size: var(--s-1); line-height: 1.5; white-space: nowrap; }
+.stamp[data-v="covered"], .stamp[data-v="automatic"] { color: var(--ink); }
+.stamp[data-v="not_covered"], .stamp[data-v="fraud_review"] { color: var(--stamp-red); }
+.stamp[data-v="undetermined"], .stamp[data-v="human_review"] { color: var(--typed); border-style: dashed; }
+.stamp-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* Fraud score meter: 0 to 1, tick at the 0.5 threshold */
+.meter { display: inline-grid; grid-template-columns: 6rem auto; align-items: center; gap: 0.5rem; }
+.meter .track { position: relative; height: 0.55rem; background: #edf0f2; border-radius: 2px; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--ink); border-radius: 2px; }
+.meter.high .fill { background: var(--stamp-red); }
+.meter .track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: var(--typed); }
+
+/* Claim register: ledger paper */
+.register { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.register th { text-align: left; font-size: var(--s-1); font-weight: 600; color: var(--muted); padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--typed); }
+.register td { padding: 0.85rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.register td:first-child, .register th:first-child { border-left: 2px solid var(--margin); padding-left: 1rem; }
+.register tbody tr { cursor: pointer; }
+.register tbody tr:hover { background: #f4f7fb; }
+.register .num { text-align: right; }
+.register a { font-weight: 700; color: var(--typed); text-decoration: none; }
+.register a:hover { text-decoration: underline; }
+.register .why { color: var(--ink); font-size: var(--s-1); max-width: 30ch; }
+
+/* Claim file header fields */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 1.5rem; margin: 1.25rem 0 0;
+  padding: 1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.field .label { display: block; font-size: var(--s-1); color: var(--muted); }
+.field .value { font-size: var(--s1); font-weight: 600; }
+.explanation { font-size: var(--s1); color: var(--ink); max-width: 70ch; margin-top: 1.25rem; }
+
+/* The evidence trail: decision -> rule -> evidence -> source line (the one bold element) */
+.trail { position: relative; display: grid; grid-template-columns: minmax(9rem, 0.9fr) minmax(11rem, 1.1fr) minmax(12rem, 1.2fr) minmax(16rem, 1.8fr);
+  column-gap: 3rem; row-gap: 0.6rem; margin-top: 1rem; padding: 1.25rem 0; }
+.trail svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.trail path { fill: none; stroke: #9fb0d8; stroke-width: 1.5; }
+.trail path.on { stroke: var(--ink); stroke-width: 2.5; }
+.trail.drawing path { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 900ms ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.node { position: relative; z-index: 1; background: var(--sheet); border: 1.5px solid var(--typed); border-radius: 4px;
+  padding: 0.5rem 0.7rem; font-size: var(--s-1); }
+.node.decision, .node.rule { align-self: center; color: var(--ink); border-color: var(--ink); }
+.node.decision { grid-column: 1; font-weight: 700; font-size: var(--s0); }
+.node.rule { grid-column: 2; }
+.node.evidence { grid-column: 3; align-self: center; font: inherit; font-size: var(--s-1); text-align: left; cursor: pointer; }
+.node.evidence .id { display: block; font-weight: 700; }
+.node.evidence .kind { color: var(--muted); }
+.node.evidence[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 4px 0 0 var(--ink); }
+.node.source { grid-column: 4; border-style: dotted; font-family: var(--typewriter); font-size: var(--s-1); }
+.node.source .where { display: block; font-family: var(--sans); color: var(--muted); }
+.node.source.missing { color: var(--muted); }
+.chain-detail { margin-top: 0.5rem; padding: 1rem 1.25rem; border-left: 4px solid var(--ink); background: #f4f7fb; max-width: 80ch; }
+.chain-detail .line { display: block; margin-top: 0.4rem; font-family: var(--typewriter); white-space: pre-wrap; color: var(--typed); }
+
+/* Lower half of the claim file */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+.copy { padding: 1.25rem 1.5rem; border-radius: 3px; }
+.copy.canary { background: var(--canary); }
+.copy.pink { background: var(--pink); }
+.copy h3 { margin-top: 0; }
+.signals { margin: 0; padding-left: 1.1rem; color: var(--ink); }
+.signals li { margin-bottom: 0.4rem; max-width: 70ch; }
+.letter { white-space: pre-wrap; color: var(--ink); font-family: var(--sans); font-size: var(--s0); line-height: 1.6;
+  max-width: 72ch; margin: 0; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: 3px; }
+.edits { border-collapse: collapse; margin: 0.5rem 0 0.75rem; font-size: var(--s-1); }
+.edits th, .edits td { text-align: left; padding: 0.25rem 1rem 0.25rem 0; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
+details > summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+details li { margin-bottom: 0.5rem; max-width: 80ch; font-size: var(--s-1); }
+
+/* Results: the audit report */
+.report { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0.5rem; font-size: var(--s0); }
+.report th, .report td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--rule); }
+.report thead th { font-size: var(--s-1); font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--typed); vertical-align: bottom; }
+.report td.num, .report th.num { text-align: right; }
+.report .pending { color: var(--muted); font-style: italic; background:
+  repeating-linear-gradient(135deg, transparent 0 6px, rgba(90, 102, 112, 0.07) 6px 7px); }
+.report tr.total td { font-weight: 700; border-top: 2px solid var(--typed); }
+.bar { display: inline-block; width: 7rem; height: 0.55rem; background: #edf0f2; border-radius: 2px; vertical-align: middle; margin-right: 0.5rem; }
+.bar > span { display: block; height: 100%; background: var(--ink); border-radius: 2px; }
+.notice { padding: 0.9rem 1.2rem; border: 2px dashed var(--muted); border-radius: 4px; max-width: 80ch; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+.figures figure { margin: 0; }
+.figures img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.figures figcaption { font-size: var(--s-1); color: var(--muted); }
+
+.colophon { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--muted); font-size: var(--s-1); }
+.empty { padding: 2rem; }
+
+@media (max-width: 760px) {
+  .masthead { flex-direction: column; align-items: flex-start; }
+  .sheet { padding: 1.25rem 1rem 1.75rem; }
+  h1 { font-size: var(--s3); }
+  .columns { grid-template-columns: 1fr; }
+  .trail { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .node, .chain-detail, .explanation { overflow-wrap: anywhere; }
+  .report { display: block; overflow-x: auto; }
+  .trail svg { display: none; }
+  .node.decision, .node.rule, .node.evidence, .node.source { grid-column: 1; grid-row: auto !important; }
+  .node.source { margin-bottom: 0.75rem; margin-left: 1rem; }
+  .register thead { display: none; }
+  .register tr { display: grid; grid-template-columns: 1fr 1fr; padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .register td { border: 0; padding: 0.3rem 0.5rem; }
+  .register td:first-child { border-left: 0; padding-left: 0.5rem; grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail.drawing path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+
+/* Ring of linked past claims (D44) */
+.ring-box { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.ring-graph { width: min(100%, 360px); height: auto; background: #f4f7fb; border: 1px solid var(--rule); }
+.ring-edge { stroke: var(--ink); stroke-width: 1.5; opacity: 0.55; }
+.ring-node { fill: #e5e7eb; stroke: var(--ink); stroke-width: 1.5; }
+.ring-node.focus { fill: var(--stamp-red); stroke: var(--stamp-red); }
+.ring-label { font-family: var(--typewriter); font-size: 10px; fill: var(--typed); }
+.ring-list { margin: 0; padding-left: 1.1rem; max-width: 60ch; font-size: var(--s-1); }

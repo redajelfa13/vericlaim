@@ -1,0 +1,18 @@
+GSAP 3.13.0 (gsap.min.js, ScrollTrigger.min.js)
+
+GreenSock does not ship a licence file with GSAP: neither the npm package gsap@3.13.0 nor the
+GitHub repository greensock/GSAP (tag 3.13.0) contains one. The licence is published only at:
+
+    https://gsap.com/standard-license
+
+The official notice, as it appears in the header of both vendored files and in the "license" field
+of the package's package.json:
+
+    @license Copyright 2025, GreenSock. All rights reserved.
+    Subject to the terms at https://gsap.com/standard-license.
+
+    "license": "Standard 'no charge' license: https://gsap.com/standard-license."
+
+The files are vendored unmodified, with their headers intact.
+
+Lenis 1.3.11 (lenis.min.js) is MIT-licensed: see LICENSE-lenis.txt (copied from the npm package lenis@1.3.11).

@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font-family: var(--sans); font-size: var(--t1); line-height: 1.5; color: var(--ink); font-feature-settings: "tnum" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--azure-ink); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--azure); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, p { margin: 0; }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.muted { color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; }
+.rail { align-self: stretch; border-right: 1px solid var(--line); background: var(--bg); }
+.rail-in { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.25rem 1rem; }
+.brand { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.5rem; font-weight: 650; font-size: var(--t2); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 1.6rem; height: 1.6rem; border-radius: 7px; background: var(--ink); display: grid; place-items: center; }
+.brand-mark svg { width: 1rem; height: 1rem; stroke: var(--bg); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a { display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.6rem; border-radius: var(--r-ctl); color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.nav a:hover { background: var(--neutral-soft); color: var(--ink); }
+.nav a[aria-current="page"] { background: var(--raised); color: var(--ink); box-shadow: inset 2px 0 var(--azure); }
+.nav svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.nav .soon { margin-left: auto; font-size: var(--t-1); color: var(--muted); }
+.rail-foot { margin-top: auto; font-size: var(--t-1); color: var(--muted); line-height: 1.45; padding: 0 0.5rem; }
+
+.main { min-width: 0; }
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 2.5rem;
+  background: var(--bg); border-bottom: 1px solid var(--line); }
+.crumbs { display: flex; gap: 0.5rem; align-items: center; color: var(--muted); font-size: var(--t0); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--ink); }
+.disclaimer { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--wait-soft); color: var(--wait);
+  font-size: var(--t0); font-weight: 600; }
+.disclaimer::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.file-banner { margin: 0; padding: 0.9rem 2.5rem; background: var(--wait-soft); color: var(--ink); border-bottom: 2px solid var(--wait); font-size: var(--t2); }
+.file-banner code { padding: 0.1rem 0.5rem; border-radius: var(--r-chip); background: var(--raised); border: 1px solid var(--line-2); }
+#screen { padding: 1.5rem 2.5rem 4rem; max-width: 110rem; outline: none; }
+
+/* status badges: a dot or glyph and a word, tinted */
+.badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem 0.2rem 0.5rem; border-radius: 999px; font-size: var(--t0); font-weight: 600; white-space: nowrap; }
+.badge .glyph { width: 0.95em; height: 0.95em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.badge[data-v="covered"] { color: var(--ok); background: var(--ok-soft); }
+.badge[data-v="not_covered"], .badge[data-v="automatic"] { color: var(--neutral); background: var(--neutral-soft); }
+.badge[data-v="undetermined"] { color: var(--wait); background: var(--wait-soft); }
+.badge[data-v="human_review"] { color: var(--azure-ink); background: var(--azure-soft); }
+.badge[data-v="fraud_review"] { color: var(--risk); background: var(--risk-soft); }
+.meter { display: inline-flex; align-items: center; gap: 0.55rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.meter .track { position: relative; width: 5.5rem; height: 6px; border-radius: 3px; background: var(--neutral-soft); }
+.meter .track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1.5px; background: var(--ink-2); opacity: 0.6; }
+.meter .fill { display: block; height: 100%; border-radius: 3px; background: var(--azure); }
+.meter.high .fill { background: var(--risk); }
+
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail-in { position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .nav { flex-direction: row; flex-wrap: wrap; } .nav a { white-space: nowrap; } .rail-foot { display: none; }
+  .topbar, #screen { padding-left: 1rem; padding-right: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Motion: one entrance per page, the path drawn link by link, headline numbers counting once. All of it is switched
+   off by the reduced-motion rule above. Opacity only on the page, so nothing fixed or 3D is re-laid out. */
+#screen.enter { animation: screen-in 0.36s var(--ease) both; }
+@keyframes screen-in { from { opacity: 0; } }
+.path li { animation: path-in 0.42s var(--ease) both; }
+.path li:nth-child(2) { animation-delay: 0.08s; } .path li:nth-child(3) { animation-delay: 0.16s; } .path li:nth-child(4) { animation-delay: 0.24s; }
+@keyframes path-in { from { opacity: 0; transform: translateX(-12px); } }
+.kpi dd.counting { position: relative; color: transparent; }
+.kpi dd.counting::after { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--ink); white-space: nowrap; }

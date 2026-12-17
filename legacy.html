@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriClaim – claim files</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <p class="disclaimer" role="note">Prototype, not a real insurance decision. All data is synthetic; nothing here is final until a person reviews it.</p>
+  <header class="masthead">
+    <a class="wordmark" href="#/claims">VeriClaim</a>
+    <nav class="tabs" aria-label="Screens">
+      <a href="#/claims" data-tab="claims">Claims</a>
+      <a href="#/results" data-tab="results">Results</a>
+    </nav>
+  </header>
+  <main id="screen" tabindex="-1"></main>
+  <footer class="colophon">
+    <p>Built from <code>results/</code> and <code>reports/</code> by <code>scripts/export_web_data.py</code>. To approve or override a decision, use the Streamlit review portal.</p>
+  </footer>
+  <noscript><p class="empty">This page needs JavaScript to show the claim files.</p></noscript>
+  <script src="data/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
