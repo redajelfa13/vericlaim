@@ -39,7 +39,7 @@ def test_export_runs_and_writes_every_claim(exported):
 
 def test_results_screen_data_is_copied_unchanged(exported):
     _, data = exported
-    for name in ("metrics", "robustness", "ring_metrics", "ring_metrics_independent", "ocr_metrics", "scale", "vehide_metrics"):
+    for name in ("metrics", "robustness", "ring_metrics", "ring_metrics_independent", "ocr_metrics", "scale", "vehide_metrics", "yolo_v2"):
         original = json.loads((ROOT / "reports" / f"{name}.json").read_text(encoding="utf-8"))
         assert data[name] == original  # shown as measured, nothing recomputed
     assert data["known_limits"]

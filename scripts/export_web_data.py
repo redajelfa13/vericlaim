@@ -192,6 +192,7 @@ def export(out: Path = OUT) -> dict[str, Any]:
         "ocr_metrics": _read(REPORTS / "ocr_metrics.json") if (REPORTS / "ocr_metrics.json").is_file() else None,  # D57, copied unchanged
         "scale": _read(REPORTS / "scale.json") if (REPORTS / "scale.json").is_file() else None,  # throughput of 1,000 claims, copied unchanged
         "vehide_metrics": _read(REPORTS / "vehide_metrics.json") if (REPORTS / "vehide_metrics.json").is_file() else None,  # D60, copied unchanged
+        "yolo_v2": _read(REPORTS / "yolo_v2.json") if (REPORTS / "yolo_v2.json").is_file() else None,  # D62, copied unchanged
         "figures": figures,
         "known_limits": known_limits(),
     }

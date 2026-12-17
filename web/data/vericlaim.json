@@ -12822,6 +12822,132 @@
   "protocol": "leave one out: each past claim is checked against all the other past claims",
   "generated_at": "2026-12-10T05:52:48"
  },
+ "yolo_v2": {
+  "note": "Test = official VehiDE validation annotations, not used for training or early stopping of either detector. Both measured with the same settings.",
+  "split": {
+   "seed": 42,
+   "classes": [
+    "be_den",
+    "mat_bo_phan",
+    "mop_lom",
+    "rach",
+    "thung",
+    "tray_son",
+    "vo_kinh"
+   ],
+   "images": {
+    "train": 10431,
+    "val": 1158,
+    "test": 2322
+   }
+  },
+  "epochs_trained": 68,
+  "old_yolov8n": {
+   "map50": 0.168,
+   "map50_95": 0.086,
+   "precision": 0.258,
+   "recall": 0.212,
+   "per_class": {
+    "be_den": {
+     "precision": 0.204,
+     "recall": 0.197,
+     "ap50": 0.105,
+     "ap50_95": 0.033
+    },
+    "mat_bo_phan": {
+     "precision": 0.37,
+     "recall": 0.386,
+     "ap50": 0.325,
+     "ap50_95": 0.169
+    },
+    "mop_lom": {
+     "precision": 0.119,
+     "recall": 0.043,
+     "ap50": 0.023,
+     "ap50_95": 0.007
+    },
+    "rach": {
+     "precision": 0.155,
+     "recall": 0.069,
+     "ap50": 0.049,
+     "ap50_95": 0.02
+    },
+    "thung": {
+     "precision": 0.4,
+     "recall": 0.163,
+     "ap50": 0.17,
+     "ap50_95": 0.082
+    },
+    "tray_son": {
+     "precision": 0.175,
+     "recall": 0.115,
+     "ap50": 0.061,
+     "ap50_95": 0.024
+    },
+    "vo_kinh": {
+     "precision": 0.383,
+     "recall": 0.513,
+     "ap50": 0.442,
+     "ap50_95": 0.265
+    }
+   },
+   "cpu_ms_mean": 36.2,
+   "cpu_images_timed": 50
+  },
+  "new_yolov8s": {
+   "map50": 0.471,
+   "map50_95": 0.289,
+   "precision": 0.568,
+   "recall": 0.473,
+   "per_class": {
+    "be_den": {
+     "precision": 0.642,
+     "recall": 0.533,
+     "ap50": 0.534,
+     "ap50_95": 0.288
+    },
+    "mat_bo_phan": {
+     "precision": 0.684,
+     "recall": 0.645,
+     "ap50": 0.66,
+     "ap50_95": 0.451
+    },
+    "mop_lom": {
+     "precision": 0.432,
+     "recall": 0.266,
+     "ap50": 0.254,
+     "ap50_95": 0.113
+    },
+    "rach": {
+     "precision": 0.423,
+     "recall": 0.318,
+     "ap50": 0.298,
+     "ap50_95": 0.171
+    },
+    "thung": {
+     "precision": 0.569,
+     "recall": 0.495,
+     "ap50": 0.485,
+     "ap50_95": 0.285
+    },
+    "tray_son": {
+     "precision": 0.439,
+     "recall": 0.311,
+     "ap50": 0.286,
+     "ap50_95": 0.153
+    },
+    "vo_kinh": {
+     "precision": 0.789,
+     "recall": 0.745,
+     "ap50": 0.777,
+     "ap50_95": 0.56
+    }
+   },
+   "cpu_ms_mean": 114.1,
+   "cpu_images_timed": 50
+  },
+  "new_is_better": true
+ },
  "figures": [
   "figures/fig_dev_confusion.png",
   "figures/fig_dev_fraud_scores.png",
@@ -12848,7 +12974,7 @@
   "Landing story (D49): it needs WebGL and a served page (`python scripts/serve_web.py`); on a machine without WebGL the canvas stays empty (the text, the cards and the numbers still show). The 12 MB car model is a concept car, not a real photo of the claim; the sides are placed from the car's wheel positions, not from a damage map. GSAP is under its own free licence, not an open-source one.",
   "Audit log (D50): it detects an edit, it does not prevent one; someone who can rewrite the whole file can rebuild a valid chain unless the head hash is published or signed.",
   "Reviewer metrics (D53): they come from the few demo reviews on the exporting machine; review time is only known for reviews saved after D53, so it may read \"not recorded\".",
-  "Real photos (D60): the detector is experimental and weak (test mAP50 0.27 on 49 images, dents and tears almost never found), trained on 300 images for 1.4 h; it is off by default, its evidence has a confidence of at most 0.5 and no rule reads it, so real photos do not influence any decision. VehiDE photos carry personal data in an overlay (assessor e-mail, plate number), so none is shipped. The 3D car, the SVG photos and every number of the held-out baseline are unchanged.",
+  "Real photos (D60): the detector is experimental and misses about half of the damage (YOLOv8s, test mAP50 0.47 on 2,322 photos, dents found least often); it is off by default, its evidence has a confidence of at most 0.5 and no rule reads it, so real photos do not influence any decision. VehiDE photos carry personal data in an overlay (assessor e-mail, plate number), so none is shipped. The 3D car, the SVG photos and every number of the held-out baseline are unchanged.",
   "OCR (D57): off by default and measured on 6 synthetic scans (3 estimates, clean and noisy) rendered from our own text, so it says little about real scans: no skew, stamps, handwriting or tables. OCR drops spaces (repaired only for words in the zone list; an unknown part name stays glued), confuses letters and digits (a refused amount in 1 of 6), and takes about 5 s per scan. A wrong digit that still looks like a number (1 read as 7) would not be refused; the 0.85 confidence cap and the amount-gap rule are the only safeguards.",
   "CI (D51): GitHub Actions runs ruff and the whole suite on every push to `main` and every pull request to `main`; the same checks run locally with `make check`.",
   "French (D48): the French letter is a translation of 5 clauses and a template; French voice statements are transcribed (word error rate 0.293 on 2 statements, one robotic voice) the extractor of dates, amounts and sides reads French too (D58), measured on 2 statements only (Whisper \"small\": date 1 right and 1 missing, amount 2 of 2, side 1 right and 1 missing; \"base\" heard 2400 for 4200). Spoken numbers written in words (\"dix-sept\") are not read, and French audio has no claim in the datasets, only the 2 dev statements.",
