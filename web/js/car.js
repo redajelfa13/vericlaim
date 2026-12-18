@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // the sedan is meshopt-compressed (2.0 MB -> 0.55 MB)
 const CAR_URL = "assets/car/Sedan.glb";   // the claim page car: an unbranded CC0 family sedan (the landing uses the concept car)
 
 export const SIDES = ["left", "right", "front", "rear"];
@@ -86,7 +87,7 @@ export async function mountCar(container, sources, onPick) {
 
   const car = new THREE.Group();   // the real glTF sedan, scaled to 4.4 units long, forward = +x, wheels on the floor
   try {
-    const gltf = await new GLTFLoader().loadAsync(CAR_URL), model = gltf.scene;
+    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(CAR_URL), model = gltf.scene;
     const raw = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
     model.rotation.y = Math.PI / 2; model.scale.setScalar(L / Math.max(raw.x, raw.z));
     const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3());
