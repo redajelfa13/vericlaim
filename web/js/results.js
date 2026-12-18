@@ -55,7 +55,7 @@ export function renderResults(root) {
   const draw = () => {
     const g = M.groups[key], held = key !== "dev", lat = g.latency_ms;
     tabs.replaceChildren(...GROUPS.map(([k, name]) => h("button", { type: "button", "aria-pressed": String(k === key), onclick: () => { key = k; draw(); } }, name)));
-    const kpi = (label, value, note) => h("div", { class: "kpi" }, h("dd", {}, value), h("dt", {}, label), note ? h("p", { class: "muted" }, note) : null);
+    const kpi = (label, value, note) => h("div", { class: "kpi" }, h("dd", {}, value), h("dt", {}, label, note ? h("span", { class: "note muted" }, note) : null));
     const scored = g.fraud.scores.filter((p) => p.label !== "unknown");
     const calc = (t) => { const tp = scored.filter((p) => p.label === "high" && p.score >= t).length, fp = scored.filter((p) => p.label === "low" && p.score >= t).length, fn = scored.filter((p) => p.label === "high" && p.score < t).length;
       const pr = tp + fp ? tp / (tp + fp) : null, rc = tp + fn ? tp / (tp + fn) : null; return { tp, fp, fn, pr, rc, f1: pr && rc ? (2 * pr * rc) / (pr + rc) : null }; };
