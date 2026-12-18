@@ -14,6 +14,16 @@ const PAGES = {
   impact: async (id, alive) => { const m = await import("./impact.js"); return alive() ? m.renderImpact(screen) : null; },
   attack: async (id, alive) => { const m = await import("./attack.js"); return alive() ? m.renderAttack(screen) : null; },
 };
+/* Ledger tables stack into cards on phones (pages.css): each cell needs its column name as data-label, and the table roles stay
+   explicit because display:block on table parts makes some screen readers drop the table. Rows are redrawn by the pages, so watch the screen. */
+const labelLedgers = () => document.querySelectorAll("#screen table.ledger").forEach((t) => {
+  if (t.dataset.labelled === String(t.rows.length)) return;
+  t.dataset.labelled = String(t.rows.length); t.setAttribute("role", "table");
+  const names = [...t.tHead.rows[0].cells].map((c) => c.textContent);
+  t.tHead.setAttribute("role", "rowgroup"); t.tBodies[0].setAttribute("role", "rowgroup");
+  for (const tr of t.rows) { tr.setAttribute("role", "row"); [...tr.cells].forEach((c, i) => { c.setAttribute("role", c.tagName === "TH" ? "columnheader" : "cell"); if (c.tagName === "TD") c.dataset.label = names[i] || ""; }); }
+});
+new MutationObserver(labelLedgers).observe(screen, { childList: true, subtree: true });
 const landing = document.getElementById("landing");
 async function route() {
   const mine = ++navigation;
