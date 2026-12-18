@@ -135,10 +135,6 @@ class Policy(BaseModel):
     coverage: list[str]
     deductible_eur: float = Field(ge=0)
 
-    def is_active_on(self, day: dt.date) -> bool:
-        """True when `day` falls inside the policy period (bounds included)."""
-        return self.effective_from <= day <= self.effective_to
-
 
 # --------------------------------------------------------------------------- evidence store
 
