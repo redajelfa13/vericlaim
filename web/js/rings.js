@@ -25,7 +25,7 @@ export async function renderRings(root) {
   const byId = new Map(NET.nodes.map((n) => [n.id, n])), links = new Map(NET.nodes.map((n) => [n.id, []]));
   NET.edges.forEach((e) => { links.get(e.a).push(e); links.get(e.b).push(e); });
   let three = null, active = null;
-  const panel = h("aside", { class: "ring-panel", "aria-live": "polite" }), stage = h("div", { class: "ring-stage" });
+  const panel = h("aside", { class: "ring-panel", "aria-live": "polite", "aria-label": "Selected ring" }), stage = h("div", { class: "ring-stage" });
   const members = (ids) => h("ul", { class: "ring-list" }, ids.map((id) => h("li", {}, h("button", { type: "button", class: "mono linkbtn", onclick: () => pickClaim(id) }, id), h("span", { class: "muted" }, byId.get(id).focus ? "demo claim" : `filed ${byId.get(id).date}`))));
   const showRing = (name) => {
     active = name; const ids = NET.rings[name], ts = sharedTypes(ids);

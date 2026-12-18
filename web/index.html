@@ -18,9 +18,9 @@ if (location.protocol === "file:") {
   document.write('<p class="file-banner" role="alert">This page needs a local server: run <code>python scripts/serve_web.py</code>, then open <code>http://localhost:8000</code>.</p>');
 }
 </script>
-<div id="landing" hidden></div>
+<div id="landing" role="main" aria-label="VeriClaim story" hidden></div>
 <div class="app">
-  <aside class="rail"><div class="rail-in">
+  <aside class="rail" aria-label="Sidebar"><div class="rail-in">
     <a class="brand" href="#/"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>VeriClaim</a>
     <nav class="nav" aria-label="Main">
       <a href="#/claims" data-nav="claims"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Claims</a>
