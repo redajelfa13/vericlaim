@@ -100,7 +100,7 @@ once in that window, then `venv\Scripts\Activate.ps1`.
 
 ## Run
 
-**Web front-end:** `python scripts/serve_web.py`, then open http://localhost:8000 (the landing story at `#/`, then the pages: claims, claim file with a 3D car (silver sedan with the four source zones) and the trail from decision to source line, rings explorer in 3D, results with a threshold reading aid, Attack lab that runs the real pipeline). It must be served: opening the
+**Web front-end:** `python scripts/serve_web.py`, then open http://localhost:8000 (the landing story at `#/`, then the pages: claims, claim file with a 3D car (the same concept car as the landing, with the four source zones) and the trail from decision to source line, rings explorer in 3D, results with a threshold reading aid, Attack lab that runs the real pipeline). It must be served: opening the
 file directly shows a banner with this command. With `python -m http.server 8000 --directory web` everything works except the live Attack lab, which then replays the stored results. The first web demo is still at `/legacy.html`. Streamlit stays as the fallback and the place to approve or override.
 
 
