@@ -147,6 +147,22 @@ def test_every_page_renders_and_the_threshold_slider_is_only_a_reading_aid():
     _run(check)
 
 
+def test_ledger_tables_stack_into_labelled_cards_on_a_phone_and_never_scroll_sideways():
+    def check(page, base):
+        page.set_viewport_size({"width": 375, "height": 812})
+        page.goto(f"{base}/index.html#/claims")
+        page.wait_for_selector(".ledger tbody tr")
+        first = page.locator(".ledger tbody tr").first.locator("td")
+        assert first.nth(1).get_attribute("data-label") == "Decision" and first.nth(7).get_attribute("data-label") == "Time"
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        assert page.evaluate("document.querySelector('.table-wrap').scrollWidth <= document.querySelector('.table-wrap').clientWidth")
+        page.goto(f"{base}/index.html#/attack")
+        page.get_by_role("button", name="Run attack").click()
+        page.wait_for_selector(".attack-result .ledger", timeout=60000)
+        assert page.evaluate("document.querySelector('.attack-result').scrollWidth <= document.querySelector('.attack-result').clientWidth")
+    _run(check)
+
+
 HEADLINES = {
     "CLM-SYN-001": ("Covered: 1,550 EUR after the 300 EUR deductible.", "side not stated"),
     "CLM-SYN-002": ("Needs a person: a required document is missing or unusable.", None),
