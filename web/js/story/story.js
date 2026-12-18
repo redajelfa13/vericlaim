@@ -83,7 +83,7 @@ export async function mountStory(root) {
   root.classList.toggle("is-static", reduced);
 
   const stage = createStage(stageHost); await loadCar(stage); const rig = rigCar(stage);
-  const state = { ang: 0.2, cam: new THREE.Vector3(-6.4, 1.9, 7.6), look: new THREE.Vector3(0, 0.5, 0), drop: 0.3, mark: 0, ring: 0, dim: 1 };
+  const state = { ang: 0.2, cam: new THREE.Vector3(-6.4, 1.9, 7.6), look: new THREE.Vector3(0, 0.5, 0), drop: 0.3, mark: 0, ring: 0, tags: 1, dim: 1 };
   const markers = buildMarkers(stage, rig, F), ring = buildRing(stage, rig, F);
   stage.dropY = state.drop; stage.resize();
   const project = (v) => { const p = v.clone().project(stage.camera); const r = stageHost.getBoundingClientRect(); return [(p.x + 1) / 2 * r.width, (1 - p.y) / 2 * r.height]; };
@@ -99,7 +99,7 @@ export async function mountStory(root) {
       const cx = card.left - sr.left + card.width / 2, cy = card.top - sr.top + (y > card.top - sr.top + card.height / 2 ? card.height : 0);
       lines[i].setAttribute("x1", cx); lines[i].setAttribute("y1", cy); lines[i].setAttribute("x2", x); lines[i].setAttribute("y2", y); lines[i].setAttribute("opacity", (a * 0.85).toFixed(3)); });
     const tr = stageHost.getBoundingClientRect();
-    ring.nodes.forEach((n, i) => { const [x, y] = project(n.mesh.position.clone().applyMatrix4(stage.pivot.matrixWorld)); const half = (tagEls[i].offsetWidth || 90) / 2 + 8; tagEls[i].style.transform = `translate(${Math.min(Math.max(x, half), innerWidth - half).toFixed(1)}px, ${(innerWidth < 760 ? Math.min(Math.max(y - 26, 190), innerHeight - 24) : y - 26).toFixed(1)}px) translate(-50%, -100%)`; tagEls[i].style.opacity = Math.max(0, state.ring * 1.4 - 0.4); });
+    ring.nodes.forEach((n, i) => { const [x, y] = project(n.mesh.position.clone().applyMatrix4(stage.pivot.matrixWorld)); const half = (tagEls[i].offsetWidth || 90) / 2 + 8; tagEls[i].style.transform = `translate(${Math.min(Math.max(x, half), innerWidth - half).toFixed(1)}px, ${(innerWidth < 760 ? Math.min(Math.max(y - 26, 190), innerHeight - 24) : y - 26).toFixed(1)}px) translate(-50%, -100%)`; tagEls[i].style.opacity = Math.max(0, state.ring * 1.4 - 0.4) * state.tags; });   // tags leave before the score scene: they sat on its caption and on the score label
     stage.renderer.render(stage.scene, stage.camera);
   }
   let alive = true, tl = null, lenis = null, onResize = () => frame();
@@ -127,6 +127,7 @@ export async function mountStory(root) {
     .to(state.cam, { x: 0, y: 8.4, z: 12.8, duration: 1 }, at(3.0)).to(state.look, { y: 0.5, duration: 1 }, at(3.0))
     .to(state, { ring: 1, duration: 1.1 }, at(3.1)).to(caps[2], { autoAlpha: 1, y: 0, duration: 0.4 }, at(3.5));
   // 5 score
+  tl.to(state, { tags: 0, duration: 0.3 }, at(3.95));
   tl.to(caps[2], { autoAlpha: 0, y: -20, duration: 0.3 }, at(4.0)).to(caps[3], { autoAlpha: 1, y: 0, duration: 0.4 }, at(4.2)).to(score, { autoAlpha: 1, duration: 0.3 }, at(4.2));
   const counter = { v: 0 }, num = score.querySelector(".s-num"), fill = score.querySelector("u");
   tl.to(counter, { v: F.score, duration: 0.7, ease: "power1.out", onUpdate: () => { num.textContent = counter.v.toFixed(2); fill.style.transform = `scaleX(${counter.v})`; } }, at(4.25))

@@ -337,8 +337,9 @@ def test_landing_story_animates_on_scroll_without_errors():
 def test_claim_file_shows_the_audit_trail():
     def check(page, base):
         page.goto(f"{base}/index.html#/claim/CLM-SYN-001")
-        page.wait_for_selector("details.fold")
+        page.wait_for_selector("details.fold", timeout=30000)
         page.locator("details.fold summary", has_text="Audit trail").click()
+        page.wait_for_function("document.querySelector('.audit-dl')?.innerText.includes('Intact')", timeout=30000)   # the chain is checked after the page is drawn
         text = page.inner_text(".audit-dl")
         assert "Entry hash" in text and "start of the log" in text
         assert "Intact" in page.inner_text(".audit-dl") and "audit_log verify" in page.inner_text("#screen")
