@@ -14,8 +14,8 @@
 .pill-link { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--risk-soft); color: var(--risk); font-weight: 600; }
 .set-note { color: var(--ink-2); margin-bottom: 1rem; } .lead { color: var(--ink-2); max-width: 72ch; margin: 0.4rem 0 1rem; } .fine { font-size: var(--t0); color: var(--muted); max-width: 70ch; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0; margin: 0 0 0.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.kpi { padding: 1rem 1.25rem 1rem 0; display: flex; flex-direction: column; } .kpi dd { order: 0; } .kpi dt { order: 1; } .kpi p { order: 2; } .kpi + .kpi { padding-left: 1.25rem; border-left: 1px solid var(--line); }
-.kpi dd { margin: 0; font-size: var(--t4); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .kpi dt { color: var(--muted); font-size: var(--t0); } .kpi p { font-size: var(--t-1); }
+.kpi { padding: 1rem 1.25rem 1rem 0; display: flex; flex-direction: column; } .kpi dd { order: 0; } .kpi dt { order: 1; } .kpi + .kpi { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.kpi dd { margin: 0; font-size: var(--t4); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .kpi dt { color: var(--muted); font-size: var(--t0); display: flex; flex-direction: column; } .kpi dt .note { font-size: var(--t-1); font-weight: 400; margin: 0.35rem 0 0; }
 .pair { display: flex; gap: 3rem; flex-wrap: wrap; margin-top: 1rem; align-items: flex-start; } .pair figure { margin: 0; max-width: 24rem; flex: 1 1 18rem; } .pair figcaption { text-align: center; font-weight: 600; margin-top: 0.3rem; }
 .pair.wide > .chart-box { flex: 2 1 28rem; } .readout { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem 2rem; margin: 0; align-content: start; }
 .readout dt { color: var(--muted); font-size: var(--t-1); } .readout dd { margin: 0; font-size: var(--t3); font-weight: 650; font-variant-numeric: tabular-nums; }
