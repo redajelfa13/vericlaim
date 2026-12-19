@@ -1,0 +1,79 @@
+/* Landing page, cinematic scroll story. A dark product page; the app keeps its light theme. */
+#landing { --s-bg: #06070a; --s-ink: #f3f4f6; --s-ink-2: #9aa3b2; --s-line: rgba(255,255,255,0.12); --s-red: #ff5a5f;
+  background: var(--s-bg); color: var(--s-ink); font-family: "Geist", system-ui, sans-serif; position: relative; }
+#landing[hidden] { display: none; }
+body.on-landing { background: #06070a; } body.on-landing .app { display: none; }
+#landing * { box-sizing: border-box; }
+.s-nav { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem); font-size: 0.95rem; letter-spacing: -0.01em; }
+.s-nav b { font-weight: 650; letter-spacing: -0.02em; }
+.s-nav a, .s-end a { color: var(--s-ink); text-decoration: none; }
+.s-nav .s-open { padding: 0.55rem 1.1rem; border-radius: 999px; background: var(--s-ink); color: var(--s-bg); font-weight: 560; font-size: 0.88rem; }
+.s-stage { position: fixed; inset: 0; z-index: 0; } .s-stage canvas { display: block; width: 100%; height: 100%; }
+.s-lines { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.s-layer { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.s-layer a { pointer-events: auto; }
+.s-track { height: 760vh; }
+.s-hero { position: absolute; top: clamp(6rem, 14vh, 9rem); left: 0; right: 0; text-align: center; padding: 0 1.5rem; }
+.s-hero h1 { margin: 0 auto; font-weight: 640; font-size: clamp(2.8rem, 7.6vw, 8rem); line-height: 0.94; letter-spacing: -0.055em; max-width: 14ch; }
+.s-hero p { margin: 1.25rem auto 0; max-width: 40rem; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--s-ink-2); letter-spacing: -0.01em; }
+.s-hint { position: fixed; left: 3.2rem; width: 4rem; bottom: 1.6rem; text-align: center;   /* in the bottom-left corner: the car and its reflection are centred and never reach it */
+ font-size: 0.8rem; color: var(--s-ink-2); letter-spacing: 0.02em; }
+@media (max-width: 760px) { .s-hint { display: none; } }   /* a narrow screen: the car fills the width, and scrolling is obvious on touch */
+.s-hint::after { content: ""; display: block; width: 1px; height: 2rem; margin: 0.5rem auto 0; background: linear-gradient(var(--s-ink-2), transparent); }
+.s-hero { }
+.s-cap { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: clamp(5.5rem, 13vh, 8rem); max-width: 24rem; }
+.s-cap h2 { margin: 0 0 0.6rem; font-weight: 620; font-size: clamp(1.8rem, 3.4vw, 3.2rem); line-height: 1; letter-spacing: -0.04em; }
+.s-cap p { margin: 0; color: var(--s-ink-2); font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.45; }
+.s-card { position: absolute; width: min(17rem, 40vw); padding: 0.9rem 1rem 1rem; border-radius: 14px; background: rgba(16,18,24,0.92); border: 1px solid var(--s-line); border-left: 3px solid var(--c); }
+.s-card img { float: right; width: 5.2rem; height: auto; margin: 0 0 0.4rem 0.6rem; border-radius: 6px; background: #fff; }
+.s-card h3 { margin: 0 0 0.45rem; font: 500 0.78rem/1 "Geist Mono", monospace; color: var(--c); letter-spacing: 0.02em; }
+.s-head { margin: 0; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.02em; } .s-head::first-letter { text-transform: uppercase; }
+.s-sub { margin: 0.35rem 0 0; font-size: 0.82rem; line-height: 1.35; color: var(--s-ink-2); overflow-wrap: anywhere; }
+.s-card[data-src="photo"] { left: 5vw; bottom: 9vh; } .s-card[data-src="voice"] { left: calc(50% - 8.5rem); bottom: 7vh; } .s-card[data-src="estimate"] { right: 5vw; bottom: 9vh; }
+.s-card[data-src="form"] { right: 5vw; top: 13vh; }
+.s-tag { position: absolute; left: 0; top: 0; padding: 0.3rem 0.55rem; border-radius: 999px; background: rgba(16,18,24,0.9); border: 1px solid rgba(255,90,95,0.55); font: 500 0.72rem/1 "Geist Mono", monospace; color: #ffb3b5; white-space: nowrap; }
+.s-score { position: absolute; right: clamp(1.25rem, 8vw, 8rem); top: 50%; translate: 0 -50%; text-align: left; }
+.s-num { display: block; font-weight: 640; font-size: clamp(5rem, 13vw, 12rem); line-height: 0.9; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.s-score > span { display: block; margin-top: 0.4rem; color: var(--s-ink-2); font-size: 1.1rem; }
+.s-bar { display: block; position: relative; height: 4px; width: min(22rem, 70vw); margin-top: 1.1rem; background: var(--s-line); border-radius: 2px; }
+.s-bar u { position: absolute; inset: 0; background: var(--s-red); border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+.s-bar em { position: absolute; left: 50%; top: 10px; font: 500 0.72rem/1 "Geist Mono", monospace; color: var(--s-ink-2); font-style: normal; translate: -50% 0; }
+.s-bar em::before { content: ""; position: absolute; left: 50%; top: -14px; height: 12px; width: 1px; background: var(--s-ink-2); }
+.s-stamp { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: 46%; width: max-content; padding: 1rem 2.2rem 1.1rem; border: 6px solid var(--s-red); border-radius: 12px; color: var(--s-red); text-align: center; background: rgba(6,7,10,0.55); }
+.s-stamp b { display: block; font-weight: 720; font-size: clamp(2.4rem, 6vw, 5.6rem); letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
+.s-stamp span { display: block; margin-top: 0.5rem; font-size: 1rem; color: #ffb3b5; }
+.s-end { position: absolute; left: 0; right: 0; bottom: clamp(1rem, 5vh, 4rem); display: grid; justify-items: center; gap: 1rem; padding: 0 1.5rem; }
+.s-vs { border-collapse: collapse; width: min(40rem, 100%); background: rgba(6,7,10,0.78); font-variant-numeric: tabular-nums; }
+.s-vs th, .s-vs td { padding: 0.55rem 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: right; }
+.s-vs thead th { font-size: 0.85rem; font-weight: 600; color: var(--s-ink-2); }
+.s-vs tbody th { text-align: left; font-weight: 500; font-size: 1rem; } .s-vs tbody th small { display: block; color: var(--s-ink-2); font-size: 0.75rem; font-weight: 400; }
+.s-vs td b { font-size: clamp(1.5rem, 2.6vw, 2.4rem); letter-spacing: -0.035em; font-weight: 560; color: var(--s-ink-2); }
+.s-vs td.best b { color: var(--s-ink); font-weight: 700; } .s-vs td small { display: block; font-size: 0.72rem; color: var(--s-ink); }
+.s-note { text-align: center; max-width: 40rem; }
+.s-kpi-title { max-width: 40rem; text-align: center; padding: 0.4rem 0.8rem; border-radius: 8px; background: rgba(6,7,10,0.82); color: var(--s-ink); }
+.s-btn { padding: 0.95rem 1.7rem; border-radius: 999px; font: 580 1.05rem/1 "Geist", sans-serif; border: 1px solid var(--s-ink); }
+.s-btn.primary { background: var(--s-ink); color: var(--s-bg) !important; }
+.s-fine { margin: 0; font-size: 0.8rem; color: var(--s-ink-2); }
+/* reduced motion: the same story as a plain page, no scrolling animation */
+#landing.is-static .s-track, #landing.is-static .s-lines, #landing.is-static .s-tag, #landing.is-static .s-hint { display: none; }
+#landing.is-static .s-layer { position: relative; pointer-events: auto; display: grid; gap: 2.2rem; padding: 0 clamp(1.25rem, 6vw, 6rem) 5rem; }
+#landing.is-static .s-hero, #landing.is-static .s-cap, #landing.is-static .s-card, #landing.is-static .s-score, #landing.is-static .s-stamp, #landing.is-static .s-end { position: static; translate: none; inset: auto; margin: 0; }
+#landing.is-static .s-hero { min-height: 100vh; padding-top: clamp(6rem, 14vh, 9rem); }
+#landing.is-static .s-card { width: min(34rem, 100%); } #landing.is-static .s-stage { position: absolute; height: 100vh; }
+#landing.is-static .s-stamp { justify-self: start; rotate: -4deg; } #landing.is-static .s-end { padding: 3rem 0 0; justify-items: start; }
+.s-cards { display: contents; }
+/* phones and small tablets (up to 1000 px: three side-by-side cards no longer fit): the four evidence cards sit in a 2 x 2 grid at the bottom, labels included */
+@media (max-width: 1000px) {
+  .s-cards { position: absolute; left: 3vw; right: 3vw; bottom: 2vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; align-items: start; }
+  .s-card { position: static; width: auto; padding: 0.55rem 0.7rem 0.65rem; border-radius: 10px; }
+  .s-card[data-src="form"] { order: 1; } .s-card[data-src="estimate"] { order: 2; } .s-card[data-src="photo"] { order: 3; } .s-card[data-src="voice"] { order: 4; }
+  .s-card img { display: none; } .s-card h3 { font-size: 0.7rem; margin-bottom: 0.3rem; } .s-head { font-size: 0.92rem; }
+  .s-sub { display: block; margin-top: 0.25rem; font-size: 0.7rem; line-height: 1.3; }
+}
+@media (max-width: 760px) {
+  .s-vs th, .s-vs td { padding: 0.45rem 0.35rem; } .s-vs tbody th { font-size: 0.85rem; } .s-lines { display: none; }
+  .s-card { padding: 0.5rem 0.6rem 0.6rem; } .s-card h3 { font-size: 0.68rem; } .s-head { font-size: 0.88rem; } .s-sub { font-size: 0.62rem; }
+  .s-tag { font-size: 0.64rem; padding: 0.25rem 0.45rem; }
+  .s-stamp { width: auto; max-width: calc(100vw - 2.5rem); padding: 0.7rem 1.1rem 0.8rem; border-width: 4px; } .s-stamp b { font-size: clamp(1.9rem, 10.5vw, 2.8rem); } .s-stamp span { font-size: 0.82rem; }
+}
+#landing.is-static .s-cards { display: contents; }
