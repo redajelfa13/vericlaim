@@ -156,6 +156,9 @@ def test_ledger_tables_stack_into_labelled_cards_on_a_phone_and_never_scroll_sid
         assert first.nth(1).get_attribute("data-label") == "Decision" and first.nth(7).get_attribute("data-label") == "Time"
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
         assert page.evaluate("document.querySelector('.table-wrap').scrollWidth <= document.querySelector('.table-wrap').clientWidth")
+        page.goto(f"{base}/index.html#/claim/CLM-DEMO-RING")
+        page.wait_for_selector(".stage-bar p")
+        assert page.locator(".stage-bar p").bounding_box()["width"] > 250   # the car hint is not squeezed beside the buttons
         page.goto(f"{base}/index.html#/attack")
         page.get_by_role("button", name="Run attack").click()
         page.wait_for_selector(".attack-result .ledger", timeout=60000)
