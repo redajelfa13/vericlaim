@@ -24,6 +24,7 @@
 .stage-canvas .pad { padding: 2rem; }
 .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1.1rem; border-top: 1px solid var(--line); background: var(--surface); font-size: var(--t0); }
 .stage-actions { display: flex; gap: 0.5rem; }
+@media (max-width: 640px) { .stage-bar { flex-direction: column; align-items: stretch; } .stage-actions > * { flex: 1; } }   /* phones: the hint gets the full width, buttons below */
 .btn { white-space: nowrap; font-weight: 600; font-size: var(--t0); padding: 0.5rem 0.9rem; border-radius: var(--r-ctl); border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; transition: transform 0.12s var(--ease), background 0.15s; }
 .btn:hover { background: #ffffff; } .btn:active { transform: translateY(1px); }
 .btn.ghost { background: var(--raised); color: var(--ink); border-color: var(--line-2); } .btn.ghost:hover { background: var(--neutral-soft); }
