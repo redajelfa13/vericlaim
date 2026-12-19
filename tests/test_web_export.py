@@ -42,6 +42,8 @@ def test_results_screen_data_is_copied_unchanged(exported):
     for name in ("metrics", "robustness", "ring_metrics", "ring_metrics_independent", "ocr_metrics", "scale", "vehide_metrics", "yolo_v2"):
         original = json.loads((ROOT / "reports" / f"{name}.json").read_text(encoding="utf-8"))
         assert data[name] == original  # shown as measured, nothing recomputed
+    llm = json.loads((ROOT / "reports" / "eval_v2_llm.json").read_text(encoding="utf-8"))["systems"]["llm:qwen2.5:7b-instruct"]
+    assert data["eval_v2"]["llm"]["route"] == llm["route"]["accuracy"] and data["eval_v2"]["n"] == 125
     assert data["known_limits"]
 
 

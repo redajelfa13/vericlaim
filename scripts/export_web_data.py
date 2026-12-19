@@ -48,6 +48,18 @@ def _read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def eval_v2_summary(reports: Path = REPORTS) -> Optional[dict[str, Any]]:
+    """The headline numbers of the v2 evaluation (rules engine against a local LLM), copied from its two reports."""
+    paths = [reports / "eval_v2.json", reports / "eval_v2_llm.json"]
+    if not all(p.is_file() for p in paths):
+        return None
+    rules_report, llm_report = (_read(p) for p in paths)
+    (model, llm), = llm_report["systems"].items()
+    pick = lambda s: {"decision": s["decision"]["accuracy"], "route": s["route"]["accuracy"], "fraud_recall": s["fraud"]["0.5"]["recall"]}  # noqa: E731
+    return {"n": rules_report["n_claims"], "model": model.removeprefix("llm:"), "majority": rules_report["majority_class_accuracy"],
+            "rules": pick(rules_report["systems"]["rules"]), "llm": pick(llm)}
+
+
 def network_entry(entry: dict[str, Any]) -> Optional[dict[str, Any]]:
     """The ring of a claim for the page: `{nodes, edges}` with claim ids and identifier types only, or None."""
     ring = next((e for e in entry["evidence_store"]["evidences"] if e["evidence_id"] == "ev-network-ring"), None)
@@ -193,6 +205,7 @@ def export(out: Path = OUT) -> dict[str, Any]:
         "scale": _read(REPORTS / "scale.json") if (REPORTS / "scale.json").is_file() else None,  # throughput of 1,000 claims, copied unchanged
         "vehide_metrics": _read(REPORTS / "vehide_metrics.json") if (REPORTS / "vehide_metrics.json").is_file() else None,  # D60, copied unchanged
         "yolo_v2": _read(REPORTS / "yolo_v2.json") if (REPORTS / "yolo_v2.json").is_file() else None,  # D62, copied unchanged
+        "eval_v2": eval_v2_summary(),
         "figures": figures,
         "known_limits": known_limits(),
     }
