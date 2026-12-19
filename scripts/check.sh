@@ -5,4 +5,4 @@ cd "$(dirname "$0")/.."
 PY="${PYTHON:-python3}"
 "$PY" -m ruff check .
 "$PY" -m mypy
-"$PY" -m pytest -q --cov --cov-report=term --cov-fail-under=90
+"$PY" -m pytest -q -m "slow or not slow" --cov --cov-report=term --cov-fail-under=90

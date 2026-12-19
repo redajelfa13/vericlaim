@@ -7,4 +7,4 @@ lint:
 types:
 	$(PYTHON) -m mypy
 test:
-	$(PYTHON) -m pytest -q --cov --cov-report=term --cov-fail-under=90
+	$(PYTHON) -m pytest -q -m 'slow or not slow' --cov --cov-report=term --cov-fail-under=90

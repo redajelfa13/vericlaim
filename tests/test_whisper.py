@@ -40,6 +40,7 @@ def test_whisper_hears_the_sides_and_most_words(whisper):
         assert sides_in(heard) & {"left", "right"} == sides_in(label) & {"left", "right"}
 
 
+@pytest.mark.slow
 def test_pipeline_with_the_whisper_engine_never_crashes_and_cites_valid_evidence(whisper, monkeypatch):
     from vericlaim.evidence_store import invalid_citations
     from vericlaim.models import Policy

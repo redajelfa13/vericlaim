@@ -28,7 +28,7 @@ def _pct(x: float, digits: int = 1) -> str:
 
 def test_count() -> tuple[int, int]:
     """`(tests collected, test files)` as pytest sees them."""
-    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider"], cwd=ROOT,
+    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-m", "slow or not slow", "-p", "no:cacheprovider"], cwd=ROOT,
                          capture_output=True, text=True, encoding="utf-8", check=True).stdout
     total = int(re.search(r"(\d+) tests? collected", out).group(1))
     return total, len(list((ROOT / "tests").glob("test_*.py")))

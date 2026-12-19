@@ -157,7 +157,8 @@ decision, use the Streamlit portal above.
 ## Test
 
 ```bash
-pytest -q
+pytest -q                          # quick run: skips the few tests marked slow (animated browser walks, speech-to-text)
+pytest -q -m "slow or not slow"    # everything, as the CI does
 ```
 
 The tests run the real extractors, the arbiter and the CLI on the 4 synthetic claims, plus perturbations

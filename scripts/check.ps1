@@ -5,5 +5,5 @@ python -m ruff check .
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 python -m mypy
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-python -m pytest -q --cov --cov-report=term --cov-fail-under=90
+python -m pytest -q -m 'slow or not slow' --cov --cov-report=term --cov-fail-under=90
 exit $LASTEXITCODE
