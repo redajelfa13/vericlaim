@@ -1,5 +1,7 @@
 # 11. Decision accuracy and human-review rate
 
+> These are **first-version** results (56 held-out claims). On the 125 new v2 claims the rules score much lower: see section 8.
+
 > **Held-out baseline v1**, one run on 2026-12-09 (commit `149bd21`, `reports/metrics.json`); no rule was changed
 > after it. **Dev numbers are not results.**
 

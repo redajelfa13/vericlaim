@@ -8,7 +8,17 @@
 
 **What it does on a hard case.** In the demo claim, the form says the car was hit on the right, while the photo and the repair estimate say front-left and the voice statement says left. The claim also shares a bank account and a phone number with 3 past claims, all linked to each other: a fraud ring. The fraud score is 0.90 and the claim goes to a person, who is told why. It is never refused automatically.
 
-**Measured results** (56 held-out claims never used to write or tune a rule, run once; `reports/metrics.json`).
+**Latest results (v2).** 125 new synthetic claims, written by an AI assistant and frozen before either system ran on them: the unchanged rules engine against a small local LLM (`qwen2.5:7b-instruct`, zero-shot).
+
+| 125 new claims | Rules engine | Local LLM |
+| --- | --- | --- |
+| Decisions correct | 64.0% | 46.4% |
+| Routes correct | 50.4% | 64.8% |
+| Fraud recall at 0.5 (27 positives) | 0% | 22.2% |
+
+The LLM routes more claims correctly and finds some fraud at the official threshold, where the rules' score finds none. The rules decide more claims correctly. Their estimate reader misses new wording, and their route accuracy is below always answering the most frequent route (59.2%). The optional real-photo detector reaches mAP50 0.471, against 0.168 for the old one.
+
+**First version** (56 held-out synthetic claims, worded like the data the rules were written against; run once; `reports/metrics.json`).
 
 | | |
 | --- | --- |

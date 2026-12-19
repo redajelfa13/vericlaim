@@ -1,5 +1,22 @@
 # 8. Results and metrics
 
+## Latest results: v2, 125 new synthetic claims
+
+The unchanged rules engine against `qwen2.5:7b-instruct` (zero-shot). The claims were written by an AI assistant and frozen before either system ran on them. Sources: `reports/eval_v2.json`, `reports/eval_v2_llm.json`; method: `docs/EVALUATION_V2.md`.
+
+| Metric | Rules engine | Local LLM | Most frequent answer |
+| --- | --- | --- | --- |
+| Decision accuracy (125) | 64.0 % | 46.4 % | 40.8 % |
+| Route accuracy (125) | 50.4 % | 64.8 % | 59.2 % |
+| Decision, old estimate wording (51) | 86.3 % | 54.9 % | |
+| Decision, new estimate wording (61) | 37.7 % | 49.2 % | |
+| Fraud recall at 0.5 (27 positives) | 0 % | 22.2 % | |
+| Fraud recall at 0.3 | 37.0 % | 22.2 % | |
+
+**Where the LLM did better:** routes, fraud at the official threshold, and estimates with new wording. **Where the rules did better:** decisions overall, and claims with something missing, which the LLM never sends to human review.
+
+## First version: the frozen held-out set
+
 > **Held-out baseline v1.** One run of `python scripts/evaluate.py --held-out` on 2026-12-09 at 22:54 (commit
 > `149bd21`), written to `reports/metrics.json`; no rule, weight or threshold was changed after it. The dev column
 > comes from the same run and is **not a result**: the rules were written while looking at these 4 claims.

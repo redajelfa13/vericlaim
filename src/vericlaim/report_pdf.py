@@ -414,7 +414,7 @@ def build_pdf(report_dir: Path, reports_dir: Path, out: Path) -> list[str]:
         Paragraph("Traceable triage of auto insurance claims", styles["h2"]),
         Paragraph("Team Copy Paste FC · AXA HackShield Graduate Hackathon 2026 · Data &amp; AI challenge", base), Spacer(1, 1 * cm),
         Paragraph("<b>Prototype, not a real insurance decision.</b> All claim data is synthetic.", base),
-        Paragraph("<b>Final report</b>, held-out baseline v1 (149bd21).", base),
+        Paragraph("<b>Final report</b>. Latest results: v2, 125 new synthetic claims (section 8). First version: held-out baseline v1 (149bd21).", base),
         Paragraph("Built from <font face='Mono'>docs/report/</font>. Numbers come from <font face='Mono'>results/</font>, "
                   "<font face='Mono'>reports/</font> and <font face='Mono'>docs/decisions.md</font>; they are development numbers "
                   "unless a section says otherwise.", base),
