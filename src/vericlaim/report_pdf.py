@@ -121,7 +121,8 @@ class Flow:
 
 def parse_flowchart(source: str) -> Flow:
     """Parse the flowchart subset used in the docs: nodes, `-->` edges with optional labels, subgraphs."""
-    flow, stack = Flow(), []
+    flow = Flow()
+    stack: list[str] = []
 
     def node(match: "re.Match[str]") -> str:
         name = match.group(1)

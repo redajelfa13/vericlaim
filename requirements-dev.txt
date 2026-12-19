@@ -2,3 +2,4 @@
 playwright>=1.50,<2  # screenshots of the web front-end: scripts/ui_screenshots.py
 ruff>=0.6  # lint: python -m ruff check .
 pytest-cov>=5  # coverage: python -m pytest --cov
+mypy>=2,<3  # types: python -m mypy

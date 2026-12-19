@@ -87,6 +87,7 @@ def save_review(db_path: Path, original: Decision, action: str, reviewer: str = 
             raise ValueError("an override must differ from the system's decision or route")
         if not reason:
             raise ValueError("an override needs a reason")
+    assert final_decision is not None and final_route is not None  # both branches above set them
     created = datetime.now(timezone.utc).isoformat(timespec="seconds")
     seconds = round(float(review_seconds), 1) if review_seconds is not None and review_seconds >= 0 else None
     with closing(_write_connection(db_path)) as conn, conn:
@@ -96,6 +97,7 @@ def save_review(db_path: Path, original: Decision, action: str, reviewer: str = 
             (original.claim_id, action, reviewer, original.decision, original.route, final_decision, final_route,
              reason, created, seconds))
         review_id = cursor.lastrowid
+    assert review_id is not None  # an INSERT always gives a row id
     return Review(review_id, original.claim_id, action, reviewer, original.decision, original.route,
                   final_decision, final_route, reason, created, seconds)
 

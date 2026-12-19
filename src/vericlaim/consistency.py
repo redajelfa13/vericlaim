@@ -24,7 +24,7 @@ import re
 from typing import Optional
 
 from vericlaim.formatting import format_amount
-from vericlaim.models import Consistency, Evidence
+from vericlaim.models import Consistency, ConsistencyStatus, Evidence
 from vericlaim.zones import conflicts, sides_in
 
 AMOUNT_TOLERANCE = 0.15
@@ -166,5 +166,5 @@ def audit(evidences: list[Evidence]) -> Consistency:
     cross_hard, cross_soft = cross_modal(evidences)
     hard += cross_hard
     soft += cross_soft + audio_conflicts(evidences)
-    status = "inconsistent" if hard else "ambiguous" if soft else "consistent"
+    status: ConsistencyStatus = "inconsistent" if hard else "ambiguous" if soft else "consistent"
     return Consistency(status=status, issues=hard + soft)

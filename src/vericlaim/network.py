@@ -98,8 +98,8 @@ def link_graph(claim: Claim, history: list[HistoryClaim]) -> nx.Graph:
         for kind, value in ids.items():
             owners[(kind, value)].append(claim_id)
     shared: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for (kind, _), ids in owners.items():
-        for a, b in combinations(sorted(ids), 2):
+    for (kind, _), holders in owners.items():
+        for a, b in combinations(sorted(holders), 2):
             shared[(a, b)].add(kind)
     graph = nx.Graph()
     graph.add_nodes_from(people)
@@ -176,12 +176,12 @@ def _household_evidence(claim: Claim, history: list[HistoryClaim]) -> Optional[E
             types |= shared
     if not members:
         return None
-    members, types = sorted(members), sorted(types)
+    members, shared_types = sorted(members), sorted(types)
     text = (f"Context only, no fraud score: {len(members)} past claim(s) ({', '.join(members)}) share "
-            f"{' and '.join(k.replace('_', ' ') for k in types)} with this claim and no strong identifier "
+            f"{' and '.join(k.replace('_', ' ') for k in shared_types)} with this claim and no strong identifier "
             "(bank account, witness, plate): it looks like one household or a shared line.")
     return Evidence(evidence_id=HOUSEHOLD_ID, source_type="form", source_ref=f"{SOURCE}#household", claim=text,
-                    confidence=1.0, attributes={"modality": "network", "claim_ids": members, "types": types})
+                    confidence=1.0, attributes={"modality": "network", "claim_ids": members, "types": shared_types})
 
 
 def _context_evidence(claim: Claim, history: list[HistoryClaim]) -> Optional[Evidence]:

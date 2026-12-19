@@ -11,6 +11,7 @@ from __future__ import annotations
 import functools
 import threading
 import time
+from functools import partial
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Optional, TypeVar
@@ -117,7 +118,7 @@ class _Run:
         self.timings: dict[str, float] = {}
         self.trace: list[dict[str, Any]] = []
 
-    def start(self, name: str, fn: Callable[[], T], default: T,
+    def start(self, name: str, fn: Callable[[], Any], default: Any,
               state: ErrorState = ErrorState.NEEDS_HUMAN_REVIEW) -> _Pending:
         """Start a step now (several steps can be started before any is collected)."""
         return _Pending(name, _Job(fn), default, state)
@@ -131,6 +132,7 @@ class _Run:
             self.errors.append(ErrorRecord(state=ErrorState.AGENT_TIMEOUT, step=name, detail=error))
             duration, value = self.timeout * 1000, pending.default
         else:
+            assert job.ended is not None  # the thread has finished
             duration = (job.ended - job.started) * 1000
             if job.error is not None:  # a failing step must never stop the claim
                 status, error = "error", f"{type(job.error).__name__}: {job.error}"
@@ -143,7 +145,7 @@ class _Run:
                            "summary": "", "error": error})
         return value
 
-    def run(self, name: str, fn: Callable[[], T], default: T, state: ErrorState = ErrorState.NEEDS_HUMAN_REVIEW) -> T:
+    def run(self, name: str, fn: Callable[[], T], default: Any, state: ErrorState = ErrorState.NEEDS_HUMAN_REVIEW) -> T:
         """Run one step to completion."""
         return self.collect(self.start(name, fn, default, state))
 
@@ -203,18 +205,19 @@ def process_claim(raw: Any, policies: list[Policy], base_dir: Path, contract_pat
     if claim is not None:
         form_job = run.start("form", lambda: extract_form(claim, validation.policy), ([], []),
                              ErrorState.EXTRACTION_FAILED)
-    if validation.estimate_path is not None:
-        est_job = run.start("estimate", lambda: extract_estimate(validation.estimate_path), ([], []),
+    estimate_path = validation.estimate_path
+    if estimate_path is not None:
+        est_job = run.start("estimate", lambda: extract_estimate(estimate_path), ([], []),
                             ErrorState.EXTRACTION_FAILED)
     net_job = None
     if claim is not None and claim.identifiers is not None:
         net_job = run.start("network", lambda: network.extract_network(claim, history_dir), ([], []),
                             ErrorState.NEEDS_HUMAN_REVIEW)
-    photo_jobs = [run.start("vision", lambda path=path: extract_photo(path), ([], []), ErrorState.EXTRACTION_FAILED)
+    photo_jobs = [run.start("vision", partial(extract_photo, path), ([], []), ErrorState.EXTRACTION_FAILED)
                   for path in validation.photo_paths]
-    real_photo_jobs = [run.start("vision", lambda path=path, i=i: extract_real_photo(path, i), ([], []), ErrorState.EXTRACTION_FAILED)
+    real_photo_jobs = [run.start("vision", partial(extract_real_photo, path, i), ([], []), ErrorState.EXTRACTION_FAILED)
                        for i, path in enumerate(validation.real_photo_paths, 1)] if real_photo_enabled() else []  # off by default (D60)
-    audio_jobs = [run.start("audio", lambda ref=ref, path=path: extract_audio(path, ref=ref), ([], []),
+    audio_jobs = [run.start("audio", partial(extract_audio, path, ref=ref), ([], []),
                             ErrorState.EXTRACTION_FAILED) for ref, path in validation.audio]
     for name, job in (("form", form_job), ("estimate", est_job), ("network", net_job), *(("vision", j) for j in photo_jobs),
                       *(("vision", j) for j in real_photo_jobs), *(("audio", j) for j in audio_jobs)):

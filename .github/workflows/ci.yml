@@ -1,4 +1,4 @@
-# CI: ruff, then the whole test suite (browser tests included: Playwright's Chromium is installed below).
+# CI: ruff, mypy, then the whole test suite (browser tests included: Playwright's Chromium is installed below).
 name: CI
 on:
   push:
@@ -22,5 +22,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Lint (ruff)
         run: python -m ruff check .
+      - name: Types (mypy)
+        run: python -m mypy
       - name: Tests with coverage
         run: python -m pytest -q --cov --cov-report=term --cov-fail-under=90
