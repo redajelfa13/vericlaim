@@ -25,4 +25,4 @@ jobs:
       - name: Types (mypy)
         run: python -m mypy
       - name: Tests with coverage
-        run: python -m pytest -q --cov --cov-report=term --cov-fail-under=90
+        run: python -m pytest -q -m "slow or not slow" --cov --cov-report=term --cov-fail-under=90
