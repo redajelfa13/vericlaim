@@ -67,7 +67,7 @@ Same command on Linux and Windows (after the install below). With reduced motion
 **Windows (PowerShell):** `py -3.11 -m venv venv; venv\Scripts\activate; pip install -r requirements.txt; pip install -e .; python scripts\serve_web.py`
 
 Rebuild everything that can be rebuilt (dev only): `scripts/reproduce.sh` (Linux) or `scripts\reproduce.ps1` (Windows).
-Check the code: `make check`, `scripts/check.sh` or `scripts\check.ps1` (ruff, tests, coverage). Documents for the jury:
+Check the code: `make check`, `scripts/check.sh` or `scripts\check.ps1` (ruff, mypy, tests, coverage). Documents for the jury:
 [executive summary](docs/report/executive-summary.md), [model card](docs/MODEL_CARD.md), [data card](docs/DATA_CARD.md),
 [decisions](docs/decisions.md), [third-party credits](docs/THIRD_PARTY.md).
 
