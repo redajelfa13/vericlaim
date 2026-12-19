@@ -106,8 +106,8 @@ def _candidates(store: EvidenceStore) -> list[Edit]:
     said_day = parse_date(attribute(evs, "ev-audio-date", "statement_date"))
     if said_day and incident and said_day != incident:
         edits.append(Edit("ev-audio-date", "statement_date", said_day.isoformat(), incident.isoformat()))
-    elif not said_day and incident and _day_month(evs) and _day_month(evs) != (incident.month, incident.day):
-        month, day = _day_month(evs)  # a voice date without a year: the fix gives it the declared date
+    elif not said_day and incident and (spoken := _day_month(evs)) and spoken != (incident.month, incident.day):
+        month, day = spoken  # a voice date without a year: the fix gives it the declared date
         edits.append(Edit("ev-audio-date", "statement_date", f"{day:02d}/{month:02d}", incident.isoformat()))
     said_amount = attribute(evs, "ev-audio-amount", "amount_eur")
     reference = estimated or declared

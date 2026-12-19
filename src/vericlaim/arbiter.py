@@ -54,7 +54,7 @@ def _find(store: EvidenceStore, evidence_id: str) -> Optional[Evidence]:
 
 def _confidence(store: EvidenceStore, citations: Iterable[str]) -> float:
     """D16: minimum confidence of the cited evidences; a clause chosen by a rule counts as 1.0."""
-    values = [1.0 if c.startswith("C-") else _find(store, c).confidence for c in citations]
+    values = [1.0 if c.startswith("C-") else _find(store, c).confidence for c in citations]  # type: ignore[union-attr]  # cited ids come from the store
     return min(values) if values else 0.0
 
 

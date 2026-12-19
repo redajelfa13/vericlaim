@@ -19,7 +19,7 @@ import datetime as dt
 import logging
 import re
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 from vericlaim.extractors import ocr
 from vericlaim.formatting import format_amount
@@ -127,12 +127,12 @@ def _read_text(path: Path, use_ocr: bool = False) -> tuple[Optional[str], Option
     return text, None, None
 
 
-def _find(field: str, text: str, parse, patterns=_PATTERNS) -> tuple[Optional[tuple[str, object]], Optional[str]]:
+def _find(field: str, text: str, parse, patterns=_PATTERNS) -> tuple[Optional[tuple[str, Any]], Optional[str]]:
     """Return ((label, parsed value), None) or (None, reason) for one labelled field."""
     matches = list(patterns[field].finditer(text))
     if not matches:
         return None, f"{field} not found"
-    values = {}
+    values: dict[Any, str] = {}
     for m in matches:
         value = parse(m.group("value"))
         if value is None:
@@ -154,6 +154,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
     text, error, score = _read_text(path, ocr.ocr_enabled() if ocr_on is None else ocr_on)
     if error:
         return [], [error]
+    assert text is not None  # no error means there is a text
     confidence = CONFIDENCE if score is None else round(min(ocr.OCR_CONFIDENCE, score), 2)
     suffix = "" if score is None else " (read by OCR)"
     patterns = _PATTERNS if score is None else _OCR_PATTERNS
@@ -175,7 +176,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
             confidence=confidence, attributes={"amount_eur": amount, **extra},
         ))
     else:
-        errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason))
+        errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason or ""))
 
     found, reason = _find("date", text, parse_date, patterns)
     if found:
@@ -186,7 +187,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
             confidence=confidence, attributes={"estimate_date": day.isoformat(), **extra},
         ))
     else:
-        errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason))
+        errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason or ""))
 
     found, _ = _find("zone", text, zone_parser, patterns)
     if found:

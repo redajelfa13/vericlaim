@@ -80,7 +80,7 @@ class Identifiers(BaseModel):
         if value is None or not str(value).strip():
             return None
         text = str(value).strip()
-        return text if is_pseudonym(text) else pseudonymize(info.field_name, text)
+        return text if is_pseudonym(text) else pseudonymize(str(info.field_name), text)
 
 
 class Claim(BaseModel):

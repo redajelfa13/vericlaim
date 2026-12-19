@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Iterable, Optional
+from typing import Any, Iterable, Optional
 
 import jsonschema
 
@@ -41,7 +41,7 @@ def build_store(claim_id: str, evidences: Iterable[Evidence], fraud: Optional[Fr
         if ev.evidence_id in seen:
             raise DuplicateEvidenceError(f"duplicate evidence_id: {ev.evidence_id}")
         seen.add(ev.evidence_id)
-    extra = {}
+    extra: dict[str, Any] = {}
     if fraud is not None:
         extra["fraud"] = fraud
     if consistency is not None:

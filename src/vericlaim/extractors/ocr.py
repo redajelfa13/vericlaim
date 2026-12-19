@@ -84,9 +84,10 @@ def _segment(token: str) -> Optional[list[str]]:
     best[0] = []
     for end in range(1, len(token) + 1):
         for start in range(end):
-            if best[start] is not None and plain[start:end] in ZONE_WORDS:
-                candidate = best[start] + [token[start:end]]
-                if best[end] is None or len(candidate) < len(best[end]):
+            prefix, current = best[start], best[end]
+            if prefix is not None and plain[start:end] in ZONE_WORDS:
+                candidate = prefix + [token[start:end]]
+                if current is None or len(candidate) < len(current):
                     best[end] = candidate
     return best[len(token)]
 

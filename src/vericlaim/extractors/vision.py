@@ -41,7 +41,8 @@ def _path_box(d: str) -> Optional[Box]:
     xs: list[float] = []
     ys: list[float] = []
     cx = cy = 0.0
-    cmd, nums = "", []
+    cmd = ""
+    nums: list[float] = []
     tokens = _TOKEN.findall(d)
 
     def flush() -> None:
