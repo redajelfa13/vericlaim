@@ -1,5 +1,7 @@
 # 10. Fraud-detection performance
 
+> These are **first-version** results (56 held-out claims). On the 125 new v2 claims the rules score much lower: see section 8.
+
 > **Held-out baseline v1**, one run on 2026-12-09 (commit `149bd21`, `reports/metrics.json`); the threshold and the
 > weights were not changed after it. **Dev numbers are not results** (4 design claims, rules written while looking at
 > them). The fraud-ring indicator (D44) was added after this run; the held-out claims carry no identifiers, so it
