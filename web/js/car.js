@@ -1,16 +1,16 @@
-/* Premium 3D constat car (three.js, vendored): the real CC0 glTF sedan with a soft contact shadow and smooth camera
+/* Premium 3D constat car (three.js, vendored): the same CC BY 4.0 glTF concept car as the landing page, with a soft contact shadow and smooth camera
    moves. Each source paints the sides it names, in its fixed colour: form = light navy arrow, photo = rose, voice = teal
    dashed outline, estimate = amber. Only sides are drawn: the evidence holds only sides. Returns null without WebGL. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // the sedan is meshopt-compressed (2.0 MB -> 0.55 MB)
-const CAR_URL = "assets/car/Sedan.glb";   // the claim page car: an unbranded CC0 family sedan (the landing uses the concept car)
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";   // the concept car is meshopt-compressed
+const CAR_URL = "assets/car/CarConcept.glb";   // the same concept car as the landing page (CC BY 4.0, credited in docs/THIRD_PARTY.md)
 
 export const SIDES = ["left", "right", "front", "rear"];
 export const COLORS = { declared: "#8fb0ff", photo: "#ff8fa3", voice: "#2dd4bf", estimate: "#f5b94a" };
-const W = 1.88, L = 4.4, Y0 = 0.42, Y1 = 1.02;   // body width and length of the scaled sedan; Y0..Y1 is the door and panel band
+const W = 2.04, L = 4.4, Y0 = 0.42, Y1 = 1.02;   // body width and length of the scaled concept car; Y0..Y1 is the door and panel band
 const NORMAL = { left: [0, 0, -1], right: [0, 0, 1], front: [1, 0, 0], rear: [-1, 0, 0] };
 const TARGET = new THREE.Vector3(0, 0.95, 0);
 const HOME = new THREE.Vector3(4.9, 3.0, -4.75);   // three-quarter view from the front left; the right side's arrow shows beyond the roof
@@ -52,19 +52,6 @@ function pill(text, color) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(1.7, 0.425, 1); s.renderOrder = 20; return s;
 }
 
-/** Recolour the baked green paint to a classic silver (greens only; dark glass and tyres, bright rims and lamps are kept). */
-function silver(map) {
-  const img = map.image, c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
-  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
-  const px = g.getImageData(0, 0, c.width, c.height), d = px.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const r = d[i], gr = d[i + 1], b = d[i + 2];
-    if (gr > r * 1.12 && gr > b * 1.02 && gr > 24) { const l = 0.3 * r + 0.55 * gr + 0.15 * b, v = Math.min(235, 150 + l * 1.1); d[i] = v; d[i + 1] = v + 2; d[i + 2] = v + 6; }
-  }
-  g.putImageData(px, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = map.flipY; t.anisotropy = 8; t.channel = map.channel; return t;
-}
-
 export async function mountCar(container, sources, onPick) {
   let renderer;
   try {
@@ -85,19 +72,18 @@ export async function mountCar(container, sources, onPick) {
   const rings = new THREE.Mesh(new THREE.RingGeometry(3.3, 3.33, 96), new THREE.MeshBasicMaterial({ color: 0x2c3446, transparent: true, opacity: 0.9 }));
   rings.rotation.x = -Math.PI / 2; rings.position.y = 0.002; scene.add(rings);
 
-  const car = new THREE.Group();   // the real glTF sedan, scaled to 4.4 units long, forward = +x, wheels on the floor
+  const car = new THREE.Group();   // the real glTF concept car, scaled to 4.4 units long, forward = +x, wheels on the floor
   try {
     const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(CAR_URL), model = gltf.scene;
+    const named = (n) => { let o; model.traverse((x) => { if (x.name === n) o = x; }); return new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); };
+    const fwd = named("WheelFrontL").add(named("WheelFrontR")).multiplyScalar(0.5).sub(named("WheelRearL").add(named("WheelRearR")).multiplyScalar(0.5)); fwd.y = 0; fwd.normalize();
+    model.rotation.y = Math.atan2(fwd.z, fwd.x);   // the front wheels name the front: forward = +x, so the left side is -z (the rig of the landing page)
+    model.updateMatrixWorld(true);
     const raw = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
-    model.rotation.y = Math.PI / 2; model.scale.setScalar(L / Math.max(raw.x, raw.z));
+    model.scale.setScalar(L / Math.max(raw.x, raw.z));
     const box = new THREE.Box3().setFromObject(model), c = box.getCenter(new THREE.Vector3());
     model.position.set(-c.x, -box.min.y, -c.z);
-    model.traverse((o) => {   // one scanned mesh with a baked texture: recolour the green paint to silver, keep glass, tyres and rims, add a clearcoat
-      if (!o.isMesh) return; o.castShadow = true;
-      const old = o.material, map = silver(old.map);
-      o.material = new THREE.MeshPhysicalMaterial({ map, normalMap: old.normalMap, metalness: 0.55, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.6 });
-      free.push(o.geometry, o.material, map);
-    });
+    model.traverse((o) => { if (o.isMesh) { o.castShadow = true; free.push(o.geometry, o.material); } });
     car.add(model);
   } catch (e) { renderer.dispose(); return null; }
   scene.add(car);
