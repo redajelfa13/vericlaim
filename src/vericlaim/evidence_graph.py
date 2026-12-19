@@ -87,7 +87,7 @@ def source_line(ref: Optional[str], roots: Sequence[Path]) -> dict[str, Any]:
         if Path(name).suffix.lower() == ".wav":  # a voice statement: its transcript, next to the audio file
             audio = _locate(name, roots)
             transcript = audio.with_suffix(".txt") if audio else None
-            if transcript is None or not transcript.is_file():
+            if audio is None or transcript is None or not transcript.is_file():
                 return _not_found(ref)
             lines = _lines(transcript)
             index = next((i for i, line in enumerate(lines) if line.strip()), None)
