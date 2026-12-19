@@ -14,15 +14,23 @@
 
 ## Key numbers (honest version)
 
-**Rules engine evaluated on 56 frozen synthetic claims** (the rules and the labels come from the team, so this is not a claim about real insurance data). Read the four together:
+**v2: 125 new synthetic claims.** The unchanged rules engine against a small local LLM (`qwen2.5:7b-instruct`, zero-shot). The claims were written by an AI assistant and frozen before either system ran on them. They are not real insurance data.
 
-| Decision accuracy | Route accuracy | Fraud F1 @0.3 | Fraud recall @0.5 |
+| 125 new claims | Rules engine | Local LLM | Better |
 | --- | --- | --- | --- |
-| 100.0 % | 94.6 % | 88.9 % (reported only; official threshold is 0.5) | **16.7 %** (the score alone misses most; routing catches more) |
+| Decisions correct | **64.0 %** | 46.4 % | rules |
+| Routes correct | 50.4 % | **64.8 %** | LLM |
+| Fraud recall @0.5, the official threshold (27 positives) | 0 % | **22.2 %** | LLM |
 
-**Harder set (v2, 125 new synthetic claims):** the same rules drop to **64.0 % decision and 50.4 % route accuracy**, mostly because the estimate reader misses new wording. [Results v2](#results-v2-125-synthetic-claims-with-new-wording).
+**Where the LLM did better:** it routes more claims correctly, and it finds some fraud at the official threshold where the rules' score finds none. It reads an estimate whatever its wording; the rules' estimate reader misses new wording. The rules' 50.4 % route accuracy is also below always answering the most frequent route (59.2 %).
 
-**Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [Results](#results-baseline-v1-held-out-run-once).
+**Where the rules did better:** decisions overall, and claims where something needed to decide is missing: the LLM never asks for human review. At a 0.3 threshold the rules' fraud recall is 37.0 %, against 22.2 % for the LLM.
+
+Method, causes and limits: [evaluation v2](docs/EVALUATION_V2.md), [full table](#results-v2-125-synthetic-claims-with-new-wording). The first version's results, on a smaller set, are [further down](#first-version-56-synthetic-claims-small-set).
+
+**Real-photo detector** (optional, off by default, no LLM involved): the new YOLO detector reaches mAP50 **0.471**, up from 0.168 for the old one, on the same test photos.
+
+**Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [first-version results](#first-version-56-synthetic-claims-small-set).
 
 **What "photo" means here:** synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default (see [docs/MODEL_CARD.md](docs/MODEL_CARD.md)).
 
@@ -249,9 +257,25 @@ are in [docs/decisions.md](docs/decisions.md).
 | `docs/PIPELINE.md` | approach and architecture |
 | `docs/decisions.md` | technical choices (D1...), specification, known limits |
 
-## Results (baseline v1, held-out run once)
+## Results v2 (125 synthetic claims with new wording)
 
-**Rules engine evaluated on 56 frozen synthetic claims.** Read these four together: decision accuracy 100.0 %, route accuracy 94.6 %, fraud F1 @0.3 88.9 % (reported only, the official threshold is 0.5) and fraud recall @0.5 only 16.7 %. A perfect decision score on claims whose rules and labels come from the team is not a claim about real insurance data.
+A second set (`data/val_v2/`), frozen before either system ran on it, to compare the unchanged rules engine with a small local LLM (`qwen2.5:7b-instruct`, zero-shot). Synthetic claims, written by an AI assistant: not real insurance data.
+
+| Metric (v2) | rules engine | local LLM | most frequent answer |
+| --- | --- | --- | --- |
+| Decision accuracy (125) | 64.0 % | 46.4 % | 40.8 % |
+| Route accuracy (125) | 50.4 % | 64.8 % | 59.2 % |
+| Decision, estimate with the old wording (51) | 86.3 % | 54.9 % | |
+| Decision, estimate with new wording (61) | 37.7 % | 49.2 % | |
+| Fraud recall @0.5 (27 positives) | 0 % | 22.2 % | |
+| Fraud recall @0.3 | 37.0 % | 22.2 % | |
+| Mean latency | 4.8 ms (CPU) | 566 ms (laptop GPU) | |
+
+Method, examples, causes and limits: [docs/EVALUATION_V2.md](docs/EVALUATION_V2.md). Sources: `reports/eval_v2.json`, `reports/eval_v2_llm.json`.
+
+## First version: 56 synthetic claims, small set
+
+**Rules engine evaluated on 56 frozen synthetic claims** (baseline v1, run once; 16 hand-labelled, 40 generated). Their wording matches the data the rules were written against, which is why v2 is far lower. Read these four together: decision accuracy 100.0 %, route accuracy 94.6 %, fraud F1 @0.3 88.9 % (reported only, the official threshold is 0.5) and fraud recall @0.5 only 16.7 %. A perfect decision score on claims whose rules and labels come from the team is not a claim about real insurance data.
 
 Measured by `python scripts/evaluate.py --held-out` (`reports/metrics.json`). No rule or threshold was changed after seeing these numbers. The 4 dev cases are the design set and are shown apart.
 
@@ -268,19 +292,3 @@ Measured by `python scripts/evaluate.py --held-out` (`reports/metrics.json`). No
 | Cost per claim | 0 API calls, 0 EUR | 0 API calls, 0 EUR |
 
 **Fraud limit:** at 0.5 the score finds only 2 of 12 high-risk claims; the routing finds 9 of 12 through the consistency rule. Next step: calibrate the threshold on a separate validation set. Details by group (hand-labelled, generated), latency and cost: `docs/decisions.md`, "Results".
-
-## Results v2 (125 synthetic claims with new wording)
-
-A second set (`data/val_v2/`), frozen before either system ran on it, to compare the unchanged rules engine with a small local LLM (`qwen2.5:7b-instruct`, zero-shot). Synthetic claims, written by an AI assistant: not real insurance data.
-
-| Metric (v2) | rules engine | local LLM | most frequent answer |
-| --- | --- | --- | --- |
-| Decision accuracy (125) | 64.0 % | 46.4 % | 40.8 % |
-| Route accuracy (125) | 50.4 % | 64.8 % | 59.2 % |
-| Decision, estimate with the old wording (51) | 86.3 % | 54.9 % | |
-| Decision, estimate with new wording (61) | 37.7 % | 49.2 % | |
-| Fraud recall @0.5 (27 positives) | 0 % | 22.2 % | |
-| Fraud recall @0.3 | 37.0 % | 22.2 % | |
-| Mean latency | 4.8 ms (CPU) | 566 ms (laptop GPU) | |
-
-Method, examples, causes and limits: [docs/EVALUATION_V2.md](docs/EVALUATION_V2.md). Sources: `reports/eval_v2.json`, `reports/eval_v2_llm.json`.
