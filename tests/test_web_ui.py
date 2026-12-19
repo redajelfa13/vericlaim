@@ -320,6 +320,7 @@ def test_landing_story_reduced_motion_is_a_static_page_that_opens_the_app():
     _run(check)
 
 
+@pytest.mark.slow
 def test_landing_story_animates_on_scroll_without_errors():
     def check(page, base):
         page.goto(f"{base}/index.html#/")
@@ -435,11 +436,13 @@ def _from_landing(page, base, claim_id, scroll=0.42):
     _filled(page, claim_id)
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("claim_id", ["CLM-DEMO-RING", "CLM-SYN-001"])
 def test_claim_page_is_drawn_when_reached_from_the_animated_landing_through_the_desk(claim_id):
     _run(lambda page, base: _from_landing(page, base, claim_id), reduced=False)
 
 
+@pytest.mark.slow
 def test_landing_then_desk_then_claim_then_back_then_claim_again():
     def check(page, base):
         _from_landing(page, base, "CLM-DEMO-RING")
