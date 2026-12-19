@@ -42,10 +42,15 @@ body.on-landing { background: #06070a; } body.on-landing .app { display: none; }
 .s-stamp { position: absolute; left: clamp(1.25rem, 5vw, 5rem); top: 46%; width: max-content; padding: 1rem 2.2rem 1.1rem; border: 6px solid var(--s-red); border-radius: 12px; color: var(--s-red); text-align: center; background: rgba(6,7,10,0.55); }
 .s-stamp b { display: block; font-weight: 720; font-size: clamp(2.4rem, 6vw, 5.6rem); letter-spacing: -0.03em; line-height: 1; text-transform: uppercase; }
 .s-stamp span { display: block; margin-top: 0.5rem; font-size: 1rem; color: #ffb3b5; }
-.s-end { position: absolute; left: 0; right: 0; bottom: clamp(2rem, 9vh, 5rem); display: grid; justify-items: center; gap: 1.6rem; padding: 0 1.5rem; }
-.s-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 11rem)); gap: clamp(1rem, 3vw, 3.5rem); text-align: center; }
-.s-kpi b { display: block; font-weight: 620; font-size: clamp(2.2rem, 4.4vw, 4.2rem); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
-.s-kpi span { display: block; margin-top: 0.4rem; font-size: 1rem; } .s-kpi small { display: block; margin-top: 0.2rem; color: var(--s-ink-2); font-size: 0.8rem; }
+.s-end { position: absolute; left: 0; right: 0; bottom: clamp(1rem, 5vh, 4rem); display: grid; justify-items: center; gap: 1rem; padding: 0 1.5rem; }
+.s-vs { border-collapse: collapse; width: min(40rem, 100%); background: rgba(6,7,10,0.78); font-variant-numeric: tabular-nums; }
+.s-vs th, .s-vs td { padding: 0.55rem 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.14); text-align: right; }
+.s-vs thead th { font-size: 0.85rem; font-weight: 600; color: var(--s-ink-2); }
+.s-vs tbody th { text-align: left; font-weight: 500; font-size: 1rem; } .s-vs tbody th small { display: block; color: var(--s-ink-2); font-size: 0.75rem; font-weight: 400; }
+.s-vs td b { font-size: clamp(1.5rem, 2.6vw, 2.4rem); letter-spacing: -0.035em; font-weight: 560; color: var(--s-ink-2); }
+.s-vs td.best b { color: var(--s-ink); font-weight: 700; } .s-vs td small { display: block; font-size: 0.72rem; color: var(--s-ink); }
+.s-note { text-align: center; max-width: 40rem; }
+.s-kpi-title { max-width: 40rem; text-align: center; padding: 0.4rem 0.8rem; border-radius: 8px; background: rgba(6,7,10,0.82); color: var(--s-ink); }
 .s-btn { padding: 0.95rem 1.7rem; border-radius: 999px; font: 580 1.05rem/1 "Geist", sans-serif; border: 1px solid var(--s-ink); }
 .s-btn.primary { background: var(--s-ink); color: var(--s-bg) !important; }
 .s-fine { margin: 0; font-size: 0.8rem; color: var(--s-ink-2); }
@@ -66,7 +71,7 @@ body.on-landing { background: #06070a; } body.on-landing .app { display: none; }
   .s-sub { display: block; margin-top: 0.25rem; font-size: 0.7rem; line-height: 1.3; }
 }
 @media (max-width: 760px) {
-  .s-kpis { grid-template-columns: repeat(2, 1fr); } .s-lines { display: none; }
+  .s-vs th, .s-vs td { padding: 0.45rem 0.35rem; } .s-vs tbody th { font-size: 0.85rem; } .s-lines { display: none; }
   .s-card { padding: 0.5rem 0.6rem 0.6rem; } .s-card h3 { font-size: 0.68rem; } .s-head { font-size: 0.88rem; } .s-sub { font-size: 0.62rem; }
   .s-tag { font-size: 0.64rem; padding: 0.25rem 0.45rem; }
   .s-stamp { width: auto; max-width: calc(100vw - 2.5rem); padding: 0.7rem 1.1rem 0.8rem; border-width: 4px; } .s-stamp b { font-size: clamp(1.9rem, 10.5vw, 2.8rem); } .s-stamp span { font-size: 0.82rem; }
