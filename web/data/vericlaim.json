@@ -12948,6 +12948,24 @@
   },
   "new_is_better": true
  },
+ "eval_v2": {
+  "n": 125,
+  "model": "qwen2.5:7b-instruct",
+  "majority": {
+   "coverage_decision": 0.408,
+   "route": 0.592
+  },
+  "rules": {
+   "decision": 0.64,
+   "route": 0.504,
+   "fraud_recall": 0.0
+  },
+  "llm": {
+   "decision": 0.464,
+   "route": 0.648,
+   "fraud_recall": 0.2222
+  }
+ },
  "figures": [
   "figures/fig_dev_confusion.png",
   "figures/fig_dev_fraud_scores.png",

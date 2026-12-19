@@ -309,7 +309,7 @@ def test_landing_story_reduced_motion_is_a_static_page_that_opens_the_app():
         page.goto(f"{base}/index.html#/")
         page.wait_for_function("window.__story && window.__story.ready")
         text = page.inner_text("#landing")
-        for expected in ("Every decision, traced to its proof.", "Hit on the right side", "Says the left side", "0.90", "94.6%", "88.9%", "16.7%", "Rules engine evaluated on 56 frozen synthetic claims"):
+        for expected in ("Every decision, traced to its proof.", "Hit on the right side", "Says the left side", "0.90", "64.0%", "46.4%", "50.4%", "64.8%", "0%", "22.2%", "0.471", "0.168", "Rules engine evaluated on 125 new synthetic claims"):
             assert expected in text, expected
         assert "fraud review" in text.lower() and page.locator(".app").is_hidden()
         page.get_by_role("link", name="Open the claims desk").last.click()
@@ -331,7 +331,8 @@ def test_landing_story_animates_on_scroll_without_errors():
         assert page.locator(".s-cap h2", has_text="A score, not a verdict").evaluate("e => getComputedStyle(e.parentElement).opacity") != "0"
         page.evaluate(f"window.scrollTo(0, {height})")
         page.wait_for_timeout(1500)
-        assert "16.7%" in page.inner_text(".s-kpis") and "Fraud review" not in page.inner_text(".s-end")
+        assert "22.2%" in page.inner_text(".s-vs") and "Fraud review" not in page.inner_text(".s-end")
+        assert page.locator(".s-vs td.best").all_inner_texts() == ["64.0%\nbetter", "64.8%\nbetter", "22.2%\nbetter"]   # the LLM's wins are marked too
     _run(check, reduced=False)
 
 
@@ -514,7 +515,7 @@ def test_metrics_lead_with_honest_numbers_and_the_second_ring_set():
         assert all(n in text for n in headline + rings), rel
         assert text.index("Second ring set") < text.index("Dev set") if rel == "README.md" else text.index("second ring set first") < text.index("Dev set"), rel
     story = (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
-    assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and 'label: "decisions correct", note: `${g.n} held-out claims`' not in story
+    assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and "D.eval_v2" in story   # the landing shows the v2 comparison
     results = (WEB / "js" / "results.js").read_text(encoding="utf-8")
     assert "Rules engine evaluated on" in results and results.index("Second ring set") < results.index("Dev set")
 

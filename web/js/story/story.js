@@ -36,13 +36,18 @@ export function storyFacts() {
       estimate: { sides: z.estimate.sides, amount: ev("ev-pdf-estimate-amount")?.attributes.amount_eur, zone: ev("ev-pdf-estimate-zone")?.attributes.zone },
     },
     past: net.nodes.filter((n) => !n.focus).map((n) => n.id), edges: net.edges, shared: [...types].map((t) => TYPE_NAME[t] || t),
-    kpis: [
-      { value: g.decision_accuracy, fmt: pct, label: "decisions correct", note: "covered, not covered, undetermined" },
-      { value: g.route_accuracy, fmt: pct, label: "routes correct", note: "automatic, review or fraud review" },
-      { value: g.fraud.thresholds["0.3"].f1, fmt: pct, label: "fraud F1 @0.3", note: "reported only; official threshold is 0.5" },
-      { value: g.fraud.thresholds["0.5"].recall, fmt: pct, label: "fraud recall @0.5", note: "the score alone misses most; routing catches more" },
-    ],
+    v2: D.eval_v2, yolo: D.yolo_v2,
   };
+}
+
+/* the v2 results side by side: whichever system did better on a row is marked, in words as well as colour */
+function versus(v2) {
+  const rows = [["decision", "decisions correct", `always the most frequent answer: ${pct(v2.majority.coverage_decision)}`],
+    ["route", "routes correct", `always the most frequent route: ${pct(v2.majority.route)}`],
+    ["fraud_recall", "fraud recall @0.5", "share of the high-risk claims found by the score"]];
+  const cell = (mine, other) => el("td", mine > other ? { class: "best" } : {}, el("b", {}, pct(mine)), ...(mine > other ? [el("small", {}, "better")] : []));
+  return el("table", { class: "s-vs" }, el("thead", {}, el("tr", {}, el("td", {}), el("th", { scope: "col" }, "Rules engine"), el("th", { scope: "col" }, "Local LLM"))),
+    el("tbody", {}, ...rows.map(([k, label, note]) => el("tr", {}, el("th", { scope: "row" }, el("span", {}, label), el("small", {}, note)), cell(v2.rules[k], v2.llm[k]), cell(v2.llm[k], v2.rules[k])))));
 }
 
 function cardsFor(F) {
@@ -65,7 +70,6 @@ export async function mountStory(root) {
   const tagEls = F.past.map((id) => el("span", { class: "s-tag" }, id));
   const score = el("div", { class: "s-score", "aria-live": "off" }, el("b", { class: "s-num" }, "0.00"), el("span", {}, "fraud score"), el("i", { class: "s-bar" }, el("u", {}), el("em", {}, "0.5")));
   const stamp = el("div", { class: "s-stamp", role: "img", "aria-label": "Fraud review" }, el("b", {}, "Fraud review"), el("span", {}, "Sent to a person. Never an automatic accusation."));
-  const kpis = F.kpis.map((k) => el("div", { class: "s-kpi" }, el("b", {}, k.fmt(k.value)), el("span", {}, k.label), el("small", {}, k.note)));
   const caps = [
     ["s-cap c2", "Four sources, one claim", "The form, the photo, the voice statement and the repair estimate each say where the car was hit."],
     ["s-cap c3", "They do not agree", `The form says ${sidesText(F.sources.form.sides)}. The photo, the voice and the estimate say ${sidesText(F.sources.voice.sides)}.`],
@@ -75,7 +79,9 @@ export async function mountStory(root) {
   ].map(([cls, h, p]) => el("div", { class: cls }, el("h2", {}, h), el("p", {}, p)));
   const hero = el("section", { class: "s-hero", id: "hero" }, el("h1", {}, "Every decision, traced to its proof."), el("p", {}, "It reads the form, the photos, the voice and the repair quote of a car claim, then shows why it decided."));
   const hint = el("div", { class: "s-hint" }, "Scroll");   // not inside the hero: the hero is animated, and a transform would stop "fixed" from meaning the viewport
-  const end = el("section", { class: "s-end" }, el("p", { class: "s-fine s-kpi-title" }, `Rules engine evaluated on ${F.n} frozen synthetic claims`), el("div", { class: "s-kpis" }, kpis), el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"),
+  const end = el("section", { class: "s-end" }, el("p", { class: "s-fine s-kpi-title" }, `Rules engine evaluated on ${F.v2.n} new synthetic claims, against a small local LLM (${F.v2.model})`),
+    versus(F.v2), el("p", { class: "s-fine s-note" }, `Real-photo detector (optional, off by default), new against old, no LLM involved: mAP50 ${F.yolo.new_yolov8s.map50.toFixed(3)}, up from ${F.yolo.old_yolov8n.map50.toFixed(3)}.`),
+    el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"),
     el("p", { class: "s-fine" }, "Prototype with synthetic data. Every decision is a draft for a human to review."));
   const nav = el("nav", { class: "s-nav" }, el("b", {}, "VeriClaim"), el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
   const track = el("div", { class: "s-track" });
@@ -139,8 +145,6 @@ export async function mountStory(root) {
   // 7 numbers and entry
   tl.to([caps[4], score], { autoAlpha: 0, duration: 0.3 }, at(6.0)).to(stamp, { autoAlpha: 0, scale: 0.9, duration: 0.3 }, at(6.0)).to(state, { dim: 0.28, ring: 0, duration: 0.8 }, at(6.0))
     .to(state.cam, { x: -2, y: 2.2, z: 11, duration: 1 }, at(6.0)).to(state.look, { y: -0.6, duration: 1 }, at(6.0)).to(end, { autoAlpha: 1, duration: 0.4 }, at(6.25));
-  const kp = kpis.map((k, i) => ({ v: 0, el: k.querySelector("b"), k: F.kpis[i] }));
-  kp.forEach((o) => tl.to(o, { v: 1, duration: 0.45, ease: "power1.out", onUpdate: () => { o.el.textContent = o.k.fmt(o.k.value * o.v); } }, at(6.3)));
   tl.set({}, {}, 7);
   function tick() { if (!alive) return; frame(); requestAnimationFrame(tick); } tick();
   stage.key.intensity = 70;
@@ -150,7 +154,6 @@ export async function mountStory(root) {
   /* reduced motion: the same facts on a static page, final values, no scroll animation */
   function buildStatic() {
     root.classList.add("is-static"); score.querySelector(".s-num").textContent = F.score.toFixed(2); score.querySelector("u").style.transform = `scaleX(${F.score})`;
-    kpis.forEach((k, i) => { k.querySelector("b").textContent = F.kpis[i].fmt(F.kpis[i].value); });
     state.mark = 0; state.ring = 0; /* the hero view stays: the facts below are text */
   }
 
