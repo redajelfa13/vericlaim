@@ -508,7 +508,7 @@ def test_voice_evidence_is_labelled_honestly_everywhere():
 
 
 def test_metrics_lead_with_honest_numbers_and_the_second_ring_set():
-    """Headline = rules engine on 56 frozen synthetic claims, four numbers side by side; rings: second set before dev."""
+    """README leads with v2; v1 (56 frozen claims) keeps its four numbers side by side; rings: second set before dev."""
     reports = WEB.parent / "reports"
     group = json.loads((reports / "metrics.json").read_text(encoding="utf-8"))["groups"]["held_out_all"]
     ring = json.loads((reports / "ring_metrics_independent.json").read_text(encoding="utf-8"))["claim_level"]
@@ -520,6 +520,8 @@ def test_metrics_lead_with_honest_numbers_and_the_second_ring_set():
         assert "Rules engine evaluated on 56 frozen synthetic claims" in text, rel
         assert all(n in text for n in headline + rings), rel
         assert text.index("Second ring set") < text.index("Dev set") if rel == "README.md" else text.index("second ring set first") < text.index("Dev set"), rel
+    readme = (WEB.parent / "README.md").read_text(encoding="utf-8")
+    assert readme.index("125 new synthetic claims") < readme.index("56 frozen synthetic claims")
     story = (WEB / "js" / "story" / "story.js").read_text(encoding="utf-8")
     assert "Rules engine evaluated on" in story and "fraud recall @0.5" in story and "D.eval_v2" in story   # the landing shows the v2 comparison
     results = (WEB / "js" / "results.js").read_text(encoding="utf-8")
