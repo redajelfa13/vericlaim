@@ -1,0 +1,256 @@
+{
+  "set": "data/parsing_v1",
+  "n": 52,
+  "before": {
+    "correct": 21,
+    "n": 52,
+    "accuracy": 0.4038,
+    "by_field": {
+      "amount": {
+        "correct": 4,
+        "n": 20,
+        "accuracy": 0.2
+      },
+      "date": {
+        "correct": 11,
+        "n": 16,
+        "accuracy": 0.6875
+      },
+      "polarity": {
+        "correct": 6,
+        "n": 16,
+        "accuracy": 0.375
+      }
+    },
+    "wrong": [
+      {
+        "id": "A01",
+        "got": null,
+        "expected": {
+          "amount": 4500,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A02",
+        "got": null,
+        "expected": {
+          "amount": 12300.5,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A03",
+        "got": null,
+        "expected": {
+          "amount": 3500,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A04",
+        "got": null,
+        "expected": {
+          "amount": 2500,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A05",
+        "got": null,
+        "expected": {
+          "amount": 3000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A08",
+        "got": null,
+        "expected": {
+          "amount": 1850,
+          "currency": "EUR"
+        }
+      },
+      {
+        "id": "A09",
+        "got": null,
+        "expected": {
+          "amount": 12500,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A10",
+        "got": null,
+        "expected": {
+          "amount": 3200,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A11",
+        "got": null,
+        "expected": {
+          "amount": 3000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A12",
+        "got": null,
+        "expected": {
+          "amount": 2000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A13",
+        "got": null,
+        "expected": {
+          "amount": 2000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A14",
+        "got": null,
+        "expected": {
+          "amount": 1200000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A17",
+        "got": null,
+        "expected": {
+          "amount": 75000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A18",
+        "got": null,
+        "expected": {
+          "amount": 1500000,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "A19",
+        "got": null,
+        "expected": {
+          "amount": 950,
+          "currency": null
+        }
+      },
+      {
+        "id": "A20",
+        "got": null,
+        "expected": {
+          "amount": 1500,
+          "currency": "MAD"
+        }
+      },
+      {
+        "id": "D02",
+        "got": null,
+        "expected": "2026-11-18"
+      },
+      {
+        "id": "D05",
+        "got": null,
+        "expected": "2026-12-10"
+      },
+      {
+        "id": "D07",
+        "got": null,
+        "expected": "2026-11-12"
+      },
+      {
+        "id": "D08",
+        "got": null,
+        "expected": "2026-08-05"
+      },
+      {
+        "id": "D14",
+        "got": null,
+        "expected": "2026-05-03"
+      },
+      {
+        "id": "P01",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P02",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P04",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P06",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P08",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P09",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P11",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P14",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P15",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "P16",
+        "got": true,
+        "expected": false
+      }
+    ]
+  },
+  "after": {
+    "correct": 52,
+    "n": 52,
+    "accuracy": 1.0,
+    "by_field": {
+      "amount": {
+        "correct": 20,
+        "n": 20,
+        "accuracy": 1.0
+      },
+      "date": {
+        "correct": 16,
+        "n": 16,
+        "accuracy": 1.0
+      },
+      "polarity": {
+        "correct": 16,
+        "n": 16,
+        "accuracy": 1.0
+      }
+    },
+    "wrong": []
+  },
+  "caveat": "Same author wrote the examples and the parser: coverage of the listed cases, not real documents.",
+  "first_run": "The first run of the new parser scored 51/52: A20 (Arabic hundreds) failed because the word list was not normalised like the text. That bug was fixed after seeing it, so the 52/52 is not blind."
+}
