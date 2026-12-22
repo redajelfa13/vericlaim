@@ -91,7 +91,7 @@ export async function mountStory(root) {
     el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
   const track = el("div", { class: "s-track" });
   root.append(nav, stageHost, svg, el("div", { class: "s-layer" }, hero, hint, ...caps, el("div", { class: "s-cards" }, ...cardEls), ...tagEls, score, stamp, end), track);
-  root.classList.toggle("is-static", reduced);
+  root.classList.toggle("is-static", reduced); root.classList.remove("is-ready");
 
   const stage = createStage(stageHost); await loadCar(stage); const rig = rigCar(stage);
   const state = { ang: 0.2, cam: new THREE.Vector3(-6.4, 1.9, 7.6), look: new THREE.Vector3(0, 0.5, 0), drop: 0.3, mark: 0, ring: 0, tags: 1, dim: 1 };
@@ -121,6 +121,7 @@ export async function mountStory(root) {
   lenis = new Lenis({ lerp: 0.1 }); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   const from = { form: { x: 0, y: -380 }, photo: { x: -520, y: 300 }, voice: { x: 0, y: 380 }, estimate: { x: 520, y: 300 } };
   gsap.set(cardEls, { autoAlpha: 0 }); gsap.set(caps, { autoAlpha: 0, y: 24 }); gsap.set([score, stamp, end], { autoAlpha: 0 }); gsap.set(tagEls, { opacity: 0 });
+  root.classList.add("is-ready");   // the CSS hid these layers until now: without it they all show at once while the car loads
   tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.6 } });
   const at = (t) => t;
   // 1 hero -> 2 documents arrive

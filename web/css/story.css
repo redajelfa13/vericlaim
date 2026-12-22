@@ -69,6 +69,7 @@ body.on-landing { background: var(--bg); } body.on-landing .app { display: none;
 #landing.is-static .s-card { width: min(34rem, 100%); } #landing.is-static .s-stage { position: absolute; height: 100vh; }
 #landing.is-static .s-stamp { justify-self: start; rotate: -4deg; } #landing.is-static .s-end { padding: 3rem 0 0; justify-items: start; }
 .s-cards { display: contents; }
+#landing:not(.is-static):not(.is-ready) :is(.s-cap, .s-card, .s-tag, .s-score, .s-stamp, .s-end) { visibility: hidden; }
 /* phones and small tablets (up to 1000 px: three side-by-side cards no longer fit): the four evidence cards sit in a 2 x 2 grid at the bottom, labels included */
 @media (max-width: 1000px) {
   .s-cards { position: absolute; left: 3vw; right: 3vw; bottom: 2vh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; align-items: start; }
