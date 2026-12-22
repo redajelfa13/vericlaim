@@ -97,7 +97,7 @@ export async function renderClaim(root, c) {
     h("div", { class: "langs", role: "group", "aria-label": "Letter language" }, langBtn("en", "English"), langBtn("fr", "Français")), pre);
   const limits = h("details", { class: "sec fold" }, h("summary", {}, "Known limits"), h("ul", { class: "limits" }, DATA.known_limits.map((x) => h("li", {}, x.replace(/`/g, "")))));
 
-  root.append(head, h("div", { class: "hero" }, summary, stagePanel), trail, h("div", { class: "lower" }, h("div", {}, counter, letter, audit, limits), material));
+  root.append(head, h("div", { class: "hero" }, stagePanel, summary), trail, h("div", { class: "lower" }, h("div", {}, counter, letter, audit, limits), material));
   car = await mountCar(stage, sources, select);
   if (!car) { stage.replaceChildren(h("p", { class: "muted pad" }, "3D is not available in this browser. The chips above say the same in words.")); tourBtn.hidden = resetBtn.hidden = true; }
   else if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && new Set(sources.map((x) => x.short)).size > 1) setTimeout(() => car && car.tour((id) => chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)))), 900);

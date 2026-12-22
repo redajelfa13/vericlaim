@@ -68,9 +68,9 @@ export async function renderRings(root) {
 }
 
 function pillTexture(text, color, free) {
-  const c = document.createElement("canvas"), g = c.getContext("2d"); g.font = '600 40px Geist, system-ui, sans-serif';
+  const c = document.createElement("canvas"), g = c.getContext("2d"); g.font = '600 40px Inter, system-ui, sans-serif';
   const w = Math.ceil(g.measureText(text).width) + 76; c.width = w; c.height = 84;
-  g.font = '600 40px Geist, system-ui, sans-serif'; g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 14; g.shadowOffsetY = 4; g.fillStyle = "#151924"; g.beginPath(); g.roundRect(8, 6, w - 16, 60, 30); g.fill();
+  g.font = '600 40px Inter, system-ui, sans-serif'; g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 14; g.shadowOffsetY = 4; g.fillStyle = "#151924"; g.beginPath(); g.roundRect(8, 6, w - 16, 60, 30); g.fill();
   g.shadowColor = "transparent"; g.fillStyle = color; g.beginPath(); g.arc(34, 36, 9, 0, 7); g.fill(); g.fillStyle = "#f3f4f6"; g.textBaseline = "middle"; g.fillText(text, 54, 38);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; free.push(t); return [t, w / 84];
 }
