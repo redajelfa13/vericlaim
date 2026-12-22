@@ -69,3 +69,35 @@ New tests for the feature extraction, the logistic regression (it learns a separ
 back the same), the graph detector on small hand-built cases (clique, star, chain, household, fleet), and the
 generator (same seed, same bytes; hash check). The existing 705 tests stay green; the test count quoted in
 `docs/report/` is updated with the new tests.
+
+## Results (2026-12-22)
+
+**Fraud, validation set `data/val_v2/`** (101 scored claims, 27 high-risk; `reports/fraud_model.json`). The
+classifier's threshold came out at 0.5 from 5-fold cross-validation on the training split.
+
+| System | TP | FP | FN | TN | Precision | Recall |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rules, threshold 0.5 (baseline) | 0 | 0 | 27 | 74 | n/a | 0 % |
+| Local LLM (baseline) | 6 | 0 | 21 | 74 | 100 % | 22.2 % |
+| Rules, threshold 0.3 (for comparison) | 10 | 0 | 17 | 74 | 100 % | 37.0 % |
+| Logistic regression | 9 | 0 | 18 | 74 | 100 % | 33.3 % |
+
+- Usual estimate wording: 9 of 10 found. New wording: 0 of 17. Those estimates are not read, so the amount and
+  date features are empty; that is a parsing problem (next branch), not a model one.
+- The model beats both baselines at 0.5 but not the rules at 0.3: it mostly re-weights the rules' own signals.
+- The training split separates perfectly (cross-validation F1 1.0), because one generator made it. It teaches little
+  about wording the generator never used.
+
+**Rings, `data/rings_v3/test`** (215 claims, 26 in planted rings; `reports/rings_v3.json`). Minimum edge weight 1.2,
+chosen on `tune`.
+
+| Method | TP | FP | FN | TN | Precision | Recall |
+| --- | --- | --- | --- | --- | --- | --- |
+| Current rule (every pair shares 2 types) | 9 | 6 | 17 | 183 | 60.0 % | 34.6 % |
+| Weighted graph | 26 | 0 | 0 | 189 | 100 % | 100 % |
+
+- The rule finds the cliques but misses both stars and both witness-at-one-garage rings, and flags both family cars.
+- The graph's perfect score is not a real-world result: the same author wrote the ring shapes and the weights. What
+  the set does show is where the current rule fails.
+- Neither the classifier nor the graph detector is wired into the pipeline yet; that would change decisions and the
+  numbers quoted across the docs, and is a separate decision.
