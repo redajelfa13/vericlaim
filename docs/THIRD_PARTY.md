@@ -8,6 +8,7 @@
 | GSAP 3.13.0 and ScrollTrigger | `web/vendor/gsap/` (notice: `LICENSE`) | GSAP standard "no charge" licence (https://gsap.com/standard-license) | GreenSock |
 | Lenis 1.3.11 | `web/vendor/gsap/lenis.min.js` (licence: `LICENSE-lenis.txt`) | MIT | Darkroom Engineering |
 | Geist fonts | `web/fonts/geist/` | SIL OFL 1.1 | Vercel |
+| Inter 5.3 (Latin subset, weights 400 to 700, from the Fontsource package) | `web/fonts/inter/` | SIL OFL 1.1 | The Inter Project Authors (rsms/inter) |
 
 All files are vendored: the page loads nothing from a network.
 

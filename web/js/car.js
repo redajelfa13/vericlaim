@@ -44,10 +44,10 @@ const patch = (color, kind) => tex((g, w, h) => {
 });
 function pill(text, color) {
   const t = tex((g, w, h) => {
-    g.font = '600 46px Geist, system-ui, sans-serif'; const tw = g.measureText(text).width, pw = tw + 70;
-    rr(g, (w - pw) / 2, 22, pw, h - 44, 36); g.fillStyle = "#151924"; g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 18; g.shadowOffsetY = 6; g.fill();
+    g.font = '600 46px Inter, system-ui, sans-serif'; const tw = g.measureText(text).width, pw = tw + 70;
+    rr(g, (w - pw) / 2, 22, pw, h - 44, 36); g.fillStyle = "#1a1e28"; g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 18; g.shadowOffsetY = 6; g.fill();
     g.shadowColor = "transparent"; g.fillStyle = color; g.beginPath(); g.arc((w - pw) / 2 + 36, h / 2, 11, 0, 7); g.fill();
-    g.fillStyle = "#f3f4f6"; g.textBaseline = "middle"; g.fillText(text, (w - pw) / 2 + 58, h / 2 + 2);
+    g.fillStyle = "#f3f5f9"; g.textBaseline = "middle"; g.fillText(text, (w - pw) / 2 + 58, h / 2 + 2);
   }, 512, 128);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false })); s.scale.set(1.7, 0.425, 1); s.renderOrder = 20; return s;
 }
@@ -55,7 +55,7 @@ function pill(text, color) {
 export async function mountCar(container, sources, onPick) {
   let renderer;
   try {
-    if (document.fonts && document.fonts.load) await document.fonts.load('600 46px Geist');
+    if (document.fonts && document.fonts.load) await document.fonts.load('600 46px Inter');
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   } catch (e) { return null; }
   const free = [], scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
@@ -69,7 +69,7 @@ export async function mountCar(container, sources, onPick) {
   scene.add(sun);
   const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.ShadowMaterial({ opacity: 0.5 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-  const rings = new THREE.Mesh(new THREE.RingGeometry(3.3, 3.33, 96), new THREE.MeshBasicMaterial({ color: 0x2c3446, transparent: true, opacity: 0.9 }));
+  const rings = new THREE.Mesh(new THREE.RingGeometry(3.3, 3.33, 96), new THREE.MeshBasicMaterial({ color: 0x343b4c, transparent: true, opacity: 0.9 }));
   rings.rotation.x = -Math.PI / 2; rings.position.y = 0.002; scene.add(rings);
 
   const car = new THREE.Group();   // the real glTF concept car, scaled to 4.4 units long, forward = +x, wheels on the floor

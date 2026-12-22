@@ -17,8 +17,8 @@ const PAGES = {
 /* Ledger tables stack into cards on phones (pages.css): each cell needs its column name as data-label, and the table roles stay
    explicit because display:block on table parts makes some screen readers drop the table. Rows are redrawn by the pages, so watch the screen. */
 const labelLedgers = () => document.querySelectorAll("#screen table.ledger").forEach((t) => {
-  if (t.dataset.labelled === String(t.rows.length)) return;
-  t.dataset.labelled = String(t.rows.length); t.setAttribute("role", "table");
+  if ([...t.rows].every((r) => r.hasAttribute("role"))) return;   // labelled already; a redrawn row has no role yet, even when the count is the same
+  t.setAttribute("role", "table");
   const names = [...t.tHead.rows[0].cells].map((c) => c.textContent);
   t.tHead.setAttribute("role", "rowgroup"); t.tBodies[0].setAttribute("role", "rowgroup");
   for (const tr of t.rows) { tr.setAttribute("role", "row"); [...tr.cells].forEach((c, i) => { c.setAttribute("role", c.tagName === "TH" ? "columnheader" : "cell"); if (c.tagName === "TD") c.dataset.label = names[i] || ""; }); }

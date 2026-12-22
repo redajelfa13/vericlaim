@@ -8,8 +8,10 @@ import { createStage, loadCar } from "./hero.js";
 const DEMO = "CLM-DEMO-RING";
 const NAMED = ["front", "rear", "left", "right"];
 const TYPE_NAME = { bank_account: "bank account", phone: "phone", plate: "plate", witness: "witness", address: "address" };
-const COLOR = { form: 0x7aa7ff, photo: 0xff5a5f, voice: 0x20c9c4, estimate: 0xf2a93b };
-const CSS_COLOR = { form: "#7aa7ff", photo: "#ff5a5f", voice: "#20c9c4", estimate: "#f2a93b" };
+/* the same source colours as the claim desk (tokens.css --src-*) and the 3D car */
+const COLOR = { form: 0x8fb0ff, photo: 0xff8fa3, voice: 0x2dd4bf, estimate: 0xf5b94a };
+const CSS_COLOR = { form: "#8fb0ff", photo: "#ff8fa3", voice: "#2dd4bf", estimate: "#f5b94a" };
+const RISK = 0xff7a7a;
 
 const el = (tag, attrs = {}, ...kids) => {
   const n = tag === "svg" || tag === "line" ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
@@ -77,13 +79,16 @@ export async function mountStory(root) {
     ["s-cap c5", "A score, not a verdict", "Contradictions and the ring raise the fraud score. A score above 0.5 goes to a person."],
     ["s-cap c6", "A person decides", `Rule ${F.rule.id} sends it to fraud review. Every step can be traced to its source.`],
   ].map(([cls, h, p]) => el("div", { class: cls }, el("h2", {}, h), el("p", {}, p)));
-  const hero = el("section", { class: "s-hero", id: "hero" }, el("h1", {}, "Every decision, traced to its proof."), el("p", {}, "It reads the form, the photos, the voice and the repair quote of a car claim, then shows why it decided."));
+  const hero = el("section", { class: "s-hero", id: "hero" }, el("h1", {}, "Every decision, traced to its proof."), el("p", {}, "VeriClaim reads the claim form, the photo, the voice statement and the repair estimate, then drafts a decision that cites each source. A person makes the final call."),
+    el("div", { class: "s-ctas" }, el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"), el("a", { class: "s-btn", href: "#/attack" }, "Try the attack lab")));
   const hint = el("div", { class: "s-hint" }, "Scroll");   // not inside the hero: the hero is animated, and a transform would stop "fixed" from meaning the viewport
   const end = el("section", { class: "s-end" }, el("p", { class: "s-fine s-kpi-title" }, `Rules engine evaluated on ${F.v2.n} new synthetic claims, against a small local LLM (${F.v2.model})`),
     versus(F.v2), el("p", { class: "s-fine s-note" }, `Real-photo detector (optional, off by default), new against old, no LLM involved: mAP50 ${F.yolo.new_yolov8s.map50.toFixed(3)}, up from ${F.yolo.old_yolov8n.map50.toFixed(3)}.`),
     el("a", { class: "s-btn primary", href: "#/claims" }, "Open the claims desk"),
     el("p", { class: "s-fine" }, "Prototype with synthetic data. Every decision is a draft for a human to review."));
-  const nav = el("nav", { class: "s-nav" }, el("b", {}, "VeriClaim"), el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
+  const nav = el("nav", { class: "s-nav", "aria-label": "Main" }, el("b", {}, "VeriClaim"),
+    el("span", { class: "s-links" }, ...[["claims", "Claims"], ["rings", "Rings"], ["results", "Results"], ["impact", "Impact"], ["attack", "Attack lab"]].map(([k, t]) => el("a", { href: `#/${k}` }, t))),
+    el("a", { class: "s-open", href: "#/claims" }, "Open the claims desk"));
   const track = el("div", { class: "s-track" });
   root.append(nav, stageHost, svg, el("div", { class: "s-layer" }, hero, hint, ...caps, el("div", { class: "s-cards" }, ...cardEls), ...tagEls, score, stamp, end), track);
   root.classList.toggle("is-static", reduced);
@@ -190,12 +195,12 @@ function buildMarkers(stage, rig, F) {
 function buildRing(stage, rig, F) {
   const group = new THREE.Group(); stage.pivot.add(group); const R = rig.length * 0.95, y = rig.height * 1.3, n = F.past.length;
   const mat = (c, o = 1) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o });
-  const focus = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), mat(0xff5a5f)); focus.position.set(0, y, 0); group.add(focus);
+  const focus = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), mat(RISK)); focus.position.set(0, y, 0); group.add(focus);
   const nodes = F.past.map((id, i) => { const a = (i / n) * Math.PI * 2 + 0.5, home = new THREE.Vector3(Math.cos(a) * R, y, Math.sin(a) * R), rnd = (k) => Math.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1;
-    const far = new THREE.Vector3(Math.cos(a) * 26 + rnd(1) * 6, y + 6 + rnd(2) * 6, Math.sin(a) * 26 + rnd(3) * 6), mesh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), mat(0xff8a8e)); group.add(mesh); return { id, home, far, mesh }; });
+    const far = new THREE.Vector3(Math.cos(a) * 26 + rnd(1) * 6, y + 6 + rnd(2) * 6, Math.sin(a) * 26 + rnd(3) * 6), mesh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), mat(0xffa3a3)); group.add(mesh); return { id, home, far, mesh }; });
   const ids = [F.id, ...F.past], pos = (id) => (id === F.id ? focus.position : nodes[F.past.indexOf(id)].mesh.position);
-  const geo = new THREE.BufferGeometry(), lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xff5a5f, transparent: true, opacity: 0 })); group.add(lines);
-  const torus = new THREE.Mesh(new THREE.TorusGeometry(R, 0.02, 8, 160), mat(0xff5a5f, 0)); torus.rotation.x = Math.PI / 2; torus.position.y = y; group.add(torus);
+  const geo = new THREE.BufferGeometry(), lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: RISK, transparent: true, opacity: 0 })); group.add(lines);
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(R, 0.02, 8, 160), mat(RISK, 0)); torus.rotation.x = Math.PI / 2; torus.position.y = y; group.add(torus);
   group.visible = false;
   return { nodes, update(a) { group.visible = a > 0.01; const e = a * a * (3 - 2 * a);
     nodes.forEach((o) => { o.mesh.position.lerpVectors(o.far, o.home, e); o.mesh.material.opacity = Math.min(1, a * 2); }); focus.material.opacity = Math.min(1, a * 3);
