@@ -48,6 +48,41 @@ const ocrSection = (m) => { const t = m.summary.text, c = m.summary["scan-clean"
 const ringCard = (r, label, kpi) => kpi(label, `${r.ring_level.fully_found} of ${r.ring_level.rings} rings`, `precision ${pct(r.claim_level.precision)}, recall ${pct(r.claim_level.recall)}`);
 const decoys = (r) => Object.entries(r.decoys).map(([k, v]) => `${k.replace(/_/g, " ")} ${v.flagged} of ${v.n}`).join("; ");
 
+/* The headline comparison (mockup "Results"): rules against the local LLM on the same validation claims, and the old
+   detector against the retrained one on the same test photos. Every value comes from the exported reports. */
+function compare(V, Y) {
+  const pctTxt = (v) => `${(v * 100).toFixed(1)}%`;
+  const SETS = {
+    decisions: { legend: ["Rules", `LLM baseline (${V.model}, local)`], fmt: pctTxt,
+      rows: [["Decision match", V.rules.decision, V.llm.decision], ["Route match", V.rules.route, V.llm.route], ["Fraud recall", V.rules.fraud_recall, V.llm.fraud_recall]],
+      label: `${V.n} validation claims`, title: "Rules win on decisions, the LLM on routing.",
+      text: `Rules match the reference decision on ${pctTxt(V.rules.decision)} of claims, against ${pctTxt(V.llm.decision)} for the LLM baseline. Always giving the most frequent answer would score ${pctTxt(V.majority.coverage_decision)}.`,
+      otherHead: "Where the LLM did better",
+      other: `The LLM routes ${pctTxt(V.llm.route)} of claims correctly against ${pctTxt(V.rules.route)} for rules, and it recalls ${pctTxt(V.llm.fraud_recall)} of fraud where rules recall ${V.rules.fraud_recall ? pctTxt(V.rules.fraud_recall) : "none"}.` },
+    photos: { legend: ["First detector", "Retrained detector"], fmt: (v) => v.toFixed(3),
+      rows: [[`mAP50 on ${Y.split.images.test.toLocaleString("en")} test photos`, Y.old_yolov8n.map50, Y.new_yolov8s.map50]],
+      label: `${Y.split.images.test.toLocaleString("en")} test photos`, title: `Retraining raised damage detection from ${Y.old_yolov8n.map50.toFixed(3)} to ${Y.new_yolov8s.map50.toFixed(3)}.`,
+      text: "mAP50 averages precision over recall, counting a box as found when it overlaps the true damage by at least half.",
+      otherHead: "What it still misses",
+      other: `At ${Y.new_yolov8s.map50.toFixed(3)} it still misses many regions, so a detection is only a hint for a person to confirm. The detector is optional and off by default.` },
+  };
+  let key = "decisions";
+  const seg = h("div", { class: "seg", role: "group", "aria-label": "Comparison" }), body = h("div", { class: "compare" });
+  const draw = () => {
+    const d = SETS[key];
+    seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === key)));
+    const bar = (v, cls, i) => h("div", { class: "bar-row" }, h("span", { class: "bar-track" }, h("span", { class: `bar ${cls}`, style: `width:${v * 100}%; --d:${i * 120}ms` })), h("b", {}, d.fmt(v)));
+    body.replaceChildren(
+      h("div", { class: "compare-chart" }, h("p", { class: "legend" }, h("span", { class: "key" }, h("i", { class: "sw a" }), d.legend[0]), h("span", { class: "key" }, h("i", { class: "sw b" }), d.legend[1])),
+        d.rows.map(([name, a, b]) => h("div", { class: "bar-group", role: "img", "aria-label": `${name}: ${d.legend[0]} ${d.fmt(a)}, ${d.legend[1]} ${d.fmt(b)}` }, h("span", { class: "bar-name" }, name), bar(a, "a", 0), bar(b, "b", 1)))),
+      h("div", { class: "compare-notes" }, h("div", { class: "note-card" }, h("p", { class: "muted" }, d.label), h("h3", {}, d.title), h("p", { class: "muted" }, d.text)),
+        h("div", { class: "note-card other" }, h("p", { class: "other-head" }, d.otherHead), h("p", {}, d.other))));
+  };
+  seg.append(...[["decisions", "Decisions"], ["photos", "Photo damage"]].map(([k, label]) => h("button", { type: "button", "data-k": k, onclick: () => { key = k; draw(); } }, label)));
+  draw();
+  return h("section", { class: "compare-wrap", "aria-label": "Headline comparison" }, seg, body);
+}
+
 export function renderResults(root) {
   pageTitle([{ text: "Results" }]);
   const M = DATA.metrics; let key = "held_out_all", threshold = 0.5;
@@ -93,6 +128,11 @@ export function renderResults(root) {
     countUp(out);
   };
   draw();
-  root.append(h("header", { class: "page-head" }, h("div", {}, h("h1", {}, "Results"), h("p", { class: "muted" }, "Held-out and dev numbers are kept apart. Nothing was tuned after seeing the held-out set.")), tabs), out);
+  const V = DATA.eval_v2, Y = DATA.yolo_v2;
+  root.append(h("header", { class: "page-head" }, h("div", {}, h("h1", {}, "Rules, an LLM and a damage detector, measured."),
+    h("p", { class: "muted" }, `${V.n} validation claims for the decision comparison, ${Y.split.images.test.toLocaleString("en")} test photos for damage detection. Neither approach wins everywhere.`))),
+    compare(V, Y),
+    h("section", { class: "sec" }, h("div", { class: "sec-head" }, h("div", {}, h("h2", {}, "The rules engine in detail"),
+      h("p", { class: "muted" }, "Held-out and dev numbers are kept apart. Nothing was tuned after seeing the held-out set.")), tabs), out));
   return null;
 }
