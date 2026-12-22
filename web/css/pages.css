@@ -66,7 +66,7 @@
   .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ledger tbody tr { padding: 0.6rem 1rem; border-bottom: 1px solid var(--line); } .ledger tbody tr:last-child { border-bottom: 0; }
   .ledger td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.3rem 0; border: 0; text-align: right; white-space: normal; }
-  .ledger td::before { content: attr(data-label); flex: none; color: var(--muted); font-weight: 600; text-align: left; }
+  .ledger td::before { content: attr(data-label); flex: none; color: var(--muted); font: 500 var(--t0) var(--sans); text-align: left; }
   .ledger td.num { text-align: right; }
 }
 /* phones and small tablets: tables scroll instead of squashing, the Attack lab never widens the page, touch targets are bigger */
@@ -78,3 +78,39 @@
   .chip, .pill-link { min-height: 40px; display: inline-flex; align-items: center; } .toggle { min-height: 44px; } .toggle input { width: 1.25rem; height: 1.25rem; }
   .seg button, .btn { min-height: 40px; } .idlink { display: inline-block; padding: 0.7rem 0; } .toggle input { flex: none; } #thr { height: 2rem; }
 }
+
+/* Claims (mockup "Main"): route tiles, then the table with the selected claim beside it */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.tile { text-align: left; cursor: pointer; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 1.25rem 1.4rem;
+  min-height: 7.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease); }
+.tile > span { color: var(--muted); font-size: var(--t1); }
+.tile-n { font-size: 2.75rem; font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.tile:hover { transform: translateY(-3px); border-color: var(--azure); }
+.tile[aria-pressed="true"] { background: var(--raised); border-color: var(--azure); box-shadow: 0 0 0 1px var(--azure); }
+.queue { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.queue > .table-wrap { flex: 999 1 52rem; min-width: 0; }
+.queue .ledger th, .queue .ledger td { white-space: nowrap; padding-left: 0.85rem; padding-right: 0.85rem; }
+.ledger tbody tr[data-selected] td { background: var(--raised); }
+.ledger tbody tr[data-selected] td:first-child { box-shadow: inset 3px 0 var(--azure); }
+.queue .ledger tbody tr { animation: row-in 0.28s ease-out both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
+.picked { flex: 1 1 20rem; max-width: 24rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem; }
+.picked-head { display: flex; flex-direction: column; gap: 0.4rem; animation: pop-in 0.3s ease-out both; }
+.picked-head h2 { font-size: var(--t4); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.picked-head p { font-size: var(--t1); line-height: 1.5; } .picked-head p:first-child { font-size: var(--t0); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(6px); } }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { position: relative; display: flex; flex-direction: column; gap: 0.1rem; padding: 0 0 1.1rem 1.6rem; font-size: var(--t0); color: var(--muted);
+  animation: step-in 0.32s ease-out both; animation-delay: calc(120ms + var(--i, 0) * 110ms); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--azure)); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 4.5px; top: 1.15rem; bottom: 0.15rem; width: 1px; background: var(--line-2); transform-origin: top;
+  animation: grow-y 0.36s ease-out both; animation-delay: inherit; }
+@keyframes step-in { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+.steps b { color: var(--ink); font-size: var(--t1); font-weight: 600; }
+.steps li[data-kind="rule"] b { font-family: var(--mono); font-size: var(--t0); font-weight: 500; }
+.picked .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+@media (max-width: 960px) { .picked { max-width: none; } .tile-n { font-size: 2.25rem; } .tile { min-height: 6rem; padding: 1rem; } }

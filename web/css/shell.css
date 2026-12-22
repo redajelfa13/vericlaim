@@ -22,7 +22,7 @@ h1, h2, h3, p { margin: 0; }
 .nav a[aria-current="page"] { background: var(--raised); color: var(--ink); }
 .disclaimer { margin-left: auto; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: var(--t-1); }
 
-.main { flex: 1; min-width: 0; width: 100%; max-width: 80rem; margin: 0 auto; }
+.main { flex: 1; min-width: 0; width: 100%; max-width: 88rem; margin: 0 auto; }
 .crumbs { display: flex; gap: 0.5rem; align-items: center; padding: 2rem var(--page-x) 0; color: var(--muted); font-size: var(--t1); }
 .crumbs:not(:has(a)) { display: none; }   /* a top-level page names itself in its h1; the trail shows only below one */
 .crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--ink); }
@@ -32,7 +32,7 @@ h1, h2, h3, p { margin: 0; }
 #screen { padding: 3rem var(--page-x) 4rem; outline: none; }
 .crumbs:has(a) + #screen { padding-top: 1.5rem; }
 .foot { border-top: 1px solid var(--line); padding: 1.25rem 0; color: var(--muted); font-size: var(--t0); }
-.foot p { max-width: 80rem; margin: 0 auto; padding: 0 var(--page-x); }
+.foot p { max-width: 88rem; margin: 0 auto; padding: 0 var(--page-x); }
 
 /* status badges: a dot or glyph and a word, tinted */
 .badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.65rem 0.2rem 0.5rem; border-radius: 999px; font-size: var(--t0); font-weight: 600; white-space: nowrap; }
@@ -62,5 +62,5 @@ h1, h2, h3, p { margin: 0; }
 .path li { animation: path-in 0.42s var(--ease) both; }
 .path li:nth-child(2) { animation-delay: 0.08s; } .path li:nth-child(3) { animation-delay: 0.16s; } .path li:nth-child(4) { animation-delay: 0.24s; }
 @keyframes path-in { from { opacity: 0; transform: translateX(-12px); } }
-.kpi dd.counting { position: relative; color: transparent; }
-.kpi dd.counting::after { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--ink); white-space: nowrap; }
+.counting { position: relative; color: transparent; }
+.counting::after { content: attr(data-n); position: absolute; left: 0; top: 0; color: var(--ink); white-space: nowrap; }
