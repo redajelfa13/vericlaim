@@ -2,15 +2,19 @@
 
 [![CI](https://github.com/redajelfa13/vericlaim/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/redajelfa13/vericlaim/actions/workflows/ci.yml)
 
-**Traceable car-insurance claim triage:** VeriClaim reads the claim form, the repair estimate, the damage drawing and the voice note, and every decision cites the evidence it rests on. Doubt goes to a person, never to a guess.
+VeriClaim reads a car-insurance claim (the claim form, a photo, the voice statement and the repair estimate) and drafts a decision that cites each piece of evidence it rests on. When the sources disagree, or the claimant is linked to past claims, it sends the file to a person instead of guessing.
 
-> **Prototype, not a real insurance decision.** All claim data is synthetic. No API key, no cloud: everything runs locally on a CPU.
+> **Prototype with synthetic data. Every decision is a draft for a human to review.** Prototype, not a real insurance decision: every claim, person and document here is invented. No API key, no cloud: everything runs locally on a CPU.
 
-![Demo: the landing story, the fraud-ring claim CLM-DEMO-RING, the Attack lab](docs/demo.gif)
+**Live site:** https://redajelfa13.github.io/vericlaim/ (the Attack lab there replays stored results of the real pipeline; run the repository locally for live attacks).
 
-**Live demo (static replay):** https://redajelfa13.github.io/vericlaim/ (the Attack lab replays stored results of the real pipeline; run the repository locally for live attacks).
+| Claims desk | One claim, traced to its sources | Rules vs LLM vs detector |
+| --- | --- | --- |
+| ![Claims desk with the fraud-ring claim selected](docs/media/screen-claims.jpg) | ![Claim CLM-DEMO-RING: the 3D car marks where each source places the damage](docs/media/screen-claim.jpg) | ![Results page comparing the rules engine and the local LLM](docs/media/screen-results.jpg) |
 
-**Video:** [Watch the 2-min demo](docs/vericlaim-demo.mp4) (recorded on the live demo, no sound).
+![One claim end to end: the fraud-ring claim CLM-DEMO-RING, from the claims desk to its decision and the trail back to each source line](docs/media/claim-end-to-end.gif)
+
+**Video:** [30-second tour](docs/media/vericlaim-demo.mp4) (Home, Claims, one claim, Rings, Results, Attack lab; no sound, synthetic claims only).
 
 ## Key numbers (honest version)
 
@@ -26,9 +30,9 @@
 
 **Where the rules did better:** decisions overall, and claims where something needed to decide is missing: the LLM never asks for human review. At a 0.3 threshold the rules' fraud recall is 37.0 %, against 22.2 % for the LLM.
 
-Method, causes and limits: [evaluation v2](docs/EVALUATION_V2.md), [full table](#results-v2-125-synthetic-claims-with-new-wording). The first version's results, on a smaller set, are [further down](#first-version-56-synthetic-claims-small-set).
+**Real-photo damage detector** (optional, off by default, no LLM involved): retraining raised YOLO mAP50 from **0.168** to **0.471** on the same 2,322 test photos.
 
-**Real-photo detector** (optional, off by default, no LLM involved): the new YOLO detector reaches mAP50 **0.471**, up from 0.168 for the old one, on the same test photos.
+Method, causes and limits: [evaluation v2](docs/EVALUATION_V2.md), [full table](#results-v2-125-synthetic-claims-with-new-wording). The first version's results, on a smaller set, are [further down](#first-version-56-synthetic-claims-small-set).
 
 **Fraud rings:** second ring set (42 history claims written and labelled by the team (Reda Jelfa, Marwa Hanini), run once; written by the team, separately from the dev claims, but by the same people who wrote the rules, so it is not fully independent) **precision 57.1 %, recall 66.7 %**; dev set (written by the rules author) 100 % / 100 %, not an independent result. Details and limits: [model card](docs/MODEL_CARD.md), [first-version results](#first-version-56-synthetic-claims-small-set).
 
@@ -38,7 +42,7 @@ Method, causes and limits: [evaluation v2](docs/EVALUATION_V2.md), [full table](
 
 ## Team
 
-AXA HackShield Graduate Hackathon 2026, Data & AI track. Built on the AXA HackShield Graduate Hackathon 2026 starter kit (problem statement, exchange contracts, synthetic data) provided by AXA GBS Morocco.
+Built by **Reda Jelfa** and **Marwa Hanini** for the AXA HackShield Graduate Hackathon 2026, Data & AI track, on the starter kit (problem statement, exchange contracts, synthetic data) provided by AXA GBS Morocco.
 
 - **Reda Jelfa**: reasoning side and the web demo: consistency, fraud indicators, blind arbiter, pipeline orchestration, review portal, photo and voice steps, the scroll-story landing page and claim file, static-site publishing, optional OCR and YOLO experiments, honest-metrics clean-up.
 - **Marwa Hanini**: data and evaluation side: claim form, estimate and PDF extractors, evidence store, synthetic data generation, the held-out set, the second ring set (with Reda), evaluation script, attack benchmark, dashboard, report PDF and CI.
