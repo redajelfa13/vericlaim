@@ -12,6 +12,10 @@ VeriClaim reads a car-insurance claim (the claim form, a photo, the voice statem
 | --- | --- | --- |
 | ![Claims desk with the fraud-ring claim selected](docs/media/screen-claims.jpg) | ![Claim CLM-DEMO-RING: the 3D car marks where each source places the damage](docs/media/screen-claim.jpg) | ![Results page comparing the rules engine and the local LLM](docs/media/screen-results.jpg) |
 
+![One claim end to end: the fraud-ring claim CLM-DEMO-RING, from the claims desk to its decision and the trail back to each source line](docs/media/claim-end-to-end.gif)
+
+**Video:** [30-second tour](docs/media/vericlaim-demo.mp4) (Home, Claims, one claim, Rings, Results, Attack lab; no sound, synthetic claims only).
+
 ## Key numbers (honest version)
 
 **v2: 125 new synthetic claims.** The unchanged rules engine against a small local LLM (`qwen2.5:7b-instruct`, zero-shot). The claims were written by an AI assistant and frozen before either system ran on them. They are not real insurance data.
