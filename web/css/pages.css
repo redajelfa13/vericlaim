@@ -1,14 +1,19 @@
 /* Queue, results, rings, attack lab. */
-.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-.page-head h1 { font-size: var(--t4); letter-spacing: -0.025em; font-weight: 650; line-height: 1.1; } .page-head p { margin-top: 0.4rem; max-width: 70ch; }
-.seg { display: inline-flex; background: var(--neutral-soft); border-radius: var(--r-ctl); padding: 3px; gap: 2px; flex-wrap: wrap; }
-.seg button { border: 0; background: none; padding: 0.4rem 0.8rem; border-radius: 8px; cursor: pointer; font-weight: 550; color: var(--ink-2); font-size: var(--t0); }
-.seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.page-head h1 { font-size: var(--t5); letter-spacing: -0.03em; font-weight: 600; line-height: 1.05; max-width: 16em; text-wrap: balance; }
+.page-head p { margin-top: 0.75rem; max-width: 36rem; font-size: var(--t2); line-height: 1.5; }
+@media (max-width: 640px) { .page-head h1 { font-size: 2.125rem; } }
+/* segmented choices as pills (mockup tabs): the chosen one is filled with the accent */
+.seg { display: inline-flex; gap: 0.5rem; flex-wrap: wrap; }
+.seg button { border: 1px solid var(--line); background: transparent; padding: 0 1.1rem; min-height: 40px; border-radius: 999px; cursor: pointer; font-weight: 600; color: var(--ink); font-size: var(--t1);
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease); }
+.seg button:hover { background: var(--raised); }
+.seg button[aria-pressed="true"] { background: var(--azure); border-color: var(--azure); color: var(--on-accent); }
 .seg b { font-variant-numeric: tabular-nums; margin-left: 0.2rem; }
 .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: var(--shadow-panel); overflow-x: auto; }
-.ledger { width: 100%; border-collapse: collapse; font-size: var(--t0); }
-.ledger th { text-align: left; font-weight: 600; color: var(--muted); padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.ledger td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; } .ledger tbody tr:last-child td { border-bottom: 0; }
+.ledger { width: 100%; border-collapse: collapse; font-size: var(--t1); }
+.ledger th { text-align: left; font-weight: 500; font-size: var(--t-1); color: var(--muted); padding: 1rem 1rem 0.85rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ledger td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; } .ledger tbody tr:last-child td { border-bottom: 0; }
 .ledger tbody tr[tabindex] { cursor: pointer; } .ledger tbody tr[tabindex]:hover { background: var(--raised); }
 .ledger .num { font-variant-numeric: tabular-nums; text-align: right; } .idlink { color: var(--ink); font-weight: 600; text-decoration: none; }
 .pill-link { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--risk-soft); color: var(--risk); font-weight: 600; }
