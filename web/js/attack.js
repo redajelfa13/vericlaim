@@ -34,7 +34,7 @@ export function renderAttack(root) {
         h("td", { class: "muted" }, x.reason || (x.error_states.length ? "Stopped safely and sent it on: " + x.error_states.map((e) => `${e[0].replace(/_/g, " ")} ${e[1].replace(/_/g, " ")}`).join(", ") : "Decided normally, nothing wrong detected")))))));
   };
   const run = async (button) => {
-    button.disabled = true; result.replaceChildren(h("p", { class: "muted" }, "Running the pipeline on a perturbed copy…"));
+    button.disabled = true; progress.dataset.running = ""; result.replaceChildren(h("p", { class: "muted" }, "Running the pipeline on a perturbed copy…"));
     let r = null;
     if (!STATIC) {   // a local server answers live; a static site (GitHub Pages) never asks
       try {
@@ -51,13 +51,14 @@ export function renderAttack(root) {
       result.replaceChildren(h("p", { class: "lead" }, `Stored run: ${t.handled} of ${t.n} attacks of this type handled across the 4 dev claims.`),
         h("table", { class: "ledger" }, h("thead", {}, h("tr", {}, ["Route reached", "Runs"].map((x) => h("th", {}, x)))), h("tbody", {}, Object.entries(t.routes).map(([route, n]) => h("tr", {}, h("td", {}, badge(route, ROUTE[route])), h("td", { class: "num" }, n))))));
     }
-    button.disabled = false;
+    button.disabled = false; delete progress.dataset.running;
   };
-  const go = h("button", { type: "button", class: "btn", onclick: (e) => run(e.currentTarget) }, "Run attack");
+  const go = h("button", { type: "button", class: "btn lab-run", onclick: (e) => run(e.currentTarget) }, "Run attack");
+  const progress = h("span", { class: "progress", "aria-hidden": "true" }, h("i"));   // shows that a run is going on, never a made-up percentage
   drawList();
-  root.append(h("header", { class: "page-head" }, h("div", {}, h("h1", {}, "Attack lab"), h("p", { class: "muted" }, `${R.handled} of ${R.n_attacks} stored attacks handled. Try one on a real claim and watch what the pipeline does.`))),
-    h("div", { class: "lab" }, h("div", {}, h("h2", {}, "1. Pick an attack"), list), h("div", {}, h("h2", {}, "2. Pick a claim"), h("label", { for: "claim", class: "visually-hidden" }, "Claim"), select,
-      h("div", { class: "lab-go" }, go, mode), h("h2", { class: "mt" }, "3. What happened"), result)));
+  root.append(h("header", { class: "page-head" }, h("div", {}, h("h1", {}, "Try to fool the pipeline."), h("p", { class: "muted" }, `Pick an attack and a claim, then run it. ${R.handled} of ${R.n_attacks} stored attacks were handled; every result below comes from the real pipeline.`))),
+    h("div", { class: "lab" }, h("div", { class: "lab-pick" }, h("h2", {}, "1. Pick an attack"), list, h("h2", { class: "mt" }, "2. Pick a claim"), h("label", { for: "claim", class: "visually-hidden" }, "Claim"), select, go),
+      h("section", { class: "lab-out" }, h("h2", {}, "3. What happened"), h("div", { class: "lab-status" }, mode, progress), result)));
   run(go);   // never an empty panel: the preselected attack runs on load
   return null;
 }
