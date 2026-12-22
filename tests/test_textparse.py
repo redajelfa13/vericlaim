@@ -69,3 +69,15 @@ def test_committed_report_matches_a_fresh_run():
     report = json.loads((ROOT / "reports" / "parsing.json").read_text(encoding="utf-8"))
     for name, read in (("before", module.before), ("after", module.after)):
         assert module.accuracy(cases, read) == report[name], name
+
+
+@pytest.mark.parametrize("line, expected", [("Date du devis: 18-11-2026", "2026-11-18"),
+                                            ("Date du devis: 18 novembre 2026", "2026-11-18"),
+                                            ("Estimate date: November 18, 2026", "2026-11-18")])
+def test_the_estimate_reader_now_reads_these_dates(tmp_path, line, expected):
+    from vericlaim.extractors.estimate import extract_estimate
+    f = tmp_path / "estimate.txt"
+    f.write_text(f"Montant total TTC: 1850 EUR\n{line}\n", encoding="utf-8")
+    evidences, _ = extract_estimate(f)
+    dates = [e.attributes["estimate_date"] for e in evidences if e.evidence_id == "ev-pdf-estimate-date"]
+    assert dates == [expected]

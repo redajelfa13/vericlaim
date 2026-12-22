@@ -24,6 +24,7 @@ from typing import Any, Optional
 from vericlaim.extractors import ocr
 from vericlaim.formatting import format_amount
 from vericlaim.models import ErrorRecord, ErrorState, Evidence
+from vericlaim.textparse import parse_day
 
 STEP = "estimate"
 CONFIDENCE = 0.99  # value read from an explicitly labelled line
@@ -69,16 +70,9 @@ def parse_amount(text: str) -> Optional[float]:
 
 
 def parse_date(text: str) -> Optional[dt.date]:
-    """Parse an ISO date (2026-11-18) or a day-first date (18/11/2026); None if invalid."""
-    for pattern, order in ((r"(\d{4})-(\d{2})-(\d{2})", "ymd"), (r"(\d{2})[/.](\d{2})[/.](\d{4})", "dmy")):
-        m = re.search(pattern, text)
-        if m:
-            a, b, c = (int(g) for g in m.groups())
-            try:
-                return dt.date(a, b, c) if order == "ymd" else dt.date(c, b, a)
-            except ValueError:
-                return None
-    return None
+    """The first date in the text: ISO (2026-11-18), day first (18/11/2026, 18.11.2026, 18-11-2026) or with a month
+    name in French, English or Arabic (18 novembre 2026); None if invalid or without a year (see textparse.parse_day)."""
+    return parse_day(text)
 
 
 def _read_scan(path: Path) -> tuple[Optional[str], Optional[ErrorRecord], Optional[float]]:

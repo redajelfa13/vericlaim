@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Callable
@@ -19,11 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from vericlaim.extractors.audio import parse_spoken_amounts, parse_spoken_dates, parse_spoken_day_months  # noqa: E402
-from vericlaim.extractors.estimate import parse_amount, parse_date  # noqa: E402
+from vericlaim.extractors.estimate import parse_amount  # noqa: E402
 from vericlaim.textparse import _TOPICS, parse_day, parse_money, plain, polarity  # noqa: E402
 
 SET = ROOT / "data" / "parsing_v1"
 REPORT = ROOT / "reports" / "parsing.json"
+
+
+def old_estimate_date(text: str) -> dt.date | None:
+    """The estimate's parse_date as it was before this branch (it now calls textparse.parse_day)."""
+    for pattern, order in ((r"(\d{4})-(\d{2})-(\d{2})", "ymd"), (r"(\d{2})[/.](\d{2})[/.](\d{4})", "dmy")):
+        m = re.search(pattern, text)
+        if m:
+            a, b, c = (int(g) for g in m.groups())
+            try:
+                return dt.date(a, b, c) if order == "ymd" else dt.date(c, b, a)
+            except ValueError:
+                return None
+    return None
 
 
 def before(case: dict[str, Any]) -> Any:
@@ -40,7 +54,7 @@ def before(case: dict[str, Any]) -> Any:
         if partial and case.get("year"):
             month, day = partial[0]
             return dt.date(case["year"], month, day).isoformat()
-        day_ = parse_date(text)
+        day_ = old_estimate_date(text)
         return day_.isoformat() if day_ else None
     return True if _TOPICS[case["topic"]].search(plain(text)) else None   # keyword present, negation ignored
 
