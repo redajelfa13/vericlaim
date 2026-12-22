@@ -6,7 +6,7 @@ held-out), and the attack benchmark. The rules were never tuned on the held-out 
 
 ## 1. Automated tests (pytest)
 
-711 tests in 54 test files under `tests/` (`pytest -q`, 2026-12-22, Linux, Python 3.13: 711 passed): **all pass**, with 96% line coverage of `src/vericlaim` (`reports/coverage.json`, CI floor 90%). Tests that need a browser engine, the Whisper model in the local cache or an optional install (OCR, vision) skip cleanly when it is missing; the models download on first real use. Every pipeline step has acceptance tests (catalogue in `docs/decisions.md`). Examples:
+717 tests in 55 test files under `tests/` (`pytest -q`, 2026-12-22, Linux, Python 3.13: 717 passed): **all pass**, with 96% line coverage of `src/vericlaim` (`reports/coverage.json`, CI floor 90%). Tests that need a browser engine, the Whisper model in the local cache or an optional install (OCR, vision) skip cleanly when it is missing; the models download on first real use. Every pipeline step has acceptance tests (catalogue in `docs/decisions.md`). Examples:
 
 | What is tested | Example test |
 | --- | --- |
