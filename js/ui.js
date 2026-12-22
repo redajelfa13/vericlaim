@@ -56,10 +56,10 @@ export function pageTitle(crumbs) {
 }
 
 /* Headline numbers count up once. The real value stays in the text (read by tests and screen readers); the counting
-   number is drawn by `.kpi dd.counting::after`. Nothing moves with reduced motion. */
-export function countUp(root, ms = 700) {
+   number is drawn by `.counting::after`. Nothing moves with reduced motion. */
+export function countUp(root, ms = 700, selector = ".kpi dd") {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  root.querySelectorAll(".kpi dd").forEach((dd) => {
+  root.querySelectorAll(selector).forEach((dd) => {
     const m = dd.textContent.match(/^(\d+(?:\.\d+)?)([\s\S]*)$/);
     if (!m) return;
     const end = parseFloat(m[1]), dec = (m[1].split(".")[1] || "").length, rest = m[2], t0 = performance.now();
@@ -71,4 +71,54 @@ export function countUp(root, ms = 700) {
     };
     requestAnimationFrame(tick);
   });
+}
+
+/* What each source of a claim says about the damaged side, and the headline of its outcome (claim file and queue). */
+export function sourcesOf(z) {
+  const out = [];
+  if (z.declared) out.push({ key: "declared", title: "Form", evidence: z.declared.evidence, sides: z.declared.sides });
+  (z.photos || []).forEach((p) => p.damaged && out.push({ key: "photo", title: "Photo", evidence: p.evidence, sides: p.sides }));
+  if (z.voice) out.push({ key: "voice", title: "Voice", evidence: z.voice.evidence, sides: z.voice.sides });
+  if (z.estimate) out.push({ key: "estimate", title: "Estimate", evidence: z.estimate.evidence, sides: z.estimate.sides });
+  return out.map((x) => ({ ...x, words: sideWords(x.sides), short: shortSides(x.sides) }));
+}
+export function bullets(decision) {
+  const text = decision.explanation.replace(/^.*?Indicators are not proof of fraud\.\s*/, "");
+  let found = text.split(/(?<=\.)\s+(?=[A-Z])/).filter((x) => /ev-/.test(x) && !/^Indicator, not proof/.test(x));
+  const lateral = found.filter((x) => /different lateral side/.test(x));
+  found = found.filter((x) => !lateral.includes(x) || x === lateral[0]);
+  const ring = found.find((x) => /ev-network-ring/.test(x));
+  if (ring && found.indexOf(ring) > 2) found.splice(2, 1, found.splice(found.indexOf(ring), 1)[0]);
+  const out = found.slice(0, 3).map((x) => {
+    const clean = plain(x.replace(/\s*Indicator, not proof\./, "").replace(/^Indicator:\s*/, ""));
+    return { text: clean.charAt(0).toUpperCase() + clean.slice(1), ids: [...new Set(x.match(/ev-[a-z-]+/g) || [])] };
+  });
+  if (out.length) return out;   // no cited sentence (a plain decision): say the reason as it is, with the evidence it cites
+  return [{ text: plain(decision.explanation).replace(/_/g, " "), ids: decision.citations.filter((x) => !x.startsWith("C-")).slice(0, 4) }];
+}
+/* Do two sources name opposite sides (left against right, front against rear)? Unnamed sides never conflict. */
+function conflicts(sources) {
+  for (const axis of [["left", "right"], ["front", "rear"]]) {
+    const named = sources.map((x) => x.sides.filter((y) => axis.includes(y))).filter((x) => x.length);
+    for (let i = 0; i < named.length; i++) for (let j = i + 1; j < named.length; j++) if (!named[i].some((y) => named[j].includes(y))) return true;
+  }
+  return false;
+}
+/* One headline per outcome: covered, not covered, needs a person, fraud review. */
+export function verdict(c, sources) {
+  const d = c.decision, ev = (id) => c.evidence_store.evidences.find((e) => e.evidence_id === id);
+  const past = c.network && c.network.nodes.length > 1 ? c.network.nodes.length - 1 : 0;
+  const named = sources.filter((x) => hasSide(x.sides)), disagree = conflicts(sources);
+  if (d.decision === "covered") {
+    const ded = ((ev("ev-policy-deductible") || {}).claim || "").match(/deductible of (\d+)/);
+    return `Covered: ${money(d.eligible_amount_eur)} ${ded ? `after the ${Number(ded[1]).toLocaleString("en-GB")} EUR deductible` : "eligible"}.${named.length > 1 && !disagree ? " All sources agree." : ""}`;
+  }
+  if (d.decision === "not_covered") return "Not covered: the policy does not cover this kind of incident.";
+  if (d.route === "fraud_review") {
+    const photo = named.find((x) => x.key === "photo"), form = named.find((x) => x.key === "declared");
+    if (disagree && photo && form && photo.short !== form.short) return `Held for fraud review: the form says ${form.short}, the photo shows ${photo.short}${past ? `, and the claimant is linked to ${past} past claims` : ""}.`;
+    return `Held for fraud review: ${past ? `linked to ${past} past claims and ` : ""}${bullets(d).length} ${bullets(d).length === 1 ? "indicator needs" : "indicators need"} a person to check (score ${fixed(d.fraud_score)}).`;
+  }
+  if (/missing or unusable/i.test(d.explanation)) return "Needs a person: a required document is missing or unusable.";
+  return `Needs a person: the evidence is not enough for an automatic decision.`;
 }

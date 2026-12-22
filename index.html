@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeriClaim</title>
-<link rel="preload" href="fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/shell.css">
 <link rel="stylesheet" href="css/claim.css">
@@ -16,21 +16,22 @@
 <body>
 <div id="landing" role="main" aria-label="VeriClaim story" hidden></div>
 <div class="app">
-  <aside class="rail" aria-label="Sidebar"><div class="rail-in">
-    <a class="brand" href="#/"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>VeriClaim</a>
+  <header class="top">
+    <a class="brand" href="#/">VeriClaim</a>
     <nav class="nav" aria-label="Main">
-      <a href="#/claims" data-nav="claims"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Claims</a>
-      <a href="#/rings" data-nav="rings"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 8l3 8M16 8l-3 8M8.2 7h7.6"/></svg>Rings</a>
-      <a href="#/results" data-nav="results"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Results</a>
-      <a href="#/impact" data-nav="impact"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>Impact</a>
-      <a href="#/attack" data-nav="attack"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V7z"/></svg>Attack lab</a>
+      <a href="#/claims" data-nav="claims">Claims</a>
+      <a href="#/rings" data-nav="rings">Rings</a>
+      <a href="#/results" data-nav="results">Results</a>
+      <a href="#/impact" data-nav="impact">Impact</a>
+      <a href="#/attack" data-nav="attack">Attack lab</a>
     </nav>
-    <p class="rail-foot">Prototype with synthetic data. Every decision is a draft for a human to review.</p>
-  </div></aside>
+    <span class="disclaimer">Prototype, not a real insurance decision</span>
+  </header>
   <div class="main">
-    <header class="topbar"><nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav><span class="disclaimer">Prototype, not a real insurance decision</span></header>
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
     <main id="screen" tabindex="-1" aria-live="polite"></main>
   </div>
+  <footer class="foot"><p>Prototype with synthetic data. Every decision is a draft for a human to review.</p></footer>
 </div>
 <script src="data/data.js"></script>
 <script src="data/network.js"></script>

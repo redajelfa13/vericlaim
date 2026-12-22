@@ -13,8 +13,8 @@ export function createStage(host) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   host.append(renderer.domElement);
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x06070a);
-  scene.fog = new THREE.Fog(0x06070a, 14, 34);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0c11);
+  scene.fog = new THREE.Fog(0x0a0c11, 14, 34);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
@@ -25,7 +25,7 @@ export function createStage(host) {
   scene.add(key, key.target, rim, rim.target, fill);
 
   const floorTex = radialTexture();
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(15, 96), new THREE.MeshStandardMaterial({ color: 0x0a0b10, roughness: 0.92, metalness: 0, envMapIntensity: 0.1, alphaMap: floorTex, transparent: true, opacity: 0.94 }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(15, 96), new THREE.MeshStandardMaterial({ color: 0x0d0f15, roughness: 0.92, metalness: 0, envMapIntensity: 0.1, alphaMap: floorTex, transparent: true, opacity: 0.94 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const blob = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 3), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }));
   blob.rotation.x = -Math.PI / 2; blob.position.y = 0.012; scene.add(blob);
