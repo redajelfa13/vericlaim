@@ -150,3 +150,18 @@
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
 .sec-head h2 { font-size: var(--t4); }
 @media (max-width: 960px) { .compare-notes { max-width: none; } .compare-chart { padding: 1.25rem; } }
+
+/* Impact (mockup "Impact"): a slider from the manual steps to one cited review; an illustration, labelled as one */
+.flows { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-stage); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.slider-box { display: flex; flex-direction: column; gap: 0.25rem; } .slider-box label { font-weight: 600; font-size: var(--t1); }
+.slider-box input { width: 100%; height: 32px; accent-color: var(--azure); } .ends { display: flex; justify-content: space-between; font-size: var(--t0); }
+.flow-pair { display: flex; flex-wrap: wrap; gap: 1.5rem; } .flow { flex: 1 1 22rem; display: flex; flex-direction: column; gap: 0.75rem; transition: opacity 0.35s var(--ease); }
+.flow h3 { margin: 0; font-size: var(--t3); font-weight: 600; }
+.step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.step { display: flex; gap: 0.9rem; align-items: center; padding: 0.85rem 1rem; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--raised); font-size: var(--t2);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+.step[data-gone] { opacity: 0.4; transform: translateX(-12px); }
+.step-n { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font-size: var(--t0); font-weight: 600; }
+.review-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border-radius: 14px; border: 1px solid var(--azure); background: var(--raised); font-size: var(--t1); line-height: 1.5; }
+.review-card.dashed { border: 1px dashed var(--line-2); background: none; } .review-title { font-size: var(--t3); font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 960px) { .flows { padding: 1.25rem; } }
