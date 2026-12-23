@@ -32,7 +32,14 @@ venv/
 optimizer.pt
 vericlaim-models/
 vericlaim-data/
+# synthetic Darija audio: voice licence CC BY-NC 4.0, so it stays local (regenerate: scripts/generate_darija_statements.py)
 data/darija_v1/*.wav
+data/darija_v1/*.ogg
+data/darija_v1/*.opus
+data/darija_v1/*.mp3
+data/darija_v1/*.flac
+data/darija_v1/*.m4a
+data/darija_v1/audio/
 *.onnx
 *.bin
 .vscode/
