@@ -1,0 +1,15 @@
+# docker compose up --build   ->  http://localhost:8000/health
+services:
+  api:
+    build: .
+    image: vericlaim-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional models stay off unless their flag is set and the image was built with their packages
+      # (--build-arg EXTRA_REQUIREMENTS=requirements-vision.txt). They are read from the mounted ./models folder.
+      VERICLAIM_YOLO_WEIGHTS: /models/best.pt
+      VERICLAIM_DARIJA_MODEL: /models/darija
+    volumes:
+      - ./models:/models:ro
+    restart: unless-stopped

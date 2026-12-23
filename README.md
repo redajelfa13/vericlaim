@@ -138,6 +138,40 @@ elsewhere and `--data DIR` to use another dataset folder (`claims.json` + `polic
 `data/sample-claim/claim.json` (the organizers' demo claim) has no incident type and uses a policy that is not
 in `policies.json`, so it is sent to `human_review`: it is our degraded case (see `docs/decisions.md`, "Known limits").
 
+## HTTP API and Docker
+
+`src/vericlaim/api.py` puts the pipeline behind two endpoints. It calls `process_claim`, the same function as the CLI, so a claim gets the same decision both ways.
+
+- `GET /health` answers `{"status": "ok", "policies": 4}`.
+- `POST /audit` takes a JSON claim, or a multipart form with a `claim` field and the attachment files. It returns the decision, its fraud flags, the second opinion and the ring check.
+
+Run it with Docker (no Python install needed):
+
+```bash
+docker compose up --build        # or: docker build -t vericlaim-api . && docker run --rm -p 8000:8000 vericlaim-api
+curl http://localhost:8000/health
+```
+
+Or locally: `pip install -r requirements-api.txt`, then `uvicorn vericlaim.api:app --app-dir src --port 8000`.
+
+Audit a claim with its files. In the form, `attachments` lists the names of the uploaded files:
+
+```bash
+curl -X POST http://localhost:8000/audit \
+  -F 'claim={"claim_id": "CLM-SYN-001", "policy_id": "POL-SYN-AUTO-001", "incident": {"date": "2026-11-17", "type": "collision", "description": "Lateral impact while parking."}, "estimated_amount_eur": 1850, "attachments": ["damage-left-side.svg", "repair-estimate.txt"], "reported_by": "policyholder"}' \
+  -F files=@data/sample-claim/damage-left-side.svg \
+  -F files=@data/sample-claim/repair-estimate.txt
+```
+
+This answers `covered`, `automatic`, 1550 EUR eligible. A claim sent as plain JSON with no files goes to a person, because its estimate and photos are missing.
+
+The image (224 MB, `python:3.13-slim`) runs as a non-root user. It holds the code, the synthetic policies and contract, the synthetic claim history for the ring check, and the small fraud-model coefficients file (`reports/fraud_model_weights.json`). Uploads go to a temporary folder that is deleted after each call.
+
+Not included:
+- **Model weights.** The YOLO photo model (`best.pt`) and the Whisper models are not in the image or in git. To use them, put them in `./models`, which `docker-compose.yml` mounts read-only at `/models`. Then build with `--build-arg EXTRA_REQUIREMENTS=requirements-vision.txt` and set the model's own flag.
+- **VehiDE.** No VehiDE image or weight trained on it is included. Check its licence before you share anything trained on it.
+- **Security for real data.** The API has no login, no HTTPS and no rate limit. Run it on synthetic data only.
+
 ## Demo (Streamlit)
 
 ```bash

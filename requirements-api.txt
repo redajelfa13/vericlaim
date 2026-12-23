@@ -1,0 +1,12 @@
+# HTTP API (src/vericlaim/api.py) and its Docker image. Only what the pipeline imports, plus the web server:
+# no Streamlit, no Whisper, no YOLO, no OCR. Install:  pip install -r requirements-api.txt
+pydantic>=2,<3
+networkx==3.6.1
+rank_bm25>=0.2,<0.3
+pypdf>=5,<7
+jsonschema>=4,<5
+numpy>=2
+fastapi==0.168.4
+uvicorn==0.58.0
+python-multipart==0.0.37
+httpx==0.29.0  # TestClient in tests/test_api.py
