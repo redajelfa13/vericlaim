@@ -87,3 +87,13 @@ def test_report_covers_every_split_in_full_and_the_kept_model_beats_stock_small_
             assert r["clips"] == sizes[split] and r["wer_95ci"][0] <= r["wer"] <= r["wer_95ci"][1]
     kept, stock = results["ychafiqui-small"]["prism"], results["stock-small"]["prism"]
     assert kept["wer_95ci"][1] < stock["wer_95ci"][0]   # the intervals do not overlap
+
+
+@pytest.mark.parametrize("name", ["S01.wav", "S01.ogg", "S01.opus", "S01.mp3", "S01.flac", "S01.m4a", "audio/S01.wav"])
+def test_synthetic_audio_in_the_set_folder_is_git_ignored(name):
+    import shutil
+    import subprocess
+    if shutil.which("git") is None or not (ROOT / ".git").exists():
+        pytest.skip("not a git checkout")
+    ignored = subprocess.run(["git", "check-ignore", "-q", f"data/darija_v1/{name}"], cwd=ROOT).returncode == 0
+    assert ignored, name   # the voice is CC BY-NC 4.0: its audio must never be committed

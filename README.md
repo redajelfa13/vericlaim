@@ -202,6 +202,12 @@ What this does not cover:
   mostly a transcript;
 - nothing has been measured on real claim calls.
 
+The 24 synthetic Darija statements in `data/darija_v1/` are hand-written sentences with no real person in them.
+Their audio comes from `facebook/mms-tts-ara`, which is licensed CC BY-NC 4.0 (non-commercial), so it stays on your
+machine: `.gitignore` keeps every audio file in that folder out of git. To rebuild the audio, run
+`python scripts/generate_darija_statements.py`. On the CPU it gives the same files every time, and
+`data/darija_v1/AUDIO.sha256` lists their hashes so you can check.
+
 Scanned (image-only) PDF estimates are read by OCR only on request. To enable it: `pip install -r requirements-ocr.txt`, then `python -m vericlaim.cli --all --ocr` (or `VERICLAIM_OCR=1`). Without the install, `--ocr` reports the scan as `low_quality` (a person looks) and nothing else changes. It uses `rapidocr-onnxruntime` (pinned in `requirements-ocr.txt`), lowers the confidence of what it reads (at most 0.85) and refuses what it cannot read; see D57 and `reports/ocr_metrics.json`.
 
 ### Report PDF
