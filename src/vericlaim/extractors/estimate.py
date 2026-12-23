@@ -24,7 +24,7 @@ from typing import Any, Optional
 from vericlaim.extractors import ocr
 from vericlaim.formatting import format_amount
 from vericlaim.models import ErrorRecord, ErrorState, Evidence
-from vericlaim.textparse import parse_day
+from vericlaim.textparse import parse_day, parse_money
 
 STEP = "estimate"
 CONFIDENCE = 0.99  # value read from an explicitly labelled line
@@ -170,6 +170,9 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
             confidence=confidence, attributes={"amount_eur": amount, **extra},
         ))
     else:
+        money = parse_money(reason or "") if (reason or "").startswith("amount unreadable") else None
+        if money and money[1] == "MAD":   # no exchange rate on purpose: the claim is in euros
+            reason = f"amount in dirhams (MAD): different currency, cannot compare with the euro amounts ({reason})"
         errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason or ""))
 
     found, reason = _find("date", text, parse_date, patterns)

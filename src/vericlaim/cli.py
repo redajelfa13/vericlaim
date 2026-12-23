@@ -22,6 +22,7 @@ from vericlaim.audit_log import DEFAULT_LOG, append_decision
 from vericlaim.counterfactual import explain
 from vericlaim.models import Policy
 from vericlaim.pipeline import DEFAULT_HISTORY, DISCLAIMER, PipelineResult, process_claim
+from vericlaim.second_opinion import summary as opinion_summary
 
 DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data" / "synthetic-dataset"
 DEFAULT_OUT = Path("results")
@@ -104,6 +105,7 @@ def format_result(result: PipelineResult) -> str:
         f"Clause retrieval v1 (BM25 top 3): {', '.join(rag.get('bm25_top3', [])) or '-'}"
         f"   rules cited: {', '.join(rag.get('rule_clauses', [])) or '-'}   agree: {agrees}",
         f"Clause retrieval v2 (BM25 top 3): {', '.join(v2.get('bm25_top3', [])) or '-'}   agree: {agrees_v2}",
+        f"Second opinion (not used in the decision): {opinion_summary(result.second_opinion)}",
         f"Timings (ms): {timings}",
     ] + ([f"What would change it: {result.counterfactual['sentence']}"] if result.counterfactual else []))
 

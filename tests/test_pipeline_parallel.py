@@ -13,7 +13,7 @@ SYNTHETIC = ROOT / "data" / "synthetic-dataset"
 RAW = json.loads((SYNTHETIC / "claims.json").read_text(encoding="utf-8"))
 POLICIES = [Policy.model_validate(p) for p in json.loads((SYNTHETIC / "policies.json").read_text(encoding="utf-8"))]
 STEPS = ["validation", "form", "estimate", "vision", "rag", "consistency", "fraud", "store", "arbiter", "citation_check",
-         "rag_check"]
+         "rag_check", "second_opinion"]
 
 
 def test_slow_agent_times_out_and_claim_still_decided(monkeypatch):
