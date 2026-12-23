@@ -17,5 +17,5 @@ All files are vendored: the page loads nothing from a network.
 | Asset | Where | Licence | Note |
 | --- | --- | --- | --- |
 | Ultralytics (YOLOv8) | `requirements-vision.txt`, optional install only | **AGPL-3.0** | Used only for an offline experiment; not imported by `src/vericlaim`, not shipped with the demo. Pretrained weights (`*.pt`) are downloaded locally and git-ignored. Distributing a product built on it would require AGPL compliance or an Ultralytics enterprise licence. |
-| VehiDE dataset | `data/vehide/` (git-ignored) | Apache 2.0 (as stated on the Kaggle page) | Source: https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection. Images are never committed. |
+| VehiDE dataset | `data/vehide/` (git-ignored) | CC BY-NC 4.0 for the annotations, non-commercial research only, no redistribution of images or annotations (Kaggle page, checked 2026-12-23; it said Apache 2.0 when we downloaded it). A detector trained on it (`best.pt`, Ultralytics, AGPL-3.0) is not released | Source: https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection. Images are never committed. |
 | PyTorch (CPU) | `requirements-vision.txt` instructions | BSD-3-Clause | Optional. |
