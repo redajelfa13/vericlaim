@@ -382,6 +382,14 @@
     "all_fixes": null,
     "sentence": "No small change of the evidences would change the decision (covered, automatic). There is no contradiction to resolve between the form and the estimate."
    },
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 0.005,
+     "high_risk": false
+    },
+    "hints": {}
+   },
+   "second_opinion_text": "fraud model 0.01 (low risk)",
    "graph": {
     "nodes": [
      {
@@ -1329,6 +1337,14 @@
     "all_fixes": null,
     "sentence": "No small change of the evidences would change the decision (undetermined, human_review). Fix the file first: repair estimate missing (no .txt or .pdf attachment) (ev-validation-missing-estimate)."
    },
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 0.006,
+     "high_risk": false
+    },
+    "hints": {}
+   },
+   "second_opinion_text": "fraud model 0.01 (low risk)",
    "graph": {
     "nodes": [
      {
@@ -2083,6 +2099,16 @@
     "all_fixes": null,
     "sentence": "The decision would change from undetermined/fraud_review to covered/automatic if the estimate were dated 2026-11-25 instead of 2026-11-18 (ev-pdf-estimate-date) and the declared amount were 1850 EUR instead of 9800 EUR (ev-form-amount). Each change alone only lowers the fraud score (0.80 -> 0.40) and the route stays fraud_review."
    },
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 1.0,
+     "high_risk": true
+    },
+    "hints": {
+     "damage": true
+    }
+   },
+   "second_opinion_text": "fraud model 1.00 (high risk); damage mentioned in the description",
    "graph": {
     "nodes": [
      {
@@ -3168,6 +3194,14 @@
     "all_fixes": null,
     "sentence": "No small change of the evidences would change the decision (not_covered, automatic). The refusal rests on the contract (cited: C-02, ev-form-incident-type, ev-policy-coverage), not on a contradiction."
    },
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 1.0,
+     "high_risk": true
+    },
+    "hints": {}
+   },
+   "second_opinion_text": "fraud model 1.00 (high risk)",
    "graph": {
     "nodes": [
      {
@@ -3778,24 +3812,25 @@
     }
    },
    "timings_ms": {
-    "validation": 1.726,
-    "form": 0.271,
-    "estimate": 0.817,
-    "vision": 1.883,
-    "rag": 0.214,
-    "consistency": 0.199,
-    "fraud": 0.168,
-    "store": 0.113,
-    "arbiter": 0.172,
-    "citation_check": 0.096,
-    "rag_check": 0.466,
-    "total": 6.395
+    "validation": 0.74,
+    "form": 0.191,
+    "estimate": 1.706,
+    "vision": 1.379,
+    "rag": 0.085,
+    "consistency": 0.096,
+    "fraud": 0.085,
+    "store": 0.058,
+    "arbiter": 0.113,
+    "citation_check": 0.048,
+    "rag_check": 0.524,
+    "second_opinion": 0.203,
+    "total": 4.643
    },
    "trace": [
     {
      "step": "validation",
      "status": "ok",
-     "duration_ms": 1.726,
+     "duration_ms": 0.74,
      "output_ids": [
       "ev-validation-unknown-policy"
      ],
@@ -3805,7 +3840,7 @@
     {
      "step": "form",
      "status": "ok",
-     "duration_ms": 0.271,
+     "duration_ms": 0.191,
      "output_ids": [
       "ev-form-incident-date",
       "ev-form-amount",
@@ -3817,7 +3852,7 @@
     {
      "step": "estimate",
      "status": "ok",
-     "duration_ms": 0.817,
+     "duration_ms": 1.706,
      "output_ids": [
       "ev-pdf-estimate-amount",
       "ev-pdf-estimate-date",
@@ -3829,7 +3864,7 @@
     {
      "step": "vision",
      "status": "ok",
-     "duration_ms": 1.411,
+     "duration_ms": 1.125,
      "output_ids": [
       "ev-photo-left-side"
      ],
@@ -3839,7 +3874,7 @@
     {
      "step": "vision",
      "status": "ok",
-     "duration_ms": 1.751,
+     "duration_ms": 1.22,
      "output_ids": [
       "ev-photo-front-bumper"
      ],
@@ -3849,7 +3884,7 @@
     {
      "step": "vision",
      "status": "ok",
-     "duration_ms": 1.883,
+     "duration_ms": 1.379,
      "output_ids": [
       "ev-photo-rear-view"
      ],
@@ -3859,7 +3894,7 @@
     {
      "step": "rag",
      "status": "ok",
-     "duration_ms": 0.214,
+     "duration_ms": 0.085,
      "output_ids": [],
      "summary": "5 clauses loaded",
      "error": null
@@ -3867,7 +3902,7 @@
     {
      "step": "consistency",
      "status": "ok",
-     "duration_ms": 0.199,
+     "duration_ms": 0.096,
      "output_ids": [],
      "summary": "consistent, 0 issue(s)",
      "error": null
@@ -3875,7 +3910,7 @@
     {
      "step": "fraud",
      "status": "ok",
-     "duration_ms": 0.168,
+     "duration_ms": 0.085,
      "output_ids": [],
      "summary": "score 0, 0 indicator(s)",
      "error": null
@@ -3883,7 +3918,7 @@
     {
      "step": "store",
      "status": "ok",
-     "duration_ms": 0.113,
+     "duration_ms": 0.058,
      "output_ids": [],
      "summary": "15 evidences",
      "error": null
@@ -3891,7 +3926,7 @@
     {
      "step": "arbiter",
      "status": "ok",
-     "duration_ms": 0.172,
+     "duration_ms": 0.113,
      "output_ids": [
       "C-03",
       "ev-validation-unknown-policy"
@@ -3902,7 +3937,7 @@
     {
      "step": "citation_check",
      "status": "ok",
-     "duration_ms": 0.096,
+     "duration_ms": 0.048,
      "output_ids": [],
      "summary": "ok",
      "error": null
@@ -3910,9 +3945,17 @@
     {
      "step": "rag_check",
      "status": "ok",
-     "duration_ms": 0.466,
+     "duration_ms": 0.524,
      "output_ids": [],
      "summary": "v1 agrees: False; v2 agrees: True",
+     "error": null
+    },
+    {
+     "step": "second_opinion",
+     "status": "ok",
+     "duration_ms": 0.203,
+     "output_ids": [],
+     "summary": "fraud model 0.01 (low risk)",
      "error": null
     }
    ],
@@ -3940,6 +3983,13 @@
    },
    "rag_agrees_with_rules": false,
    "rag_v2_agrees_with_rules": true,
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 0.005,
+     "high_risk": false
+    },
+    "hints": {}
+   },
    "result_file": null,
    "counterfactual": {
     "changed": false,
@@ -3950,6 +4000,7 @@
     "all_fixes": null,
     "sentence": "No small change of the evidences would change the decision (undetermined, human_review). Fix the file first: policy 'POL-SYN-001' not found (ev-validation-unknown-policy)."
    },
+   "second_opinion_text": "fraud model 0.01 (low risk)",
    "graph": {
     "nodes": [
      {
@@ -4575,26 +4626,27 @@
     }
    },
    "timings_ms": {
-    "validation": 1.38,
-    "form": 0.179,
-    "estimate": 0.703,
-    "network": 3.958,
-    "vision": 4.397,
-    "audio": 4.554,
-    "rag": 0.196,
-    "consistency": 0.223,
-    "fraud": 0.161,
-    "store": 0.142,
-    "arbiter": 0.248,
-    "citation_check": 0.17,
-    "rag_check": 0.886,
-    "total": 9.072
+    "validation": 0.599,
+    "form": 0.088,
+    "estimate": 0.434,
+    "network": 3.291,
+    "vision": 0.815,
+    "audio": 3.514,
+    "rag": 0.113,
+    "consistency": 0.181,
+    "fraud": 0.117,
+    "store": 0.056,
+    "arbiter": 0.155,
+    "citation_check": 0.084,
+    "rag_check": 1.302,
+    "second_opinion": 6.837,
+    "total": 13.862
    },
    "trace": [
     {
      "step": "validation",
      "status": "ok",
-     "duration_ms": 1.38,
+     "duration_ms": 0.599,
      "output_ids": [],
      "summary": "0 problem(s)",
      "error": null
@@ -4602,7 +4654,7 @@
     {
      "step": "form",
      "status": "ok",
-     "duration_ms": 0.179,
+     "duration_ms": 0.088,
      "output_ids": [
       "ev-form-incident-date",
       "ev-form-incident-type",
@@ -4618,7 +4670,7 @@
     {
      "step": "estimate",
      "status": "ok",
-     "duration_ms": 0.703,
+     "duration_ms": 0.434,
      "output_ids": [
       "ev-pdf-estimate-amount",
       "ev-pdf-estimate-date",
@@ -4630,7 +4682,7 @@
     {
      "step": "network",
      "status": "ok",
-     "duration_ms": 3.958,
+     "duration_ms": 3.291,
      "output_ids": [
       "ev-network-ring",
       "ev-network-context"
@@ -4641,7 +4693,7 @@
     {
      "step": "vision",
      "status": "ok",
-     "duration_ms": 4.397,
+     "duration_ms": 0.815,
      "output_ids": [
       "ev-photo-left-side"
      ],
@@ -4651,7 +4703,7 @@
     {
      "step": "audio",
      "status": "ok",
-     "duration_ms": 4.554,
+     "duration_ms": 3.514,
      "output_ids": [
       "ev-audio-transcript",
       "ev-audio-date",
@@ -4664,7 +4716,7 @@
     {
      "step": "rag",
      "status": "ok",
-     "duration_ms": 0.196,
+     "duration_ms": 0.113,
      "output_ids": [],
      "summary": "5 clauses loaded",
      "error": null
@@ -4672,7 +4724,7 @@
     {
      "step": "consistency",
      "status": "ok",
-     "duration_ms": 0.223,
+     "duration_ms": 0.181,
      "output_ids": [],
      "summary": "inconsistent, 3 issue(s)",
      "error": null
@@ -4680,7 +4732,7 @@
     {
      "step": "fraud",
      "status": "ok",
-     "duration_ms": 0.161,
+     "duration_ms": 0.117,
      "output_ids": [],
      "summary": "score 0.9, 2 indicator(s)",
      "error": null
@@ -4688,7 +4740,7 @@
     {
      "step": "store",
      "status": "ok",
-     "duration_ms": 0.142,
+     "duration_ms": 0.056,
      "output_ids": [],
      "summary": "22 evidences",
      "error": null
@@ -4696,7 +4748,7 @@
     {
      "step": "arbiter",
      "status": "ok",
-     "duration_ms": 0.248,
+     "duration_ms": 0.155,
      "output_ids": [
       "C-01",
       "C-04",
@@ -4713,7 +4765,7 @@
     {
      "step": "citation_check",
      "status": "ok",
-     "duration_ms": 0.17,
+     "duration_ms": 0.084,
      "output_ids": [],
      "summary": "ok",
      "error": null
@@ -4721,9 +4773,17 @@
     {
      "step": "rag_check",
      "status": "ok",
-     "duration_ms": 0.886,
+     "duration_ms": 1.302,
      "output_ids": [],
      "summary": "v1 agrees: False; v2 agrees: True",
+     "error": null
+    },
+    {
+     "step": "second_opinion",
+     "status": "ok",
+     "duration_ms": 6.837,
+     "output_ids": [],
+     "summary": "fraud model 0.00 (low risk); ring graph: linked to CLM-HIS-0048, CLM-HIS-0049, CLM-HIS-0119",
      "error": null
     }
    ],
@@ -4757,6 +4817,21 @@
    },
    "rag_agrees_with_rules": false,
    "rag_v2_agrees_with_rules": true,
+   "second_opinion": {
+    "fraud_model": {
+     "probability": 0.003,
+     "high_risk": false
+    },
+    "ring_graph": {
+     "in_ring": true,
+     "members": [
+      "CLM-HIS-0048",
+      "CLM-HIS-0049",
+      "CLM-HIS-0119"
+     ]
+    },
+    "hints": {}
+   },
    "result_file": null,
    "counterfactual": {
     "changed": false,
@@ -4843,6 +4918,7 @@
     },
     "sentence": "Even if every contradiction were fixed (photo, voice and estimate matching the form), the link to 3 past claims (ring indicator 0.50, ev-network-ring) alone keeps the claim in fraud_review (fraud score 0.50). A ring link is not something an edit of this claim can remove."
    },
+   "second_opinion_text": "fraud model 0.00 (low risk); ring graph: linked to CLM-HIS-0048, CLM-HIS-0049, CLM-HIS-0119",
    "graph": {
     "nodes": [
      {
@@ -12822,205 +12898,6 @@
   "protocol": "leave one out: each past claim is checked against all the other past claims",
   "generated_at": "2026-12-10T05:52:48"
  },
- "yolo_v2": {
-  "note": "Test = official VehiDE validation annotations, not used for training or early stopping of either detector. Both measured with the same settings.",
-  "split": {
-   "seed": 42,
-   "classes": [
-    "be_den",
-    "mat_bo_phan",
-    "mop_lom",
-    "rach",
-    "thung",
-    "tray_son",
-    "vo_kinh"
-   ],
-   "images": {
-    "train": 10431,
-    "val": 1158,
-    "test": 2322
-   }
-  },
-  "epochs_trained": 68,
-  "old_yolov8n": {
-   "map50": 0.168,
-   "map50_95": 0.086,
-   "precision": 0.258,
-   "recall": 0.212,
-   "per_class": {
-    "be_den": {
-     "precision": 0.204,
-     "recall": 0.197,
-     "ap50": 0.105,
-     "ap50_95": 0.033
-    },
-    "mat_bo_phan": {
-     "precision": 0.37,
-     "recall": 0.386,
-     "ap50": 0.325,
-     "ap50_95": 0.169
-    },
-    "mop_lom": {
-     "precision": 0.119,
-     "recall": 0.043,
-     "ap50": 0.023,
-     "ap50_95": 0.007
-    },
-    "rach": {
-     "precision": 0.155,
-     "recall": 0.069,
-     "ap50": 0.049,
-     "ap50_95": 0.02
-    },
-    "thung": {
-     "precision": 0.4,
-     "recall": 0.163,
-     "ap50": 0.17,
-     "ap50_95": 0.082
-    },
-    "tray_son": {
-     "precision": 0.175,
-     "recall": 0.115,
-     "ap50": 0.061,
-     "ap50_95": 0.024
-    },
-    "vo_kinh": {
-     "precision": 0.383,
-     "recall": 0.513,
-     "ap50": 0.442,
-     "ap50_95": 0.265
-    }
-   },
-   "cpu_ms_mean": 36.2,
-   "cpu_images_timed": 50
-  },
-  "new_yolov8s": {
-   "map50": 0.471,
-   "map50_95": 0.289,
-   "precision": 0.568,
-   "recall": 0.473,
-   "per_class": {
-    "be_den": {
-     "precision": 0.642,
-     "recall": 0.533,
-     "ap50": 0.534,
-     "ap50_95": 0.288
-    },
-    "mat_bo_phan": {
-     "precision": 0.684,
-     "recall": 0.645,
-     "ap50": 0.66,
-     "ap50_95": 0.451
-    },
-    "mop_lom": {
-     "precision": 0.432,
-     "recall": 0.266,
-     "ap50": 0.254,
-     "ap50_95": 0.113
-    },
-    "rach": {
-     "precision": 0.423,
-     "recall": 0.318,
-     "ap50": 0.298,
-     "ap50_95": 0.171
-    },
-    "thung": {
-     "precision": 0.569,
-     "recall": 0.495,
-     "ap50": 0.485,
-     "ap50_95": 0.285
-    },
-    "tray_son": {
-     "precision": 0.439,
-     "recall": 0.311,
-     "ap50": 0.286,
-     "ap50_95": 0.153
-    },
-    "vo_kinh": {
-     "precision": 0.789,
-     "recall": 0.745,
-     "ap50": 0.777,
-     "ap50_95": 0.56
-    }
-   },
-   "cpu_ms_mean": 114.1,
-   "cpu_images_timed": 50
-  },
-  "new_is_better": true
- },
- "eval_v2": {
-  "n": 125,
-  "model": "qwen2.5:7b-instruct",
-  "majority": {
-   "coverage_decision": 0.408,
-   "route": 0.592
-  },
-  "rules": {
-   "decision": 0.64,
-   "route": 0.504,
-   "fraud_recall": 0.0
-  },
-  "llm": {
-   "decision": 0.464,
-   "route": 0.648,
-   "fraud_recall": 0.2222
-  }
- },
- "figures": [
-  "figures/fig_dev_confusion.png",
-  "figures/fig_dev_fraud_scores.png",
-  "figures/fig_dev_latency.png",
-  "figures/fig_held_out_all_confusion.png",
-  "figures/fig_held_out_all_fraud_scores.png",
-  "figures/fig_held_out_all_latency.png",
-  "figures/fig_held_out_generated_confusion.png",
-  "figures/fig_held_out_generated_fraud_scores.png",
-  "figures/fig_held_out_generated_latency.png",
-  "figures/fig_held_out_hand_labelled_confusion.png",
-  "figures/fig_held_out_hand_labelled_fraud_scores.png",
-  "figures/fig_held_out_hand_labelled_latency.png"
- ],
- "known_limits": [
-  "Fraud ring (D44): the history is synthetic and written by the rules author, so the ring numbers (`reports/ring_metrics.json`) are dev numbers, not independent results (a second set of 42 claims, written and labelled by the team (Reda, Marwa) and not fully independent, found 2 of 3 rings (precision 57.1 %, recall 66.7 %, reports/ring_metrics_independent.json)). The match is exact after normalisation (case, spaces, dashes in phones, plates and accounts): a typo or another spelling of an address is not matched. The rule needs every pair of the cluster to share 2 identifier types, so a chain of claims or a ring whose pairs share only one type is missed. Two claims that share only an address and a phone are shown as household context (no score); the refinement that does this was tuned on our own dev history (before: 3 false positives on the household decoy, after: 0), so its 100 % precision is optimistic. A family that also shares a car (plate) or a bank account can still look like a ring, which is why the indicator goes to a human and is never a finding. The 4 dev and 56 held-out claims carry no identifiers, so the ring check was not measured on them. Pseudonyms (salted SHA-256) keep raw values off screens, logs and files, but a guessable value such as a phone number could be brute-forced by someone holding the salt: this is not anonymisation against a stolen database. A real deployment would need a legal basis for comparing identifiers across claims.",
-  "CLM-SYN-004 shares its repair estimate with CLM-SYN-001; its fraud label (`low`) disagrees with the contradictions present in its files (see D10).",
-  "A UTF-16 `.txt` estimate (Notepad \"Unicode\") is read as garbage and reported as `extraction_failed` (\"amount not found\") instead of `low_quality`. UTF-8 (with or without BOM) and latin-1 are supported.",
-  "In the sample-claim format (`data/sample-claim/claim.json`), the inline `policy.coverage` and `policy.deductible_eur` are ignored: the policy always comes from `policies.json`.",
-  "Degraded demo case: `data/sample-claim/claim.json` has no incident type and its policy `POL-SYN-001` is not in `policies.json`, so the system sends it to `human_review` (`invalid_input` / `extraction_failed`). This is the intended behaviour for an incomplete claim, and we show it in the demo as our degraded case; the 4 synthetic cases are the main demo.",
-  "Estimate amounts must be a positive number: `-500`, `0`, `1e3` or free text around the number are rejected as `extraction_failed` (no guessing). Dates are day-first (`18/11/2026`) or ISO; US dates and month names are refused.",
-  "Photos (D41): the SVG is a synthetic stand-in for a photo. The damage side (left, right, front, rear) comes from the TEXT of the SVG (title, description, captions), not from the drawing, so a mislabelled SVG gives a wrong side. Damage and severity come from the geometry (red shape area over vehicle area); the thresholds 0.03 and 0.20 are set on three sample drawings and are not calibrated. Only `.svg` files are analysed; `.jpg` and `.png` are ignored. Vision on real photos (the VehiDE detector) is future work and is not built.",
-  "Voice (D42): the default engine (`transcript`) reads the transcript text file and does not listen to the audio. With the real engine (`--asr whisper`, faster-whisper, int8) the mean word error rate on the 6 dev statements was 0.123 with \"base\" and is 0.009 with \"small\", the default since D46 (`reports/audio_wer.json`, `reports/whisper_compare.json`; the next sentence describes \"base\"; dev only, one synthetic voice, short English sentences), the year was misheard in 6 of 6 (2026 read as 2020), day and month were right in 6 of 6, one amount was wrong in 6 (1800 for 9800), the sides were right in 6 of 6. For that reason a conflict between the statement and the other evidences only sends a claim to human review, it never adds to the fraud score, and the year of a recognised date is not compared. Relative dates, numbers written in words and several different dates or amounts in one statement are not understood (no evidence, no guess). The Whisper model is downloaded on first use (needs internet once).",
-  "Landing story (D49): it needs WebGL and a served page (`python scripts/serve_web.py`); on a machine without WebGL the canvas stays empty (the text, the cards and the numbers still show). The 12 MB car model is a concept car, not a real photo of the claim; the sides are placed from the car's wheel positions, not from a damage map. GSAP is under its own free licence, not an open-source one.",
-  "Audit log (D50): it detects an edit, it does not prevent one; someone who can rewrite the whole file can rebuild a valid chain unless the head hash is published or signed.",
-  "Reviewer metrics (D53): they come from the few demo reviews on the exporting machine; review time is only known for reviews saved after D53, so it may read \"not recorded\".",
-  "Real photos (D60): the detector is experimental and misses about half of the damage (YOLOv8s, test mAP50 0.47 on 2,322 photos, dents found least often); it is off by default, its evidence has a confidence of at most 0.5 and no rule reads it, so real photos do not influence any decision. VehiDE photos carry personal data in an overlay (assessor e-mail, plate number), so none is shipped. The 3D car, the SVG photos and every number of the held-out baseline are unchanged.",
-  "OCR (D57): off by default and measured on 6 synthetic scans (3 estimates, clean and noisy) rendered from our own text, so it says little about real scans: no skew, stamps, handwriting or tables. OCR drops spaces (repaired only for words in the zone list; an unknown part name stays glued), confuses letters and digits (a refused amount in 1 of 6), and takes about 5 s per scan. A wrong digit that still looks like a number (1 read as 7) would not be refused; the 0.85 confidence cap and the amount-gap rule are the only safeguards.",
-  "CI (D51): GitHub Actions runs ruff and the whole suite on every push to `main` and every pull request to `main`; the same checks run locally with `make check`.",
-  "French (D48): the French letter is a translation of 5 clauses and a template; French voice statements are transcribed (word error rate 0.293 on 2 statements, one robotic voice) the extractor of dates, amounts and sides reads French too (D58), measured on 2 statements only (Whisper \"small\": date 1 right and 1 missing, amount 2 of 2, side 1 right and 1 missing; \"base\" heard 2400 for 4200). Spoken numbers written in words (\"dix-sept\") are not read, and French audio has no claim in the datasets, only the 2 dev statements.",
-  "Retrieval (D47): the dense hybrid and the policy-fact query were measured on 6 dev claims and not kept; the shipped query stays v2 with BM25, a side-check only."
- ],
- "audit": {
-  "entries": 6,
-  "head": "c29c31469e841db935cd114766077761ec510dec25d9dd963a622cf0dab87e47",
-  "verified": true,
-  "why": "",
-  "command": "python -m vericlaim.audit_log verify local/audit-log.jsonl"
- },
- "review_metrics": {
-  "reviews": 1,
-  "claims_reviewed": 1,
-  "approved": 1,
-  "overridden": 0,
-  "override_rate": 0.0,
-  "timed_reviews": 0,
-  "median_review_seconds": null,
-  "mean_review_seconds": null,
-  "by_route": {
-   "automatic": {
-    "reviews": 1,
-    "overrides": 0
-   }
-  }
- },
  "ocr_metrics": {
   "note": "dev OCR set, 3 estimates x (text, clean scan, noisy scan); OCR engine rapidocr-onnxruntime 1.2.3, off by default; scan confidence is capped at 0.85, text at 0.99",
   "summary": {
@@ -13423,6 +13300,205 @@
    "mean_ms": 47.0,
    "p95_ms": 57.5,
    "max_ms": 61.6
+  }
+ },
+ "yolo_v2": {
+  "note": "Test = official VehiDE validation annotations, not used for training or early stopping of either detector. Both measured with the same settings.",
+  "split": {
+   "seed": 42,
+   "classes": [
+    "be_den",
+    "mat_bo_phan",
+    "mop_lom",
+    "rach",
+    "thung",
+    "tray_son",
+    "vo_kinh"
+   ],
+   "images": {
+    "train": 10431,
+    "val": 1158,
+    "test": 2322
+   }
+  },
+  "epochs_trained": 68,
+  "old_yolov8n": {
+   "map50": 0.168,
+   "map50_95": 0.086,
+   "precision": 0.258,
+   "recall": 0.212,
+   "per_class": {
+    "be_den": {
+     "precision": 0.204,
+     "recall": 0.197,
+     "ap50": 0.105,
+     "ap50_95": 0.033
+    },
+    "mat_bo_phan": {
+     "precision": 0.37,
+     "recall": 0.386,
+     "ap50": 0.325,
+     "ap50_95": 0.169
+    },
+    "mop_lom": {
+     "precision": 0.119,
+     "recall": 0.043,
+     "ap50": 0.023,
+     "ap50_95": 0.007
+    },
+    "rach": {
+     "precision": 0.155,
+     "recall": 0.069,
+     "ap50": 0.049,
+     "ap50_95": 0.02
+    },
+    "thung": {
+     "precision": 0.4,
+     "recall": 0.163,
+     "ap50": 0.17,
+     "ap50_95": 0.082
+    },
+    "tray_son": {
+     "precision": 0.175,
+     "recall": 0.115,
+     "ap50": 0.061,
+     "ap50_95": 0.024
+    },
+    "vo_kinh": {
+     "precision": 0.383,
+     "recall": 0.513,
+     "ap50": 0.442,
+     "ap50_95": 0.265
+    }
+   },
+   "cpu_ms_mean": 36.2,
+   "cpu_images_timed": 50
+  },
+  "new_yolov8s": {
+   "map50": 0.471,
+   "map50_95": 0.289,
+   "precision": 0.568,
+   "recall": 0.473,
+   "per_class": {
+    "be_den": {
+     "precision": 0.642,
+     "recall": 0.533,
+     "ap50": 0.534,
+     "ap50_95": 0.288
+    },
+    "mat_bo_phan": {
+     "precision": 0.684,
+     "recall": 0.645,
+     "ap50": 0.66,
+     "ap50_95": 0.451
+    },
+    "mop_lom": {
+     "precision": 0.432,
+     "recall": 0.266,
+     "ap50": 0.254,
+     "ap50_95": 0.113
+    },
+    "rach": {
+     "precision": 0.423,
+     "recall": 0.318,
+     "ap50": 0.298,
+     "ap50_95": 0.171
+    },
+    "thung": {
+     "precision": 0.569,
+     "recall": 0.495,
+     "ap50": 0.485,
+     "ap50_95": 0.285
+    },
+    "tray_son": {
+     "precision": 0.439,
+     "recall": 0.311,
+     "ap50": 0.286,
+     "ap50_95": 0.153
+    },
+    "vo_kinh": {
+     "precision": 0.789,
+     "recall": 0.745,
+     "ap50": 0.777,
+     "ap50_95": 0.56
+    }
+   },
+   "cpu_ms_mean": 114.1,
+   "cpu_images_timed": 50
+  },
+  "new_is_better": true
+ },
+ "eval_v2": {
+  "n": 125,
+  "model": "qwen2.5:7b-instruct",
+  "majority": {
+   "coverage_decision": 0.408,
+   "route": 0.592
+  },
+  "rules": {
+   "decision": 0.64,
+   "route": 0.504,
+   "fraud_recall": 0.0
+  },
+  "llm": {
+   "decision": 0.464,
+   "route": 0.648,
+   "fraud_recall": 0.2222
+  }
+ },
+ "figures": [
+  "figures/fig_dev_confusion.png",
+  "figures/fig_dev_fraud_scores.png",
+  "figures/fig_dev_latency.png",
+  "figures/fig_held_out_all_confusion.png",
+  "figures/fig_held_out_all_fraud_scores.png",
+  "figures/fig_held_out_all_latency.png",
+  "figures/fig_held_out_generated_confusion.png",
+  "figures/fig_held_out_generated_fraud_scores.png",
+  "figures/fig_held_out_generated_latency.png",
+  "figures/fig_held_out_hand_labelled_confusion.png",
+  "figures/fig_held_out_hand_labelled_fraud_scores.png",
+  "figures/fig_held_out_hand_labelled_latency.png"
+ ],
+ "known_limits": [
+  "Fraud ring (D44): the history is synthetic and written by the rules author, so the ring numbers (`reports/ring_metrics.json`) are dev numbers, not independent results (a second set of 42 claims, written and labelled by the team (Reda, Marwa) and not fully independent, found 2 of 3 rings (precision 57.1 %, recall 66.7 %, reports/ring_metrics_independent.json)). The match is exact after normalisation (case, spaces, dashes in phones, plates and accounts): a typo or another spelling of an address is not matched. The rule needs every pair of the cluster to share 2 identifier types, so a chain of claims or a ring whose pairs share only one type is missed. Two claims that share only an address and a phone are shown as household context (no score); the refinement that does this was tuned on our own dev history (before: 3 false positives on the household decoy, after: 0), so its 100 % precision is optimistic. A family that also shares a car (plate) or a bank account can still look like a ring, which is why the indicator goes to a human and is never a finding. The 4 dev and 56 held-out claims carry no identifiers, so the ring check was not measured on them. Pseudonyms (salted SHA-256) keep raw values off screens, logs and files, but a guessable value such as a phone number could be brute-forced by someone holding the salt: this is not anonymisation against a stolen database. A real deployment would need a legal basis for comparing identifiers across claims.",
+  "CLM-SYN-004 shares its repair estimate with CLM-SYN-001; its fraud label (`low`) disagrees with the contradictions present in its files (see D10).",
+  "A UTF-16 `.txt` estimate (Notepad \"Unicode\") is read as garbage and reported as `extraction_failed` (\"amount not found\") instead of `low_quality`. UTF-8 (with or without BOM) and latin-1 are supported.",
+  "In the sample-claim format (`data/sample-claim/claim.json`), the inline `policy.coverage` and `policy.deductible_eur` are ignored: the policy always comes from `policies.json`.",
+  "Degraded demo case: `data/sample-claim/claim.json` has no incident type and its policy `POL-SYN-001` is not in `policies.json`, so the system sends it to `human_review` (`invalid_input` / `extraction_failed`). This is the intended behaviour for an incomplete claim, and we show it in the demo as our degraded case; the 4 synthetic cases are the main demo.",
+  "Estimate amounts must be a positive number: `-500`, `0`, `1e3` or free text around the number are rejected as `extraction_failed` (no guessing). Dates are day-first (`18/11/2026`) or ISO; US dates and month names are refused.",
+  "Photos (D41): the SVG is a synthetic stand-in for a photo. The damage side (left, right, front, rear) comes from the TEXT of the SVG (title, description, captions), not from the drawing, so a mislabelled SVG gives a wrong side. Damage and severity come from the geometry (red shape area over vehicle area); the thresholds 0.03 and 0.20 are set on three sample drawings and are not calibrated. Only `.svg` files are analysed; `.jpg` and `.png` are ignored. Vision on real photos (the VehiDE detector) is future work and is not built.",
+  "Voice (D42): the default engine (`transcript`) reads the transcript text file and does not listen to the audio. With the real engine (`--asr whisper`, faster-whisper, int8) the mean word error rate on the 6 dev statements was 0.123 with \"base\" and is 0.009 with \"small\", the default since D46 (`reports/audio_wer.json`, `reports/whisper_compare.json`; the next sentence describes \"base\"; dev only, one synthetic voice, short English sentences), the year was misheard in 6 of 6 (2026 read as 2020), day and month were right in 6 of 6, one amount was wrong in 6 (1800 for 9800), the sides were right in 6 of 6. For that reason a conflict between the statement and the other evidences only sends a claim to human review, it never adds to the fraud score, and the year of a recognised date is not compared. Relative dates, numbers written in words and several different dates or amounts in one statement are not understood (no evidence, no guess). The Whisper model is downloaded on first use (needs internet once).",
+  "Landing story (D49): it needs WebGL and a served page (`python scripts/serve_web.py`); on a machine without WebGL the canvas stays empty (the text, the cards and the numbers still show). The 12 MB car model is a concept car, not a real photo of the claim; the sides are placed from the car's wheel positions, not from a damage map. GSAP is under its own free licence, not an open-source one.",
+  "Audit log (D50): it detects an edit, it does not prevent one; someone who can rewrite the whole file can rebuild a valid chain unless the head hash is published or signed.",
+  "Reviewer metrics (D53): they come from the few demo reviews on the exporting machine; review time is only known for reviews saved after D53, so it may read \"not recorded\".",
+  "Real photos (D60): the detector is experimental and misses about half of the damage (YOLOv8s, test mAP50 0.47 on 2,322 photos, dents found least often); it is off by default, its evidence has a confidence of at most 0.5 and no rule reads it, so real photos do not influence any decision. VehiDE photos carry personal data in an overlay (assessor e-mail, plate number), so none is shipped. The 3D car, the SVG photos and every number of the held-out baseline are unchanged.",
+  "OCR (D57): off by default and measured on 6 synthetic scans (3 estimates, clean and noisy) rendered from our own text, so it says little about real scans: no skew, stamps, handwriting or tables. OCR drops spaces (repaired only for words in the zone list; an unknown part name stays glued), confuses letters and digits (a refused amount in 1 of 6), and takes about 5 s per scan. A wrong digit that still looks like a number (1 read as 7) would not be refused; the 0.85 confidence cap and the amount-gap rule are the only safeguards.",
+  "CI (D51): GitHub Actions runs ruff and the whole suite on every push to `main` and every pull request to `main`; the same checks run locally with `make check`.",
+  "French (D48): the French letter is a translation of 5 clauses and a template; French voice statements are transcribed (word error rate 0.293 on 2 statements, one robotic voice) the extractor of dates, amounts and sides reads French too (D58), measured on 2 statements only (Whisper \"small\": date 1 right and 1 missing, amount 2 of 2, side 1 right and 1 missing; \"base\" heard 2400 for 4200). Spoken numbers written in words (\"dix-sept\") are not read, and French audio has no claim in the datasets, only the 2 dev statements.",
+  "Retrieval (D47): the dense hybrid and the policy-fact query were measured on 6 dev claims and not kept; the shipped query stays v2 with BM25, a side-check only."
+ ],
+ "audit": {
+  "entries": 6,
+  "head": "c29c31469e841db935cd114766077761ec510dec25d9dd963a622cf0dab87e47",
+  "verified": true,
+  "why": "",
+  "command": "python -m vericlaim.audit_log verify local/audit-log.jsonl"
+ },
+ "review_metrics": {
+  "reviews": 1,
+  "claims_reviewed": 1,
+  "approved": 1,
+  "overridden": 0,
+  "override_rate": 0.0,
+  "timed_reviews": 0,
+  "median_review_seconds": null,
+  "mean_review_seconds": null,
+  "by_route": {
+   "automatic": {
+    "reviews": 1,
+    "overrides": 0
+   }
   }
  }
 }
