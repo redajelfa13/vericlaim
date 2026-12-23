@@ -1,0 +1,107 @@
+{
+ "rings": {
+  "clique-0": [
+   "RV3-TEST-161",
+   "RV3-TEST-162",
+   "RV3-TEST-163",
+   "RV3-TEST-164"
+  ],
+  "clique-1": [
+   "RV3-TEST-165",
+   "RV3-TEST-166",
+   "RV3-TEST-167",
+   "RV3-TEST-168",
+   "RV3-TEST-169"
+  ],
+  "star-0": [
+   "RV3-TEST-170",
+   "RV3-TEST-171",
+   "RV3-TEST-172",
+   "RV3-TEST-173"
+  ],
+  "star-1": [
+   "RV3-TEST-174",
+   "RV3-TEST-175",
+   "RV3-TEST-176",
+   "RV3-TEST-177",
+   "RV3-TEST-178"
+  ],
+  "witness-0": [
+   "RV3-TEST-179",
+   "RV3-TEST-180",
+   "RV3-TEST-181",
+   "RV3-TEST-182"
+  ],
+  "witness-1": [
+   "RV3-TEST-183",
+   "RV3-TEST-184",
+   "RV3-TEST-185",
+   "RV3-TEST-186"
+  ]
+ },
+ "decoys": {
+  "household-0": [
+   "RV3-TEST-187",
+   "RV3-TEST-188",
+   "RV3-TEST-189"
+  ],
+  "household-1": [
+   "RV3-TEST-190",
+   "RV3-TEST-191",
+   "RV3-TEST-192"
+  ],
+  "family-car-0": [
+   "RV3-TEST-193",
+   "RV3-TEST-194",
+   "RV3-TEST-195"
+  ],
+  "family-car-1": [
+   "RV3-TEST-196",
+   "RV3-TEST-197",
+   "RV3-TEST-198"
+  ],
+  "rental-fleet": [
+   "RV3-TEST-199",
+   "RV3-TEST-200",
+   "RV3-TEST-201",
+   "RV3-TEST-202",
+   "RV3-TEST-203"
+  ],
+  "busy-garage": [
+   "RV3-TEST-001",
+   "RV3-TEST-008",
+   "RV3-TEST-015",
+   "RV3-TEST-040",
+   "RV3-TEST-082",
+   "RV3-TEST-109",
+   "RV3-TEST-118",
+   "RV3-TEST-123",
+   "RV3-TEST-134",
+   "RV3-TEST-149"
+  ],
+  "single-bank_account-0": [
+   "RV3-TEST-204",
+   "RV3-TEST-205"
+  ],
+  "single-plate-1": [
+   "RV3-TEST-206",
+   "RV3-TEST-207"
+  ],
+  "single-witness-2": [
+   "RV3-TEST-208",
+   "RV3-TEST-209"
+  ],
+  "single-bank_account-3": [
+   "RV3-TEST-210",
+   "RV3-TEST-211"
+  ],
+  "single-plate-4": [
+   "RV3-TEST-212",
+   "RV3-TEST-213"
+  ],
+  "single-witness-5": [
+   "RV3-TEST-214",
+   "RV3-TEST-215"
+  ]
+ }
+}
