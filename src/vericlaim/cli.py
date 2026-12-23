@@ -141,7 +141,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("--traces", type=Path, default=DEFAULT_TRACES, help="folder for the per-step trace files")
     parser.add_argument("--audit", type=Path, default=DEFAULT_LOG,
                         help="tamper-evident decision log (hash chain, D50); verify with: python -m vericlaim.audit_log verify")
-    parser.add_argument("--asr", choices=("transcript", "whisper"),
+    parser.add_argument("--asr", choices=("transcript", "whisper", "whisper-darija"),
                         help="speech engine for voice statements (default: VERICLAIM_ASR or transcript)")
     parser.add_argument("--ocr", action="store_true",
                         help="read scanned (image-only) PDF estimates with OCR; off by default (D57, needs rapidocr-onnxruntime)")

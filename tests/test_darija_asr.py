@@ -58,3 +58,32 @@ def test_dev_claims_get_the_same_decisions_scores_and_routes_by_default(folder, 
         assert (a.decision.decision, a.decision.route, a.decision.fraud_score) == \
             (b.decision.decision, b.decision.route, b.decision.fraud_score)
         assert a.decision == b.decision and a.store == b.store
+
+
+@pytest.mark.slow
+def test_the_real_darija_model_reads_a_synthetic_statement_and_runs_in_the_pipeline(monkeypatch):
+    """Runs only where the model and the generated audio exist (not in CI): ~/vericlaim-models, ~/vericlaim-data."""
+    pytest.importorskip("faster_whisper")
+    from vericlaim.evidence_store import invalid_citations
+    from vericlaim.wer import darija_error_counts
+    clip = Path.home() / "vericlaim-data" / "darija_v1_audio" / "S05.wav"
+    if whisper_asr.darija_model_dir() is None or not clip.exists():
+        pytest.skip("Darija model or synthetic audio not on this machine")
+    reference = next(c["text"] for c in json.loads((SET / "statements.json").read_text(encoding="utf-8")) if c["id"] == "S05")
+    counts = darija_error_counts(reference, whisper_asr.darija_transcriber(clip))
+    assert counts["char_edits"] / counts["chars"] < 0.5
+    monkeypatch.setenv("VERICLAIM_ASR", "whisper-darija")
+    for r in _run(ROOT / "data" / "dev-audio"):
+        assert invalid_citations(r.store, r.decision.citations) == []
+        engines = {e.attributes.get("engine") for e in r.store.evidences if e.evidence_id == "ev-audio-transcript"}
+        assert engines <= {"whisper-darija-int8"}
+
+
+def test_report_covers_every_split_in_full_and_the_kept_model_beats_stock_small_on_the_test_split():
+    results = json.loads((ROOT / "reports" / "darija_asr.json").read_text(encoding="utf-8"))["results"]
+    sizes = {"prism": 357, "probe": 109, "synthetic": 24}
+    for runs in results.values():
+        for split, r in runs.items():
+            assert r["clips"] == sizes[split] and r["wer_95ci"][0] <= r["wer"] <= r["wer_95ci"][1]
+    kept, stock = results["ychafiqui-small"]["prism"], results["stock-small"]["prism"]
+    assert kept["wer_95ci"][1] < stock["wer_95ci"][0]   # the intervals do not overlap

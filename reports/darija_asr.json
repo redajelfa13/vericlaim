@@ -1,0 +1,410 @@
+{
+  "metric": "corpus WER and CER after vericlaim.wer.darija_words normalisation; decoding: language ar, greedy",
+  "splits": {
+    "prism": "DarijaCS-Prism, test (357 clips, real speech, CC BY 4.0)",
+    "probe": "DarijaCS-Probe, development: used to choose the model (109 clips)",
+    "synthetic": "data/darija_v1, written for this project, text-to-speech audio"
+  },
+  "results": {
+    "cilyas-base": {
+      "prism": {
+        "clips": 357,
+        "wer": 1.4588,
+        "wer_95ci": [
+          1.3753,
+          1.5532
+        ],
+        "cer": 0.9691,
+        "real_time_factor": 0.0135,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 1.617,
+        "wer_95ci": [
+          1.3468,
+          1.9472
+        ],
+        "cer": 1.1837,
+        "real_time_factor": 0.0181,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 2.0881,
+        "wer_95ci": [
+          1.1921,
+          3.254
+        ],
+        "cer": 1.5588,
+        "real_time_factor": 0.0197,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      }
+    },
+    "ft-150": {
+      "prism": {
+        "clips": 357,
+        "wer": 0.5413,
+        "wer_95ci": [
+          0.5246,
+          0.5589
+        ],
+        "cer": 0.2935,
+        "real_time_factor": 0.0208,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 0.5636,
+        "wer_95ci": [
+          0.5299,
+          0.6001
+        ],
+        "cer": 0.3658,
+        "real_time_factor": 0.0262,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.6218,
+        "wer_95ci": [
+          0.525,
+          0.7273
+        ],
+        "cer": 0.1917,
+        "real_time_factor": 0.0296,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      }
+    },
+    "ft-300": {
+      "probe": {
+        "clips": 109,
+        "wer": 0.5848,
+        "wer_95ci": [
+          0.5269,
+          0.6766
+        ],
+        "cer": 0.4097,
+        "real_time_factor": 0.0249,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      }
+    },
+    "kandir-small": {
+      "prism": {
+        "clips": 357,
+        "wer": 0.885,
+        "wer_95ci": [
+          0.8416,
+          0.9347
+        ],
+        "cer": 0.6528,
+        "real_time_factor": 0.0201,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 0.8427,
+        "wer_95ci": [
+          0.7673,
+          0.9412
+        ],
+        "cer": 0.6201,
+        "real_time_factor": 0.0354,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.5959,
+        "wer_95ci": [
+          0.5236,
+          0.672
+        ],
+        "cer": 0.264,
+        "real_time_factor": 0.0221,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      }
+    },
+    "stock-base": {
+      "prism": {
+        "clips": 357,
+        "wer": 1.0012,
+        "wer_95ci": [
+          0.9585,
+          1.0514
+        ],
+        "cer": 0.5307,
+        "real_time_factor": 0.0107,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 1.2057,
+        "wer_95ci": [
+          1.0193,
+          1.4206
+        ],
+        "cer": 0.7832,
+        "real_time_factor": 0.0146,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.7202,
+        "wer_95ci": [
+          0.648,
+          0.8
+        ],
+        "cer": 0.2351,
+        "real_time_factor": 0.0138,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 405
+      }
+    },
+    "stock-medium": {
+      "prism": {
+        "clips": 357,
+        "wer": 0.7382,
+        "wer_95ci": [
+          0.7074,
+          0.7739
+        ],
+        "cer": 0.3885,
+        "real_time_factor": 0.0522,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 1781
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 0.851,
+        "wer_95ci": [
+          0.7599,
+          0.9743
+        ],
+        "cer": 0.5407,
+        "real_time_factor": 0.0683,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 1781
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.5699,
+        "wer_95ci": [
+          0.474,
+          0.6754
+        ],
+        "cer": 0.1781,
+        "real_time_factor": 0.0555,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 1781
+      }
+    },
+    "stock-small-cpu-int8": {
+      "probe": {
+        "clips": 109,
+        "wer": 0.9511,
+        "wer_95ci": [
+          0.849,
+          1.097
+        ],
+        "cer": 0.5787,
+        "real_time_factor": 0.2655,
+        "audio_minutes": 15.3,
+        "device": "cpu",
+        "compute": "int8",
+        "peak_gpu_mem_mib": 61
+      }
+    },
+    "stock-small": {
+      "prism": {
+        "clips": 357,
+        "wer": 0.8093,
+        "wer_95ci": [
+          0.7847,
+          0.8355
+        ],
+        "cer": 0.4036,
+        "real_time_factor": 0.0202,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 1.0795,
+        "wer_95ci": [
+          0.9242,
+          1.2635
+        ],
+        "cer": 0.6943,
+        "real_time_factor": 0.029,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.6218,
+        "wer_95ci": [
+          0.5248,
+          0.7112
+        ],
+        "cer": 0.1899,
+        "real_time_factor": 0.0228,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      }
+    },
+    "stock-tiny": {
+      "prism": {
+        "clips": 357,
+        "wer": 1.0142,
+        "wer_95ci": [
+          0.9805,
+          1.0531
+        ],
+        "cer": 0.5756,
+        "real_time_factor": 0.0075,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 309
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 1.2729,
+        "wer_95ci": [
+          1.0455,
+          1.5366
+        ],
+        "cer": 0.7902,
+        "real_time_factor": 0.0124,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 309
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.7824,
+        "wer_95ci": [
+          0.701,
+          0.8525
+        ],
+        "cer": 0.2848,
+        "real_time_factor": 0.0094,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 309
+      }
+    },
+    "ychafiqui-small-cpu-int8": {
+      "probe": {
+        "clips": 109,
+        "wer": 0.5798,
+        "wer_95ci": [
+          0.5432,
+          0.6184
+        ],
+        "cer": 0.3692,
+        "real_time_factor": 0.2468,
+        "audio_minutes": 15.3,
+        "device": "cpu",
+        "compute": "int8",
+        "peak_gpu_mem_mib": 61
+      }
+    },
+    "ychafiqui-small": {
+      "prism": {
+        "clips": 357,
+        "wer": 0.5444,
+        "wer_95ci": [
+          0.5275,
+          0.5619
+        ],
+        "cer": 0.2933,
+        "real_time_factor": 0.0185,
+        "audio_minutes": 89.7,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "probe": {
+        "clips": 109,
+        "wer": 0.5703,
+        "wer_95ci": [
+          0.5334,
+          0.6084
+        ],
+        "cer": 0.3671,
+        "real_time_factor": 0.0233,
+        "audio_minutes": 15.3,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      },
+      "synthetic": {
+        "clips": 24,
+        "wer": 0.6321,
+        "wer_95ci": [
+          0.5385,
+          0.7358
+        ],
+        "cer": 0.2116,
+        "real_time_factor": 0.0258,
+        "audio_minutes": 2.6,
+        "device": "cuda",
+        "compute": "float16",
+        "peak_gpu_mem_mib": 757
+      }
+    }
+  }
+}

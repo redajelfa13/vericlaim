@@ -74,3 +74,68 @@ Not used:
 - If the model is missing, the claim falls back to the default engine, and this is noted.
 - The default stays `transcript`. A test proves that the development claims get the same decisions, scores and
   routes with the flag unset.
+
+## Results (2026-12-23, `reports/darija_asr.json`)
+
+Corpus WER (95 % bootstrap interval over clips) and CER, all after the same normalisation. Decoding: language `ar`,
+greedy, fp16 on the RTX 4060. RTF is decoding time divided by audio time.
+
+| Model | Prism WER (test, 357 clips) | Prism CER | Probe WER (dev, 109) | Synthetic WER (24) | GPU RTF (Prism) |
+| --- | --- | --- | --- | --- | --- |
+| Stock tiny | 101.4 % [98.1–105.3] | 57.6 % | 127.3 % | 78.2 % | 0.008 |
+| Stock base | 100.1 % [95.9–105.1] | 53.1 % | 120.6 % | 72.0 % | 0.011 |
+| Stock small | 80.9 % [78.5–83.6] | 40.4 % | 107.9 % | 62.2 % | 0.020 |
+| Stock medium | 73.8 % [70.7–77.4] | 38.9 % | 85.1 % | 57.0 % | 0.052 |
+| `C-Ilyas/whisper-base-darija` | 145.9 % | 96.9 % | 161.7 % | 208.8 % | 0.014 |
+| `KandirResearch/Whisper-Small-Darija` | 88.5 % [84.2–93.5] | 65.3 % | 84.3 % | 59.6 % | 0.020 |
+| **`ychafiqui/whisper-small-darija` (kept)** | **54.4 % [52.8–56.2]** | **29.3 %** | 57.0 % | 63.2 % | 0.019 |
+| ychafiqui + my LoRA, 150 steps | 54.1 % [52.5–55.9] | 29.4 % | 56.4 % | 62.2 % | 0.021 |
+| ychafiqui + my LoRA, 300 steps | not run (worse on dev) | | 58.5 % | | |
+
+On the CPU in int8, the way the pipeline runs it, the kept model scores 58.0 % on Probe and runs at an RTF of 0.25,
+about 4 times faster than real time. Stock small on the CPU scores 95.1 %.
+
+### How the model was chosen
+
+The model was chosen on Probe, the development split. I wrote the decision down before scoring the fine-tune on
+Prism. The LoRA at 150 steps beat ychafiqui on Probe by 0.7 points over 109 clips, which is within noise. The public
+model can be rebuilt with one command, so it is the one kept. The fine-tune is reported but not shipped.
+
+### What the scores show
+
+- A WER above 100 % means extra words. Stock tiny and base loop and repeat. Base Darija is Algerian
+  (`C-Ilyas`, its card says so), so it does badly on Moroccan speech.
+- `KandirResearch/Whisper-Small-Darija` was trained on `DarijaTTS-clean`, which is text-to-speech audio. It does
+  better on my synthetic set than on real speech, so the synthetic set favours models trained on synthetic voices
+  and was not used to choose.
+- My synthetic set is read by an Arabic voice that adds vowel endings ("البارحي" for "البارح"), so every model's
+  WER on it is high. Its CER (18–26 %) is closer to the truth.
+- DarijaCS mixes in French and English words written in Latin script. With `language="ar"`, Whisper writes them in
+  Arabic script, and each one counts as an error. This costs every model the same.
+
+### Fine-tune
+
+- LoRA (r 32, q and v projections, 3.5 M trainable parameters) on top of `ychafiqui/whisper-small-darija`.
+- Data: the first training shard of `adiren7/darija_speech_to_text` (1,446 clips, Apache-2.0). No text overlaps
+  DarijaCS: there are 0 exact matches and 0 shared 8-word runs.
+- Settings: fp16, batch 4 × 4 accumulation, learning rate 1e-4, 300 steps in two chunks of 150, with a checkpoint
+  every 50 steps.
+- Peak use was 4.45 GB of VRAM allocated by PyTorch (6.4 GB in nvidia-smi), at 55–68 °C.
+- The training loss went from 0.40 to 0.34. Probe improved at 150 steps and got worse at 300.
+- The base model already starts at a low loss on this data, so more of the same data adds little. A real gain would
+  need recorded claim-style Darija.
+
+### GPU time
+
+- About 19 minutes of decoding, about 15 minutes of training, and a few minutes of merging and converting.
+
+### Not measured
+
+- Real claim calls, phone-quality audio, and other speakers' accents beyond DarijaCS.
+- Whether the rules extract the right facts from a Darija transcript. They read French and English only, so they
+  mostly don't.
+- Stock large-v3 and `anaszil/whisper-large-v3-turbo-darija`: too big for the CPU backend, and not tried within the
+  time box.
+- `ychafiqui/whisper-medium-darija`: 3 GB with slow downloads here, not tried.
+- `amineouaki/whisper-small-darija-combined` turned out to be a wav2vec2 CTC model despite its name, so it is not a
+  Whisper model and was dropped.

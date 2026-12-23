@@ -185,6 +185,23 @@ faster-whisper (the model is downloaded once, then it runs offline on the CPU). 
 the word error rate: `python scripts/generate_statements.py` then `python scripts/audio_wer.py`
 (needs the OS speech voice: `espeak-ng` on Linux, built in on Windows).
 
+**Moroccan Darija (optional, off by default).** `--asr whisper-darija` (or `VERICLAIM_ASR=whisper-darija`) runs
+`ychafiqui/whisper-small-darija` (Apache-2.0), converted for faster-whisper, from `VERICLAIM_DARIJA_MODEL` (default
+`~/vericlaim-models/ct2/darija`). The model is not in the repository; create it with
+`python scripts/convert_darija_model.py ychafiqui/whisper-small-darija darija` (needs `transformers`). Without the model the
+claim falls back to the transcript file, and decisions stay the same.
+
+The numbers below come from the real recorded speech of DarijaCS-Prism (357 clips, CC BY 4.0; see
+`docs/plans/whisper-darija.md` and `reports/darija_asr.json`):
+- the word error rate goes from 80.9 % with stock Whisper small to 54.4 % with this model;
+- stock Whisper medium scores 73.8 %;
+- on the CPU in int8, the model runs about 4 times faster than real time.
+
+What this does not cover:
+- the rules still read dates, amounts and sides in French and English words only, so a Darija transcript gives
+  mostly a transcript;
+- nothing has been measured on real claim calls.
+
 Scanned (image-only) PDF estimates are read by OCR only on request. To enable it: `pip install -r requirements-ocr.txt`, then `python -m vericlaim.cli --all --ocr` (or `VERICLAIM_OCR=1`). Without the install, `--ocr` reports the scan as `low_quality` (a person looks) and nothing else changes. It uses `rapidocr-onnxruntime` (pinned in `requirements-ocr.txt`), lowers the confidence of what it reads (at most 0.85) and refuses what it cannot read; see D57 and `reports/ocr_metrics.json`.
 
 ### Report PDF

@@ -19,6 +19,7 @@ import argparse
 import io
 import json
 import os
+import random
 import subprocess
 import sys
 import time
@@ -36,6 +37,7 @@ SYNTHETIC = ROOT / "data" / "darija_v1"
 SYNTHETIC_AUDIO = Path(os.environ.get("VERICLAIM_DARIJA_AUDIO", Path.home() / "vericlaim-data" / "darija_v1_audio"))
 REPORT = ROOT / "reports" / "darija_asr.json"
 MAX_TEMP_C = 85
+SEED = 20261223
 PARTS = {"prism": ("DarijaCS-Prism", "Filename"), "probe": ("DarijaCS-Probe", "id")}
 
 
@@ -99,7 +101,11 @@ def run(model: str, label: str, split: str, device: str, compute: str) -> int:
 def summary(path: Path) -> dict[str, Any]:
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     total = lambda k: sum(r[k] for r in rows)  # noqa: E731
+    rng = random.Random(SEED)  # 95 % interval of the corpus WER, resampling clips (1000 draws)
+    draws = sorted(sum(r["word_edits"] for r in pick) / max(sum(r["words"] for r in pick), 1)
+                   for pick in ([rng.choice(rows) for _ in rows] for _ in range(1000)))
     return {"clips": len(rows), "wer": round(total("word_edits") / max(total("words"), 1), 4),
+            "wer_95ci": [round(draws[25], 4), round(draws[974], 4)],
             "cer": round(total("char_edits") / max(total("chars"), 1), 4),
             "real_time_factor": round(total("decode_s") / max(total("audio_s"), 1e-9), 4),
             "audio_minutes": round(total("audio_s") / 60, 1), "device": rows[0]["device"], "compute": rows[0]["compute"],
