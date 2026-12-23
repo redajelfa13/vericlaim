@@ -1,0 +1,400 @@
+[
+ {
+  "id": "A01",
+  "field": "amount",
+  "text": "Montant total : 4 500 DH",
+  "expected": {
+   "amount": 4500,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A02",
+  "field": "amount",
+  "text": "Le devis s'élève à 12.300,50 MAD",
+  "expected": {
+   "amount": 12300.5,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A03",
+  "field": "amount",
+  "text": "j'ai payé 3500 dirhams au garage",
+  "expected": {
+   "amount": 3500,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A04",
+  "field": "amount",
+  "text": "deux mille cinq cents dirhams",
+  "expected": {
+   "amount": 2500,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A05",
+  "field": "amount",
+  "text": "environ 3 mille DH",
+  "expected": {
+   "amount": 3000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A06",
+  "field": "amount",
+  "text": "Total TTC: 1 850,00 €",
+  "expected": {
+   "amount": 1850,
+   "currency": "EUR"
+  }
+ },
+ {
+  "id": "A07",
+  "field": "amount",
+  "text": "the repair costs 2,400.75 euros",
+  "expected": {
+   "amount": 2400.75,
+   "currency": "EUR"
+  }
+ },
+ {
+  "id": "A08",
+  "field": "amount",
+  "text": "mille huit cent cinquante euros",
+  "expected": {
+   "amount": 1850,
+   "currency": "EUR"
+  }
+ },
+ {
+  "id": "A09",
+  "field": "amount",
+  "text": "le montant est de ١٢٥٠٠ درهم",
+  "expected": {
+   "amount": 12500,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A10",
+  "field": "amount",
+  "text": "المبلغ: ٣٬٢٠٠ درهم",
+  "expected": {
+   "amount": 3200,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A11",
+  "field": "amount",
+  "text": "3 آلاف درهم",
+  "expected": {
+   "amount": 3000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A12",
+  "field": "amount",
+  "text": "khlast 2000 dh f garage",
+  "expected": {
+   "amount": 2000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A13",
+  "field": "amount",
+  "text": "alfayn dirham",
+  "expected": {
+   "amount": 2000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A14",
+  "field": "amount",
+  "text": "le devis fait 1 200 000 DH",
+  "expected": {
+   "amount": 1200000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A15",
+  "field": "amount",
+  "text": "Montant: -500 DH",
+  "expected": null
+ },
+ {
+  "id": "A16",
+  "field": "amount",
+  "text": "aucun montant indiqué",
+  "expected": null
+ },
+ {
+  "id": "A17",
+  "field": "amount",
+  "text": "soixante-quinze mille dirhams",
+  "expected": {
+   "amount": 75000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A18",
+  "field": "amount",
+  "text": "1,5 million de dirhams",
+  "expected": {
+   "amount": 1500000,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "A19",
+  "field": "amount",
+  "text": "j'ai reçu un devis de 950",
+  "expected": {
+   "amount": 950,
+   "currency": null
+  }
+ },
+ {
+  "id": "A20",
+  "field": "amount",
+  "text": "ألف و خمسمائة درهم",
+  "expected": {
+   "amount": 1500,
+   "currency": "MAD"
+  }
+ },
+ {
+  "id": "D01",
+  "field": "date",
+  "text": "le 10 décembre",
+  "year": 2026,
+  "expected": "2026-12-10"
+ },
+ {
+  "id": "D02",
+  "field": "date",
+  "text": "Date du devis : 18-11-2026",
+  "year": null,
+  "expected": "2026-11-18"
+ },
+ {
+  "id": "D03",
+  "field": "date",
+  "text": "l'accident a eu lieu le 3 mars 2026",
+  "year": null,
+  "expected": "2026-03-03"
+ },
+ {
+  "id": "D04",
+  "field": "date",
+  "text": "on the 5th of June 2026",
+  "year": null,
+  "expected": "2026-06-05"
+ },
+ {
+  "id": "D05",
+  "field": "date",
+  "text": "f 10 dyal décembre",
+  "year": 2026,
+  "expected": "2026-12-10"
+ },
+ {
+  "id": "D06",
+  "field": "date",
+  "text": "١٨/١١/٢٠٢٦",
+  "year": null,
+  "expected": "2026-11-18"
+ },
+ {
+  "id": "D07",
+  "field": "date",
+  "text": "وقعت الحادثة يوم 12 نونبر 2026",
+  "year": null,
+  "expected": "2026-11-12"
+ },
+ {
+  "id": "D08",
+  "field": "date",
+  "text": "بتاريخ ٥ غشت ٢٠٢٦",
+  "year": null,
+  "expected": "2026-08-05"
+ },
+ {
+  "id": "D09",
+  "field": "date",
+  "text": "le 1er janvier 2026",
+  "year": null,
+  "expected": "2026-01-01"
+ },
+ {
+  "id": "D10",
+  "field": "date",
+  "text": "18.11.2026",
+  "year": null,
+  "expected": "2026-11-18"
+ },
+ {
+  "id": "D11",
+  "field": "date",
+  "text": "le 31 février 2026",
+  "year": null,
+  "expected": null
+ },
+ {
+  "id": "D12",
+  "field": "date",
+  "text": "mardi dernier",
+  "year": 2026,
+  "expected": null
+ },
+ {
+  "id": "D13",
+  "field": "date",
+  "text": "le 7 juillet",
+  "year": null,
+  "expected": null
+ },
+ {
+  "id": "D14",
+  "field": "date",
+  "text": "يوم 3 ماي 2026",
+  "year": null,
+  "expected": "2026-05-03"
+ },
+ {
+  "id": "D15",
+  "field": "date",
+  "text": "15 décembre 2026 à 14h",
+  "year": null,
+  "expected": "2026-12-15"
+ },
+ {
+  "id": "D16",
+  "field": "date",
+  "text": "2026-09-02",
+  "year": null,
+  "expected": "2026-09-02"
+ },
+ {
+  "id": "P01",
+  "field": "polarity",
+  "text": "pas de blessés",
+  "topic": "injuries",
+  "expected": false
+ },
+ {
+  "id": "P02",
+  "field": "polarity",
+  "text": "aucun dégât sur la portière",
+  "topic": "damage",
+  "expected": false
+ },
+ {
+  "id": "P03",
+  "field": "polarity",
+  "text": "deux blessés légers",
+  "topic": "injuries",
+  "expected": true
+ },
+ {
+  "id": "P04",
+  "field": "polarity",
+  "text": "No injuries, only scratches on the bumper",
+  "topic": "injuries",
+  "expected": false
+ },
+ {
+  "id": "P05",
+  "field": "polarity",
+  "text": "No injuries, only scratches on the bumper",
+  "topic": "damage",
+  "expected": true
+ },
+ {
+  "id": "P06",
+  "field": "polarity",
+  "text": "sans dommage apparent",
+  "topic": "damage",
+  "expected": false
+ },
+ {
+  "id": "P07",
+  "field": "polarity",
+  "text": "le conducteur a été blessé au bras",
+  "topic": "injuries",
+  "expected": true
+ },
+ {
+  "id": "P08",
+  "field": "polarity",
+  "text": "ma kayn ta blessé",
+  "topic": "injuries",
+  "expected": false
+ },
+ {
+  "id": "P09",
+  "field": "polarity",
+  "text": "لا توجد أضرار",
+  "topic": "damage",
+  "expected": false
+ },
+ {
+  "id": "P10",
+  "field": "polarity",
+  "text": "كاين ضرر فالباب",
+  "topic": "damage",
+  "expected": true
+ },
+ {
+  "id": "P11",
+  "field": "polarity",
+  "text": "Il n'y a eu aucun blessé mais la voiture a des dégâts importants",
+  "topic": "injuries",
+  "expected": false
+ },
+ {
+  "id": "P12",
+  "field": "polarity",
+  "text": "Il n'y a eu aucun blessé mais la voiture a des dégâts importants",
+  "topic": "damage",
+  "expected": true
+ },
+ {
+  "id": "P13",
+  "field": "polarity",
+  "text": "La voiture est garée devant la maison",
+  "topic": "injuries",
+  "expected": null
+ },
+ {
+  "id": "P14",
+  "field": "polarity",
+  "text": "personne n'a été blessé",
+  "topic": "injuries",
+  "expected": false
+ },
+ {
+  "id": "P15",
+  "field": "polarity",
+  "text": "the car was not damaged",
+  "topic": "damage",
+  "expected": false
+ },
+ {
+  "id": "P16",
+  "field": "polarity",
+  "text": "بدون جرحى",
+  "topic": "injuries",
+  "expected": false
+ }
+]
