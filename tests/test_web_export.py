@@ -37,6 +37,15 @@ def test_export_runs_and_writes_every_claim(exported):
         assert case["graph"]["chains"] and "letter" in case and "counterfactual" in case
 
 
+def test_every_claim_carries_the_second_opinion_shown_beside_the_decision(exported):
+    from vericlaim.second_opinion import summary
+    _, data = exported
+    ring = next(c for c in data["claims"] if c["claim_id"] == "CLM-DEMO-RING")
+    assert "ring graph: linked to CLM-HIS-0048" in ring["second_opinion_text"]
+    for case in data["claims"]:
+        assert case["second_opinion_text"] == summary(case["second_opinion"]) and "fraud model" in case["second_opinion_text"]
+
+
 def test_results_screen_data_is_copied_unchanged(exported):
     _, data = exported
     for name in ("metrics", "robustness", "ring_metrics", "ring_metrics_independent", "ocr_metrics", "scale", "vehide_metrics", "yolo_v2"):

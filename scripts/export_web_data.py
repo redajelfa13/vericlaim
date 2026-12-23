@@ -30,6 +30,7 @@ from typing import Any, Optional
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from vericlaim.second_opinion import summary as opinion_summary  # noqa: E402
 from vericlaim.cases import known_limits, load_cases, photo_files, source_roots, voice_statement  # noqa: E402
 from vericlaim.evidence_graph import build_graph  # noqa: E402
 from vericlaim.audit_log import GENESIS, make_entry, verify_entries  # noqa: E402
@@ -156,6 +157,9 @@ def claim_entry(case: dict[str, Any], roots: Optional[list[Path]] = None, out: P
         entry = fresh
     entry["result_file"] = f"results/{saved.name}" if entry is not fresh else None
     entry["counterfactual"] = case["counterfactual"]
+    # saved results older than the second opinion lack it: take the fresh one (it never changes the decision)
+    entry["second_opinion"] = fresh.get("second_opinion", {})
+    entry["second_opinion_text"] = opinion_summary(entry["second_opinion"])
     entry["graph"] = build_graph(entry, roots or source_roots())
     entry["network"] = network_entry(entry)
     entry["household"] = household_entry(entry)
