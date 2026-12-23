@@ -18,7 +18,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt -r requirements-dev.txt
+          pip install -r requirements.txt -r requirements-dev.txt -r requirements-api.txt
           python -m playwright install --with-deps chromium
       - name: Lint (ruff)
         run: python -m ruff check .
