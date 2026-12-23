@@ -51,6 +51,7 @@ def facts() -> list[tuple[str, list[str], list[Path]]]:
     tests, files = test_count()
     modules, extractors = module_count()
     cov = _json("coverage")
+    darija, darija_plan = _json("darija_asr")["results"], ROOT / "docs" / "plans" / "whisper-darija.md"
     readme, exec_sum = ROOT / "README.md", REPORT / "executive-summary.md"
     r = lambda n: REPORT / n   # noqa: E731
     ring_ind_claim = ring_ind["claim_level"]
@@ -58,6 +59,8 @@ def facts() -> list[tuple[str, list[str], list[Path]]]:
         ("tests collected", [f"{tests} tests"], [exec_sum, r("02-project-description.md"), r("05-models-algorithms-technologies.md"), r("06-modifications-to-the-starter-project.md"), r("07-test-cases-and-protocol.md")]),
         ("test files", [f"{files} test files", f"{files} files"], [r("06-modifications-to-the-starter-project.md"), r("07-test-cases-and-protocol.md")]),
         ("source modules", [f"{modules} modules + `extractors/` ({extractors} files)"], [r("06-modifications-to-the-starter-project.md")]),
+        ("Darija kept model WER", [f"{_pct(darija['ychafiqui-small']['prism']['wer'])} %"], [readme, darija_plan]),
+        ("Darija stock small WER", [f"{_pct(darija['stock-small']['prism']['wer'])} %"], [readme, darija_plan]),
         ("line coverage", [f"{cov['percent']}%", f"{cov['percent']} %"], [exec_sum, r("07-test-cases-and-protocol.md")]),
         ("held-out decision accuracy", [f"{_pct(held['decision_accuracy'], 0)}%", f"{_pct(held['decision_accuracy'])} %"], [readme, exec_sum, r("08-results-and-metrics.md"), r("11-decision-accuracy-and-human-review-rate.md")]),
         ("held-out decisions correct", [f"{held['n']} of {held['n']}", f"{held['n']}/{held['n']}"], [exec_sum, r("11-decision-accuracy-and-human-review-rate.md")]),

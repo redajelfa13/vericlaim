@@ -9,6 +9,7 @@ A pipeline that reads one car-insurance claim (form, repair estimate, photo, voi
 | --- | --- | --- |
 | Form, estimate, photo readers | Plain code (JSON, PDF/text parsing, SVG geometry) | Evidence: amounts, dates, damage side. Photo = synthetic drawing: damage measured from the shapes, side read from the drawing's caption. Real photos: optional experimental YOLO detector (mAP50 0.47 on test photos), off by default |
 | Voice | The transcript text file by default; optional faster-whisper "small", int8, CPU (`--asr whisper`; "small" is its default size since D46) | Evidence: date, side, amount of the statement. Voice note: read from its transcript file by default. Whisper speech-to-text is optional (tested on 2 synthetic French clips, WER 0.29) |
+| Voice, Moroccan Darija (optional) | `ychafiqui/whisper-small-darija` (Apache-2.0) converted for faster-whisper, int8, CPU (`--asr whisper-darija`); falls back to the transcript file when the model is missing | Transcript only (the rules do not read Darija). WER 54.4 % on DarijaCS-Prism real speech, against 80.9 % for stock small (`reports/darija_asr.json`) |
 | Clause retrieval | BM25 over 5 contract clauses | A measured side-check; the rules choose the cited clauses (D38, D47) |
 | Fraud indicators | Explainable signals: inconsistencies between sources, a fraud ring in the history graph | A score, never a verdict (D12, D44) |
 | Letter | Fixed template, English or French | Draft for a person to review |
