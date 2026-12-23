@@ -40,6 +40,10 @@ data/darija_v1/*.mp3
 data/darija_v1/*.flac
 data/darija_v1/*.m4a
 data/darija_v1/audio/
+# synthetic OCR scans: images stay local (regenerate: scripts/generate_ocr_invoices.py)
+data/ocr_v1/*.jpg
+data/ocr_v1/*.png
+data/ocr_v1/*.pdf
 *.onnx
 *.bin
 .vscode/
