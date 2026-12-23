@@ -23,7 +23,7 @@ instructions). The code was written to fit the contract, not the other way round
 
 | Area | Files | Content |
 | --- | --- | --- |
-| `src/vericlaim/` | 24 modules + `extractors/` (7 files) | the pipeline: data contract, validation, extractors (form, estimate, photo, voice), contract retrieval, consistency, fraud, fraud rings, evidence store, arbiter, counterfactual, letter, audit log, pipeline, CLI, portal and report code |
+| `src/vericlaim/` | 28 modules + `extractors/` (8 files) | the pipeline: data contract, validation, extractors (form, estimate, photo, voice), contract retrieval, consistency, fraud, fraud rings, a learned fraud score and a ring graph (second opinion only), text parsing (amounts, dates, negations), evidence store, arbiter, counterfactual, letter, audit log, pipeline, CLI, portal and report code |
 | `tests/` | 59 test files + `conftest.py` | 767 tests (all pass on the development machine; a few skip without a browser, the speech model or an optional install), including end-to-end tests on the four development claims, perturbation tests and headless tests of the Streamlit pages |
 | `app/` | `streamlit_app.py`, `pages/claim_file.py`, `pages/dashboard.py` | the review portal, the claim page and the evaluation dashboard |
 | `web/` | `index.html`, `js/`, `css/`, `data/`, vendored libraries | the web front-end (landing story, claims, rings, results, Attack lab) |
