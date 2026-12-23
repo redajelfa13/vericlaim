@@ -210,6 +210,12 @@ machine: `.gitignore` keeps every audio file in that folder out of git. To rebui
 
 Scanned (image-only) PDF estimates are read by OCR only on request. To enable it: `pip install -r requirements-ocr.txt`, then `python -m vericlaim.cli --all --ocr` (or `VERICLAIM_OCR=1`). Without the install, `--ocr` reports the scan as `low_quality` (a person looks) and nothing else changes. It uses `rapidocr-onnxruntime` (pinned in `requirements-ocr.txt`), lowers the confidence of what it reads (at most 0.85) and refuses what it cannot read; see D57 and `reports/ocr_metrics.json`.
 
+Two opt-in settings came from the OCR work (`docs/plans/ocr.md`, `reports/ocr_v1.json`). Both are off by default, and with them off every dev claim keeps its decision.
+- `VERICLAIM_ESTIMATE_LABELS=extended` reads more estimate labels: `Net à payer`, `Total TTC` with no colon, `Grand total incl. tax`, `Issued on`, `Le 18 novembre 2026`, `Area to repair - ...`, and Arabic labels.
+- `VERICLAIM_OCR_ENGINE=doctr` reads scans with docTR (`pip install python-doctr==1.2.0`, Apache-2.0). It falls back to RapidOCR when docTR is missing.
+
+On 60 synthetic invoices that I rendered and damaged like scans (not real scans), docTR with the extended labels read 90 % of the held-out totals and 100 % of the dates. RapidOCR as it is today read 17 % of totals and 23 % of dates. With the extended labels, val_v2 route accuracy goes from 50.4 % to 74.4 %. That figure is not independent: I knew val_v2's labels when I chose them.
+
 ### Report PDF
 
 The submitted PDF, `reports/VeriClaim_report.pdf`, is committed in this repository. It is built with LaTeX from `docs/report/*.md`, in section order:
