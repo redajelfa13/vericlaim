@@ -42,7 +42,8 @@ export async function renderClaim(root, c) {
     h("h2", { class: "verdict" }, verdict(c, sources)),
     h("p", { class: "disagree" }, sources.map((x) => h("span", { class: "src", "data-kind": x.key, "data-unstated": String(!hasSide(x.sides)) }, h("i"), `${x.title}: `, h("b", {}, x.short)))),
     h("ul", { class: "why" }, bullets(d).map((b) => h("li", {}, h("span", {}, b.text), h("span", { class: "ids" }, b.ids.map(chip))))),
-    h("dl", { class: "facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))));
+    h("dl", { class: "facts" }, facts.map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", {}, v)))),
+    c.second_opinion_text ? h("p", { class: "muted second-opinion" }, `Second opinion, not used in the decision: ${c.second_opinion_text}.`) : null);
 
   const stage = h("div", { class: "stage-canvas" });
   const tourBtn = h("button", { type: "button", class: "btn", onclick: () => car && car.tour((id) => chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)))) }, "Compare sources");
