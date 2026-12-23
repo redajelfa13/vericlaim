@@ -46,3 +46,29 @@ example, a form saying "aucun dégât" with an estimate) is left for later: this
 
 Unit tests for each function (including what must give nothing: a negative amount, an impossible date, a sentence
 with no amount), a test that the committed report matches a fresh run, and the existing 705 tests stay green.
+
+## Results (2026-12-23)
+
+On the 52 hand-written examples (`reports/parsing.json`):
+
+| | Amounts | Dates | Negations | All |
+| --- | --- | --- | --- | --- |
+| Before (existing code) | 4 / 20 | 11 / 16 | 6 / 16 | 21 / 52 (40.4 %) |
+| After (`textparse`) | 20 / 20 | 16 / 16 | 16 / 16 | 52 / 52 (100 %) |
+
+- The 52/52 is not a blind score. The first run gave 51/52; the miss ("ألف و خمسمائة درهم" read as 1,000) was a
+  normalisation bug, fixed after seeing it. The same author also wrote the examples and the parser.
+- A fairer check: 32 further sentences written for the unit tests (`tests/test_textparse.py`), not in the set, all
+  passed on their first run.
+- Before, amounts failed on every dirham amount, number word and Arabic-Indic digit; dates failed on `18-11-2026`,
+  Arabic months and Arabic-Indic digits; negations were always read as "mentioned".
+
+What reached the pipeline:
+
+- The estimate reader now reads dates through `parse_day` (`18-11-2026`, `18 novembre 2026`, `November 18, 2026`).
+- Amounts in the pipeline are unchanged. An existing test requires the estimate reader to refuse Arabic-Indic digits,
+  and dirham amounts must not be compared as euros, so `parse_money` is not wired in yet.
+- `polarity` is not wired into the consistency checks yet.
+- The voice reader (`parse_spoken_*`) is unchanged.
+- Not measured: the effect on the 125-claim validation set. The new estimate layouts there fail mostly on labels
+  ("Net à payer", lines without a colon), which this branch does not change.
