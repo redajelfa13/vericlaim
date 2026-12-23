@@ -173,3 +173,18 @@ def test_ambiguous_or_impossible_dates_give_no_date_evidence(text, tmp_path):
 def test_the_same_day_said_twice_is_one_date(tmp_path):
     text = "Le 17 novembre 2026 je me garais. Donc le 17/11 c'est la date."
     assert _by_id(extract_audio(make_wav(tmp_path / "statement.wav"), stub(text))[0])["ev-audio-date"].attributes["statement_date"] == "2026-11-17"
+
+
+@pytest.mark.parametrize("text, amount", [("j'ai payé 4500 DH au garage", 4500), ("khlast 2000 dh f garage", 2000),
+                                          ("le devis fait ١٢٥٠٠ درهم", 12500)])
+def test_a_dirham_amount_is_flagged_as_another_currency_not_ignored(tmp_path, text, amount):
+    evidences, errors = extract_audio(make_wav(tmp_path / "s.wav"), transcriber=stub(text))
+    flag = _by_id(evidences)["ev-audio-amount-other-currency"]
+    assert "different currency, cannot compare" in flag.claim
+    assert flag.attributes == {"amount": amount, "currency": "MAD"}
+    assert "ev-audio-amount" not in _by_id(evidences) and errors == []   # never read as euros, not an error
+
+
+def test_a_euro_amount_is_not_flagged(tmp_path):
+    evidences, _ = extract_audio(make_wav(tmp_path / "s.wav"), transcriber=stub("the repair cost 1850 euros"))
+    assert "ev-audio-amount-other-currency" not in _by_id(evidences) and "ev-audio-amount" in _by_id(evidences)

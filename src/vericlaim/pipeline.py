@@ -28,6 +28,8 @@ from vericlaim.extractors.photo_real import extract_real_photo, real_photo_enabl
 from vericlaim.extractors.vision import extract_photo
 from vericlaim.fraud import score_fraud
 from vericlaim.models import Consistency, Decision, ErrorRecord, ErrorState, EvidenceStore, Fraud, Policy
+from vericlaim.second_opinion import second_opinion
+from vericlaim.second_opinion import summary as opinion_summary
 from vericlaim.validation import ValidationResult, validate_claim
 
 DEFAULT_HISTORY = network.DEFAULT_HISTORY
@@ -51,6 +53,7 @@ class PipelineResult:
     counterfactual: Optional[dict[str, Any]] = None  # filled by the CLI with --explain (D18)
     rule: int = 0  # the arbiter rule that fired (a key of arbiter.RULES), used by the evidence graph (D19)
     trace: list[dict[str, Any]] = field(default_factory=list)  # one entry per step (D30)
+    second_opinion: dict[str, Any] = field(default_factory=dict)  # shown beside the decision, never used by it
 
     def to_json_dict(self) -> dict[str, Any]:
         """JSON-ready result: decision, EvidenceStore, timings and the clause-retrieval check (D37)."""
@@ -65,6 +68,7 @@ class PipelineResult:
             "rag": self.rag,
             "rag_agrees_with_rules": self.rag.get("agrees"),
             "rag_v2_agrees_with_rules": self.rag.get("v2", {}).get("agrees"),
+            "second_opinion": self.second_opinion,
         }
         if self.counterfactual is not None:
             out["counterfactual"] = self.counterfactual
@@ -250,6 +254,8 @@ def process_claim(raw: Any, policies: list[Policy], base_dir: Path, contract_pat
     claim_text = f"{claim.incident.type or ''} {claim.incident.description}".strip() if claim else ""
     rag = run.run("rag_check", lambda: _rag_check(ClauseRetriever(clauses), claim_text, store, decision), {})
     run.note("rag_check", [], f"v1 agrees: {rag.get('agrees')}; v2 agrees: {rag.get('v2', {}).get('agrees')}")
+    opinion = run.run("second_opinion", lambda: second_opinion(claim, store, history_dir), {})  # after the decision
+    run.note("second_opinion", [], opinion_summary(opinion))
     run.timings["total"] = round((time.perf_counter() - started) * 1000, 3)
     return PipelineResult(claim_id=validation.claim_id, store=store, decision=decision, timings_ms=run.timings, rag=rag,
-                          rule=rule, trace=run.trace)
+                          rule=rule, trace=run.trace, second_opinion=opinion)

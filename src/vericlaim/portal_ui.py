@@ -22,6 +22,7 @@ from vericlaim.models import Decision, DecisionLabel, EvidenceStore, Route
 from vericlaim.network import ring_dot
 from vericlaim.pipeline import DISCLAIMER
 from vericlaim.review_store import DB_ENV, DEFAULT_DB, latest_reviews, reviews_for, save_review
+from vericlaim.second_opinion import summary as opinion_summary
 
 SELECTED = "selected_claim"
 
@@ -181,6 +182,8 @@ def render_claim_file() -> None:
         st.caption("Fraud indicators (not proof of fraud)")
         for signal in d["fraud_signals"]:
             st.text(f"- {signal}")
+    if case.get("second_opinion"):
+        st.caption(f"Second opinion, not used in the decision: {opinion_summary(case['second_opinion'])}")
 
     ring = next((e for e in case["evidence_store"]["evidences"] if e["evidence_id"] == "ev-network-ring"), None)
     if ring:

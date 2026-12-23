@@ -34,6 +34,12 @@ def test_count() -> tuple[int, int]:
     return total, len(list((ROOT / "tests").glob("test_*.py")))
 
 
+def module_count() -> tuple[int, int]:
+    """`(modules of src/vericlaim/ without __init__.py, .py files of src/vericlaim/extractors/)`."""
+    pkg = ROOT / "src" / "vericlaim"
+    return len([p for p in pkg.glob("*.py") if p.name != "__init__.py"]), len(list((pkg / "extractors").glob("*.py")))
+
+
 def facts() -> list[tuple[str, list[str], list[Path]]]:
     """`(name, accepted spellings, documents that must contain one of them)`."""
     metrics = _json("metrics")["groups"]
@@ -43,6 +49,7 @@ def facts() -> list[tuple[str, list[str], list[Path]]]:
     whisper = {r["model"]: r for r in _json("whisper_compare")["results"]}
     robust = _json("robustness")
     tests, files = test_count()
+    modules, extractors = module_count()
     cov = _json("coverage")
     readme, exec_sum = ROOT / "README.md", REPORT / "executive-summary.md"
     r = lambda n: REPORT / n   # noqa: E731
@@ -50,6 +57,7 @@ def facts() -> list[tuple[str, list[str], list[Path]]]:
     return [
         ("tests collected", [f"{tests} tests"], [exec_sum, r("02-project-description.md"), r("05-models-algorithms-technologies.md"), r("06-modifications-to-the-starter-project.md"), r("07-test-cases-and-protocol.md")]),
         ("test files", [f"{files} test files", f"{files} files"], [r("06-modifications-to-the-starter-project.md"), r("07-test-cases-and-protocol.md")]),
+        ("source modules", [f"{modules} modules + `extractors/` ({extractors} files)"], [r("06-modifications-to-the-starter-project.md")]),
         ("line coverage", [f"{cov['percent']}%", f"{cov['percent']} %"], [exec_sum, r("07-test-cases-and-protocol.md")]),
         ("held-out decision accuracy", [f"{_pct(held['decision_accuracy'], 0)}%", f"{_pct(held['decision_accuracy'])} %"], [readme, exec_sum, r("08-results-and-metrics.md"), r("11-decision-accuracy-and-human-review-rate.md")]),
         ("held-out decisions correct", [f"{held['n']} of {held['n']}", f"{held['n']}/{held['n']}"], [exec_sum, r("11-decision-accuracy-and-human-review-rate.md")]),
