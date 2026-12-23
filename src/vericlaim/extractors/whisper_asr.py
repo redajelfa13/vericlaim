@@ -31,3 +31,33 @@ def whisper_transcriber(path: Path) -> str:
 
 
 whisper_transcriber.engine = f"whisper-{MODEL_SIZE}-{COMPUTE_TYPE}"  # type: ignore[attr-defined]
+
+
+# ---------------------------------------------------------------- optional Darija model (docs/plans/whisper-darija.md)
+DARIJA_ENV = "VERICLAIM_DARIJA_MODEL"
+DEFAULT_DARIJA_MODEL = Path.home() / "vericlaim-models" / "ct2" / "darija"
+
+
+def darija_model_dir() -> Path | None:
+    """The CTranslate2 folder of the Darija model (`$VERICLAIM_DARIJA_MODEL`), or None when it is not there."""
+    folder = Path(os.environ.get(DARIJA_ENV, DEFAULT_DARIJA_MODEL)).expanduser()
+    return folder if (folder / "model.bin").is_file() else None
+
+
+@lru_cache(maxsize=1)
+def _darija_model(folder: str):
+    from faster_whisper import WhisperModel
+    return WhisperModel(folder, device="cpu", compute_type=COMPUTE_TYPE)
+
+
+def darija_transcriber(path: Path) -> str:
+    """The text the Darija model hears (language "ar", same greedy decoding as the stock engine)."""
+    folder = darija_model_dir()
+    if folder is None:
+        raise FileNotFoundError(f"no Darija model in ${DARIJA_ENV}")
+    segments, _info = _darija_model(str(folder)).transcribe(str(path), language="ar", beam_size=1, temperature=0.0,
+                                                           condition_on_previous_text=False)
+    return " ".join(segment.text.strip() for segment in segments).strip()
+
+
+darija_transcriber.engine = f"whisper-darija-{COMPUTE_TYPE}"  # type: ignore[attr-defined]

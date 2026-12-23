@@ -15,7 +15,8 @@ relative dates ("last Tuesday") and numbers written in words are not parsed (kno
 Spoken instructions are plain text: they can only produce these facts, never a decision (D23).
 
 Engines (`VERICLAIM_ASR`): `transcript` reads `<audio stem>.txt` next to the audio file; `whisper` runs
-faster-whisper (stage B). The confidence of every audio evidence is a documented heuristic (0.8), not measured.
+faster-whisper (stage B); `whisper-darija` runs an optional Darija model from `VERICLAIM_DARIJA_MODEL`
+(docs/plans/whisper-darija.md) and falls back to `transcript` when it is missing. The confidence of every audio evidence is a documented heuristic (0.8), not measured.
 
 Errors (recorded, never fatal): extraction_failed (file or transcript not found, engine crashed),
 low_quality (empty or unreadable audio, nothing recognised).
@@ -23,6 +24,7 @@ low_quality (empty or unreadable audio, nothing recognised).
 from __future__ import annotations
 
 import datetime as dt
+import logging
 import os
 import re
 import wave
@@ -122,6 +124,12 @@ def default_transcriber() -> Transcriber:
     if name == "whisper":
         from vericlaim.extractors.whisper_asr import whisper_transcriber  # stage B
         return whisper_transcriber
+    if name == "whisper-darija":  # optional: a Darija model outside the repository; missing -> the default engine
+        from vericlaim.extractors.whisper_asr import darija_model_dir, darija_transcriber
+        if darija_model_dir() is not None:
+            return darija_transcriber
+        logging.getLogger(__name__).warning("VERICLAIM_ASR=whisper-darija but no model in $VERICLAIM_DARIJA_MODEL: "
+                                            "using the transcript engine")
     return transcript_file_transcriber
 
 
