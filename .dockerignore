@@ -1,0 +1,13 @@
+# Only what the API image needs is copied (see Dockerfile); this keeps the build context small and secrets out.
+*
+!src/
+!data/synthetic-dataset/
+!data/history/claims.json
+!reports/fraud_model_weights.json
+!contracts/
+!requirements-api.txt
+!requirements-vision.txt
+!requirements-ocr.txt
+**/__pycache__
+**/*.pt
+**/.env
