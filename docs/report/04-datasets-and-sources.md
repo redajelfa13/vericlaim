@@ -26,7 +26,7 @@ this section).
   `Montant total TTC`), three SVG vehicle drawings (front, left side, rear) and an expected EvidenceStore. The
   claim is incomplete on purpose (no incident type, a policy id not in `policies.json`).
 
-- `data/vehide/` (git-ignored, not in the repository): the public VehiDE dataset (Kaggle, 13,945 photos, Apache-2.0 as stated on its page; source cited here), used only for the optional photo experiment of D60: a sample of 400 photos (train 300, val 50 from the official train annotations, test 50 from the official validation annotations). Its photos carry a burned-in overlay with an assessor e-mail address and a plate number, so no photo is committed or shown.
+- `data/vehide/` (git-ignored, not in the repository): the public VehiDE dataset (Kaggle, 13,945 photos; source cited here; licence: see below), used only for the optional photo experiment of D60: a sample of 400 photos (train 300, val 50 from the official train annotations, test 50 from the official validation annotations). Its photos carry a burned-in overlay with an assessor e-mail address and a plate number, so no photo is committed or shown.
 
 ## Data we created
 
@@ -64,9 +64,13 @@ SHA-256 hashes before the pipeline was ever run on it (section 7).
 
 ## VehiDE: one optional experiment only
 
-VehiDE (Kaggle, about 13,945 photos of damaged vehicles with annotated regions, licence Apache 2.0 according to
-the dataset page, see `data/vehide/README.md`) is the vehicle-damage dataset recommended by the challenge. We used a
+VehiDE (Kaggle, about 13,945 photos of damaged vehicles with annotated regions, see `data/vehide/README.md`) is the vehicle-damage dataset recommended by the challenge. We used a
 sample of 400 photos to train and test an experimental detector (D60, results in section 8). It is **off by default, no
 decision rule reads its output, and no result on claims depends on it**. The photo step of the pipeline reads the
 synthetic SVG drawings of the claim files (D41): the damage side comes from the drawing's text and the damage size from
 its geometry. No image dataset is committed in the repository.
+
+Licence: the starter kit and the Kaggle page listed Apache 2.0 when we downloaded the data. On 2026-12-23 the page
+(version 2.0) says CC BY-NC 4.0 for the annotations, use for non-commercial research and teaching only, and no
+redistribution of the images or annotations. The source photos belong to third parties. The detector trained on it
+(`best.pt`) is also bound by Ultralytics' AGPL-3.0, so it is kept local and not released.

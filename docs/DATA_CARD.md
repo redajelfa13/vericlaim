@@ -10,7 +10,7 @@
 | Claim history | `data/history/` | 200 past claims, 3 planted rings and several kinds of decoys (couples, households, garages) | `scripts/generate_history.py` (pseudonymised identifiers) | Fraud-ring check (D44); dev numbers only |
 | Ring demo | `data/demo-ring/` | 1 claim linked to 3 past claims | Written by us | The story of the demo |
 | Voice dev set | `data/dev-audio/` | 6 statements (English) | `scripts/generate_statements.py`, OS text-to-speech voice | Whisper word error rate |
-| VehiDE sample (optional, git-ignored) | `data/vehide/` | 400 photos (train 300, val 50, test 50) | public dataset, Apache-2.0 (Kaggle page), `scripts/vehide_prepare.py` | detector mAP50 on the test split; photos hold an e-mail and plate overlay, never committed |
+| VehiDE sample (optional, git-ignored) | `data/vehide/` | 400 photos (train 300, val 50, test 50) | public dataset, CC BY-NC 4.0 (Kaggle page, checked 2026-12-23; earlier listed as Apache-2.0), `scripts/vehide_prepare.py` | detector mAP50 on the test split; photos hold an e-mail and plate overlay, never committed |
 | Voice dev set, French | `data/dev-audio-fr/` | 2 statements | `scripts/generate_statements_fr.py`, espeak French voice | French word error rate |
 | Photos | inside each claim folder | SVG drawings | Written by us | Damage side and severity from geometry |
 
