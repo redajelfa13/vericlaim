@@ -1,0 +1,836 @@
+{
+ "set": "data/ocr_v1: 60 synthetic invoices, rendered and damaged like scans (not real scans)",
+ "splits": {
+  "dev": "30 invoices, used for every choice",
+  "heldout": "30 invoices, scored once at the end"
+ },
+ "fields": "total and date read by the pipeline's estimate reader; plate and shop found in the OCR text",
+ "results": {
+  "pipeline-default (OCR off)": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.0,
+     "shop_accuracy": 0.0,
+     "fields_right": 0.0,
+     "cer": 1.0
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.0,
+     "shop_accuracy": 0.0,
+     "fields_right": 0.0,
+     "cer": 1.0
+    }
+   },
+   "heldout": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.0,
+     "shop_accuracy": 0.0,
+     "fields_right": 0.0,
+     "cer": 1.0
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.0,
+     "shop_accuracy": 0.0,
+     "fields_right": 0.0,
+     "cer": 1.0
+    }
+   }
+  },
+  "rapidocr | prep none | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.2549,
+     "seconds_per_page": 2.278
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.733,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.742,
+     "cer": 0.2549,
+     "seconds_per_page": 2.278
+    }
+   },
+   "heldout": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.167,
+     "date_accuracy": 0.2,
+     "plate_accuracy": 0.8,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.5,
+     "cer": 0.1838,
+     "seconds_per_page": 1.801
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.767,
+     "date_accuracy": 0.733,
+     "plate_accuracy": 0.8,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.783,
+     "cer": 0.1838,
+     "seconds_per_page": 1.801
+    }
+   }
+  },
+  "rapidocr | prep none | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.2507,
+     "seconds_per_page": 2.278
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.733,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.742,
+     "cer": 0.2507,
+     "seconds_per_page": 2.278
+    }
+   },
+   "heldout": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.167,
+     "date_accuracy": 0.2,
+     "plate_accuracy": 0.8,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.5,
+     "cer": 0.1802,
+     "seconds_per_page": 1.801
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.767,
+     "date_accuracy": 0.733,
+     "plate_accuracy": 0.8,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.783,
+     "cer": 0.1802,
+     "seconds_per_page": 1.801
+    }
+   }
+  },
+  "doctr | prep none | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.067,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.1906,
+     "seconds_per_page": 0.12
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.8,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.767,
+     "cer": 0.1906,
+     "seconds_per_page": 0.12
+    }
+   },
+   "heldout": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.167,
+     "date_accuracy": 0.233,
+     "plate_accuracy": 0.833,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.517,
+     "cer": 0.1469,
+     "seconds_per_page": 0.114
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.9,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.833,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.892,
+     "cer": 0.1469,
+     "seconds_per_page": 0.114
+    }
+   }
+  },
+  "doctr | prep none | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1765,
+     "seconds_per_page": 0.12
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.8,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.767,
+     "cer": 0.1765,
+     "seconds_per_page": 0.12
+    }
+   },
+   "heldout": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.167,
+     "date_accuracy": 0.233,
+     "plate_accuracy": 0.833,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.517,
+     "cer": 0.1165,
+     "seconds_per_page": 0.114
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.9,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.833,
+     "shop_accuracy": 0.833,
+     "fields_right": 0.892,
+     "cer": 0.1165,
+     "seconds_per_page": 0.114
+    }
+   }
+  },
+  "easyocr-ar | prep none | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.867,
+     "shop_accuracy": 0.9,
+     "fields_right": 0.442,
+     "cer": 0.2984,
+     "seconds_per_page": 0.852
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.3,
+     "date_accuracy": 0.2,
+     "plate_accuracy": 0.867,
+     "shop_accuracy": 0.9,
+     "fields_right": 0.567,
+     "cer": 0.2984,
+     "seconds_per_page": 0.852
+    }
+   }
+  },
+  "easyocr-ar | prep none | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.867,
+     "shop_accuracy": 0.9,
+     "fields_right": 0.442,
+     "cer": 0.2479,
+     "seconds_per_page": 0.852
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.5,
+     "date_accuracy": 0.633,
+     "plate_accuracy": 0.867,
+     "shop_accuracy": 0.9,
+     "fields_right": 0.725,
+     "cer": 0.2479,
+     "seconds_per_page": 0.852
+    }
+   }
+  },
+  "easyocr-fr | prep none | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.317,
+     "cer": 0.2646,
+     "seconds_per_page": 0.369
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.333,
+     "date_accuracy": 0.267,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.467,
+     "cer": 0.2646,
+     "seconds_per_page": 0.369
+    }
+   }
+  },
+  "easyocr-fr | prep none | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.0,
+     "date_accuracy": 0.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.317,
+     "cer": 0.1992,
+     "seconds_per_page": 0.369
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.6,
+     "date_accuracy": 0.833,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.675,
+     "cer": 0.1992,
+     "seconds_per_page": 0.369
+    }
+   }
+  },
+  "doctr | prep all | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.1931,
+     "seconds_per_page": 0.269
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.8,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.767,
+     "cer": 0.1931,
+     "seconds_per_page": 0.269
+    }
+   }
+  },
+  "doctr | prep all | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.1691,
+     "seconds_per_page": 0.269
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.8,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.767,
+     "cer": 0.1691,
+     "seconds_per_page": 0.269
+    }
+   }
+  },
+  "doctr | prep binarise | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.367,
+     "cer": 0.1964,
+     "seconds_per_page": 0.109
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.783,
+     "cer": 0.1964,
+     "seconds_per_page": 0.109
+    }
+   }
+  },
+  "doctr | prep binarise | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.367,
+     "cer": 0.1748,
+     "seconds_per_page": 0.109
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.783,
+     "cer": 0.1748,
+     "seconds_per_page": 0.109
+    }
+   }
+  },
+  "doctr | prep contrast | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.202,
+     "seconds_per_page": 0.497
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.7,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.742,
+     "cer": 0.202,
+     "seconds_per_page": 0.497
+    }
+   }
+  },
+  "doctr | prep contrast | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1832,
+     "seconds_per_page": 0.497
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.7,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.742,
+     "cer": 0.1832,
+     "seconds_per_page": 0.497
+    }
+   }
+  },
+  "doctr | prep denoise | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.367,
+     "cer": 0.1814,
+     "seconds_per_page": 0.254
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.792,
+     "cer": 0.1814,
+     "seconds_per_page": 0.254
+    }
+   }
+  },
+  "doctr | prep denoise | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.367,
+     "cer": 0.1681,
+     "seconds_per_page": 0.254
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 1.0,
+     "plate_accuracy": 0.667,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.792,
+     "cer": 0.1681,
+     "seconds_per_page": 0.254
+    }
+   }
+  },
+  "doctr | prep deskew | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1968,
+     "seconds_per_page": 0.122
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.867,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.775,
+     "cer": 0.1968,
+     "seconds_per_page": 0.122
+    }
+   }
+  },
+  "doctr | prep deskew | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1724,
+     "seconds_per_page": 0.122
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.867,
+     "date_accuracy": 0.967,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.775,
+     "cer": 0.1724,
+     "seconds_per_page": 0.122
+    }
+   }
+  },
+  "rapidocr | prep all | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1867,
+     "seconds_per_page": 2.955
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.5,
+     "date_accuracy": 0.7,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.625,
+     "cer": 0.1867,
+     "seconds_per_page": 2.955
+    }
+   }
+  },
+  "rapidocr | prep all | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.1826,
+     "seconds_per_page": 2.955
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.5,
+     "date_accuracy": 0.7,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.625,
+     "cer": 0.1826,
+     "seconds_per_page": 2.955
+    }
+   }
+  },
+  "rapidocr | prep binarise | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.533,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.317,
+     "cer": 0.2263,
+     "seconds_per_page": 2.776
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.5,
+     "date_accuracy": 0.767,
+     "plate_accuracy": 0.533,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.608,
+     "cer": 0.2263,
+     "seconds_per_page": 2.776
+    }
+   }
+  },
+  "rapidocr | prep binarise | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.533,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.317,
+     "cer": 0.2193,
+     "seconds_per_page": 2.776
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.5,
+     "date_accuracy": 0.767,
+     "plate_accuracy": 0.533,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.608,
+     "cer": 0.2193,
+     "seconds_per_page": 2.776
+    }
+   }
+  },
+  "rapidocr | prep contrast | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.033,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.325,
+     "cer": 0.2724,
+     "seconds_per_page": 2.517
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.533,
+     "date_accuracy": 0.867,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.658,
+     "cer": 0.2724,
+     "seconds_per_page": 2.517
+    }
+   }
+  },
+  "rapidocr | prep contrast | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.033,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.325,
+     "cer": 0.2649,
+     "seconds_per_page": 2.517
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.533,
+     "date_accuracy": 0.867,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.633,
+     "fields_right": 0.658,
+     "cer": 0.2649,
+     "seconds_per_page": 2.517
+    }
+   }
+  },
+  "rapidocr | prep denoise | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.067,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.2449,
+     "seconds_per_page": 2.29
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.758,
+     "cer": 0.2449,
+     "seconds_per_page": 2.29
+    }
+   }
+  },
+  "rapidocr | prep denoise | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.067,
+     "date_accuracy": 0.1,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.358,
+     "cer": 0.2376,
+     "seconds_per_page": 2.29
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.833,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.6,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.758,
+     "cer": 0.2376,
+     "seconds_per_page": 2.29
+    }
+   }
+  },
+  "rapidocr | prep deskew | boxes": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.2655,
+     "seconds_per_page": 1.839
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.6,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.708,
+     "cer": 0.2655,
+     "seconds_per_page": 1.839
+    }
+   }
+  },
+  "rapidocr | prep deskew | rows": {
+   "dev": {
+    "strict": {
+     "invoices": 30,
+     "total_accuracy": 0.033,
+     "date_accuracy": 0.067,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.35,
+     "cer": 0.2533,
+     "seconds_per_page": 1.839
+    },
+    "extended": {
+     "invoices": 30,
+     "total_accuracy": 0.6,
+     "date_accuracy": 0.933,
+     "plate_accuracy": 0.633,
+     "shop_accuracy": 0.667,
+     "fields_right": 0.708,
+     "cer": 0.2533,
+     "seconds_per_page": 1.839
+    }
+   }
+  }
+ },
+ "val_v2_estimate_labels": {
+  "note": "data/val_v2 (125 claims, text estimates, no OCR) scored by scripts/eval_v2.py with VERICLAIM_ESTIMATE_LABELS unset and set to extended; the committed reports/eval_v2.json stays the default run",
+  "strict (default)": {
+   "decision_accuracy": 0.64,
+   "route_accuracy": 0.504,
+   "fraud_precision_at_0.3": 1.0,
+   "fraud_recall_at_0.3": 0.3704,
+   "new_style_route_accuracy": 0.0984
+  },
+  "extended": {
+   "decision_accuracy": 0.768,
+   "route_accuracy": 0.744,
+   "fraud_precision_at_0.3": 1.0,
+   "fraud_recall_at_0.3": 0.8519,
+   "new_style_route_accuracy": 0.5902
+  }
+ },
+ "engines": {
+  "rapidocr": "rapidocr_onnxruntime 1.2.3, Apache-2.0, CPU (current engine)",
+  "doctr": "python-doctr 1.2.0, Apache-2.0, default pretrained models fast_base (detection) + crnn_vgg16_bn (recognition), weights from the docTR releases, GPU for these reads (CPU also tried in the pipeline)",
+  "easyocr-fr / easyocr-ar": "easyocr 1.7.2, Apache-2.0, GPU",
+  "tesseract": "not run: needs a system package and there is no root on this machine"
+ },
+ "chosen": "doctr, no preprocessing, with VERICLAIM_ESTIMATE_LABELS=extended; opt-in (VERICLAIM_OCR_ENGINE=doctr)"
+}

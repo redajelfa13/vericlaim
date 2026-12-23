@@ -2,3 +2,4 @@
 # reported as low_quality (human review). Install:  pip install -r requirements-ocr.txt   then run with --ocr or VERICLAIM_OCR=1
 # It pulls opencv, shapely and pyclipper, and uses the onnxruntime already installed for Whisper.
 rapidocr-onnxruntime==1.2.3
+# Optional second engine (VERICLAIM_OCR_ENGINE=doctr, Apache-2.0, pulls torch): pip install python-doctr==1.2.0
