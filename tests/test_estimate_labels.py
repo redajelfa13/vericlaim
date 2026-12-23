@@ -1,8 +1,12 @@
 """Extended estimate labels (VERICLAIM_ESTIMATE_LABELS=extended) and same-row OCR lines; both off by default."""
+from pathlib import Path
+
 import pytest
 
 from vericlaim.extractors.estimate import extract_estimate
 from vericlaim.extractors.ocr import boxes_to_text, rows_to_text
+
+ROOT = Path(__file__).resolve().parents[1]
 
 CASES = {
     "net": ("Garage X\nLe 18 novembre 2026\nTotal HT 1 000,00 €\nTVA 20 % 200,00 €\nNet à payer 1 200,00 €\n", 1200, "2026-11-18"),
@@ -44,9 +48,61 @@ def test_extended_labels_still_refuse_dirhams_negative_amounts_and_conflicts(tmp
     assert amount is None and "conflicting" in errors[0].detail
 
 
+def test_extended_labels_read_the_zone_after_a_dash_but_not_an_address(tmp_path, monkeypatch):
+    monkeypatch.setenv("VERICLAIM_ESTIMATE_LABELS", "extended")
+    f = tmp_path / "estimate.txt"
+    f.write_text("Zone industrielle Nord (exemple)\nIssued on 31/07/2026\nArea to repair - pare-chocs avant\n"
+                 "Grand total incl. tax: EUR 3150\n", encoding="utf-8")
+    zones = [e.attributes["zone"] for e in extract_estimate(f)[0] if e.evidence_id == "ev-pdf-estimate-zone"]
+    assert zones == ["pare-chocs avant"]
+
+
 def test_rows_join_boxes_on_one_line_and_boxes_keep_the_old_order():
     boxes = [([[300, 100], [500, 100], [500, 130], [300, 130]], "1 200,00 €", 0.9),
              ([[50, 102], [250, 102], [250, 128], [50, 128]], "Net à payer", 0.9),
              ([[50, 200], [250, 200], [250, 230], [50, 230]], "Merci", 0.9)]
     assert rows_to_text(boxes) == "Net à payer 1 200,00 €\nMerci"
     assert boxes_to_text(boxes) == "1 200,00 €\nNet à payer\nMerci"
+
+
+@pytest.mark.parametrize("folder", ["synthetic-dataset", "dev-audio", "demo-ring", "val_v2"])
+def test_dev_claims_get_the_same_decisions_scores_and_routes_by_default(folder, monkeypatch):
+    """The new OCR engine and labels are opt-in: with the flags unset, or set to anything but their own value, or with
+    docTR asked for but unavailable, every dev claim keeps its decision, route, fraud score and evidences."""
+    import sys
+
+    from vericlaim.cli import load_dataset
+    from vericlaim.extractors import ocr
+    from vericlaim.pipeline import process_claim
+
+    data = ROOT / "data" / folder
+    claims, policies = load_dataset(data)
+
+    def run():
+        return [process_claim(c, policies, data) for c in claims]
+
+    for name in ("VERICLAIM_OCR", "VERICLAIM_OCR_ENGINE", "VERICLAIM_ESTIMATE_LABELS"):
+        monkeypatch.delenv(name, raising=False)
+    default = run()
+    monkeypatch.setenv("VERICLAIM_ESTIMATE_LABELS", "strict")
+    monkeypatch.setenv("VERICLAIM_OCR_ENGINE", "doctr")
+    monkeypatch.setitem(sys.modules, "doctr", None)   # docTR asked for, not importable
+    monkeypatch.setattr(ocr, "_engine", None)
+    flagged = run()
+    for a, b in zip(default, flagged, strict=True):
+        assert (a.decision.decision, a.decision.route, a.decision.fraud_score) == \
+            (b.decision.decision, b.decision.route, b.decision.fraud_score)
+        assert a.decision == b.decision and a.store == b.store
+
+
+def test_doctr_asked_for_but_missing_falls_back_to_rapidocr(monkeypatch, caplog):
+    import sys
+
+    from vericlaim.extractors import ocr
+    monkeypatch.setenv("VERICLAIM_OCR_ENGINE", "doctr")
+    monkeypatch.setitem(sys.modules, "doctr", None)
+    monkeypatch.setattr(ocr, "_engine", None)
+    monkeypatch.setattr(ocr, "_rapidocr", lambda: "rapid")
+    assert ocr.engine_name() == "doctr" and ocr._get_engine() == "rapid" and "falling back to RapidOCR" in caplog.text
+    monkeypatch.delenv("VERICLAIM_OCR_ENGINE")
+    assert ocr.engine_name() == "rapidocr"

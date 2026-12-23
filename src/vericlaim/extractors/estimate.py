@@ -53,7 +53,10 @@ _EXTENDED = {
     "date": re.compile(_LINE_LOOSE.format(labels=(
         r"date\s+du\s+devis|estimate\s+date|date\s+de\s+la\s+facture|issued\s+on|date|le|تاريخ\s+الفاتورة|التاريخ|بتاريخ")),
         re.IGNORECASE | re.MULTILINE),
-    "zone": _PATTERNS["zone"],
+    # a bare "Zone" still needs its colon, so an address such as "Zone industrielle" is never read as the damaged zone
+    "zone": re.compile(_LINE_LOOSE.format(labels=(
+        r"area\s+to\s+repair|damaged\s+area|zone\s+(?:à|a)\s+réparer|zone\s+endommagée|zone(?=[ \t]*:)")),
+        re.IGNORECASE | re.MULTILINE),
 }
 _EXTENDED_OCR = {name: re.compile(pattern.pattern.replace(r"\s+", r"\s*"), pattern.flags) for name, pattern in _EXTENDED.items()}
 
