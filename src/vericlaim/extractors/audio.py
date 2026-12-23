@@ -5,6 +5,8 @@ Two stages, one interface. A *transcriber* turns the audio file into text; plain
 - `ev-audio-date`: (year flagged unreliable when the text comes from speech recognition) a date written as 2026-11-17, 17/11/2026, "17th of November 2026", "November 17, 2026" or, in French, "le 17 novembre 2026", "1er décembre 2026".
   With no year ("17 novembre", "le 17/11", "on 17/11") the evidence holds the day and month only; consistency then compares day and month (D58);
 - `ev-audio-amount`: a number followed (or preceded) by a euro word or sign;
+- `ev-audio-amount-other-currency`: an amount in dirhams (DH, MAD), flagged "different currency, cannot compare":
+  never converted, never compared, and not an error, so it changes no decision;
 - `ev-audio-side`: the sides named (left, right, front, rear; gauche, droite, avant, arrière, avant-gauche...), read with `vericlaim.zones`.
 English and French share one vocabulary (the month, side and euro words do not collide), so the language needs no setting here;
 the speech engine has its own (`VERICLAIM_ASR_LANGUAGE`, D48).
@@ -29,6 +31,7 @@ from typing import Callable, Optional
 
 from vericlaim.extractors.estimate import parse_amount
 from vericlaim.models import ErrorRecord, ErrorState, Evidence
+from vericlaim.textparse import parse_money
 from vericlaim.zones import sides_in
 
 STEP = "audio"
@@ -191,6 +194,11 @@ def extract_audio(path: Path, transcriber: Optional[Transcriber] = None,
     if len(amounts) == 1:
         evidences.append(make("ev-audio-amount", f"The voice statement gives the amount {amounts[0]:g} EUR.",
                               amount_eur=amounts[0]))
+    money = parse_money(text)  # shortcut: euros said before dirhams hide the dirhams; read every amount if that matters
+    if money and money[1] == "MAD":
+        evidences.append(make("ev-audio-amount-other-currency",
+                              f"The voice statement gives an amount in dirhams ({money[0]:g} MAD): different currency, "
+                              "cannot compare with the euro amounts.", amount=money[0], currency="MAD"))
     if sides:
         evidences.append(make("ev-audio-side", f"The voice statement names the side: {', '.join(sides)}.", sides=sides))
     return evidences, []

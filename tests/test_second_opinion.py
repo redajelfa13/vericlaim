@@ -61,3 +61,16 @@ def test_a_dirham_estimate_is_flagged_as_another_currency_not_converted(tmp_path
     evidences, errors = extract_estimate(f)
     assert "ev-pdf-estimate-amount" not in {e.evidence_id for e in evidences}
     assert ("different currency, cannot compare" in errors[0].detail) is flagged
+
+
+def test_the_voice_dirham_flag_changes_no_decision_or_score():
+    from vericlaim.arbiter import decide_with_rule
+    from vericlaim.fraud import score_fraud
+    from vericlaim.models import Evidence
+    flag = Evidence(evidence_id="ev-audio-amount-other-currency", source_type="audio", source_ref="s.wav#transcript",
+                    claim="The voice statement gives an amount in dirhams (4500 MAD): different currency, cannot compare "
+                          "with the euro amounts.", confidence=0.8, attributes={"amount": 4500, "currency": "MAD"})
+    for result in _run("synthetic-dataset"):
+        flagged = result.store.model_copy(update={"evidences": [*result.store.evidences, flag]})
+        assert decide_with_rule(flagged, result.decision.errors) == decide_with_rule(result.store, result.decision.errors)
+        assert score_fraud(flagged.evidences) == score_fraud(result.store.evidences)
