@@ -28,7 +28,7 @@ def plain(text: str) -> str:
 # ------------------------------------------------------------------ amounts
 _MAD = re.compile(r"(?<!\w)(?:dh|dhs|mad|dirhams?|درهم|دراهم)(?!\w)")
 _EUR = re.compile(r"€|(?<!\w)(?:eur|euros?)(?!\w)")
-_NUMBER = re.compile(r"(?<![\w.,])(-\s*)?(\d{1,3}(?:[ \u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*)(?![\w])")
+_NUMBER = re.compile(r"(?<![\w.,])(-\s*)?(\d{1,3}(?:[ \u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*)(?![\w]|[.,]\d)")  # never half a number
 _MULTIPLIER = re.compile(r"\s*(?:de\s+)?(mille|alf|alaf|الف|الاف|millions?|مليون)(?!\w)")
 _WORDS = {
     "zero": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7, "huit": 8,
@@ -105,7 +105,8 @@ def parse_money(text: str) -> Optional[tuple[float, Optional[str]]]:
     numbers = list(_NUMBER.finditer(t))
     if numbers:
         anchor = marks[0][0] if marks else numbers[0].start()
-        m = min(numbers, key=lambda n: abs(n.start() - anchor))
+        # the gap between the number and the currency word, on whichever side it is ("1 850 EUR" or "EUR 1850")
+        m = min(numbers, key=lambda n: anchor - n.end() if n.end() <= anchor else n.start() - anchor)
         if m.group(1):
             return None
         value = _number(m.group(2))

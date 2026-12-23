@@ -63,16 +63,44 @@ def ocr_pdf(path: Path) -> tuple[str, Optional[float]]:
     Lines are returned top to bottom. Raises ImportError when rapidocr-onnxruntime is not installed.
     """
     engine = _get_engine()
-    lines: list[tuple[float, float, str]] = []
+    pages: list[str] = []
     scores: list[float] = []
-    for page_number, array in enumerate(_page_images(path)):
+    for array in _page_images(path):
         result, _ = engine(array)
-        for box, text, score in result or []:
-            lines.append((page_number, min(point[1] for point in box), text.strip()))
-            scores.append(float(score))
-    lines.sort(key=lambda item: (item[0], item[1]))
-    text = "\n".join(t for _, _, t in lines if t)
+        boxes = [(box, text, float(score)) for box, text, score in result or []]
+        pages.append(boxes_to_text(boxes))
+        scores += [score for _, _, score in boxes]
+    text = "\n".join(p for p in pages if p)
     return text, (sum(scores) / len(scores) if scores else None)
+
+
+Box = tuple  # (four corners [[x, y], ...], text, score)
+
+
+def boxes_to_text(boxes: list[Box]) -> str:
+    """One line per text box, top to bottom (by the top of the box): what the OCR path has always done."""
+    lines = sorted(((min(point[1] for point in corners), text.strip()) for corners, text, _ in boxes), key=lambda line: line[0])
+    return "\n".join(t for _, t in lines if t)
+
+
+def rows_to_text(boxes: list[Box]) -> str:
+    """Boxes on the same row joined left to right, rows top to bottom.
+
+    An engine often cuts "Net à payer ...... 1 850,00 €" into two boxes; read one per line, the label and its value
+    end up on different lines and the reader finds neither. Two boxes share a row when their vertical centres are
+    closer than half the smaller box height."""
+    items = []
+    for corners, text, _ in boxes:
+        ys, xs = [p[1] for p in corners], [p[0] for p in corners]
+        if text.strip():
+            items.append(((min(ys) + max(ys)) / 2, max(max(ys) - min(ys), 1.0), min(xs), text.strip()))
+    rows: list[list[tuple[float, float, float, str]]] = []
+    for item in sorted(items):
+        if rows and abs(item[0] - rows[-1][-1][0]) < min(item[1], rows[-1][-1][1]) / 2:
+            rows[-1].append(item)
+        else:
+            rows.append([item])
+    return "\n".join(" ".join(t for *_, t in sorted(row, key=lambda i: i[2])) for row in rows)
 
 
 def _segment(token: str) -> Optional[list[str]]:

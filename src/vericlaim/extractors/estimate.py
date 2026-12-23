@@ -39,6 +39,38 @@ _PATTERNS = {
 }
 # OCR often drops the spaces between words ("Montanttotal TTC"): the labels of OCR text accept zero spaces, nothing else changes
 _OCR_PATTERNS = {name: re.compile(pattern.pattern.replace(r"\s+", r"\s*"), pattern.flags) for name, pattern in _PATTERNS.items()}
+# Optional (VERICLAIM_ESTIMATE_LABELS=extended, docs/plans/ocr.md): more labels, Arabic ones too, and a colon, dash or
+# equals sign or nothing between label and value ("Net à payer 1 850,00 €"). Off by default, so the decisions measured
+# so far, the held-out ones included, do not change.
+LABELS_ENV = "VERICLAIM_ESTIMATE_LABELS"
+# a dash is a separator only when a space follows it, so "-500 €" keeps its sign
+_LINE_LOOSE = r"^[ \t]*(?P<label>{labels})(?![^\W\d_])[ \t]*(?:[:=][ \t]*|[\-–][ \t]+)?(?P<value>[^\r\n]+?)[ \t]*$"
+_EXTENDED = {
+    "amount": re.compile(_LINE_LOOSE.format(labels=(
+        r"montant\s+total(?:\s+ttc)?|total\s+amount|total\s+ttc|net\s+(?:à|a)\s+payer|total\s+(?:à|a)\s+payer|"
+        r"grand\s+total(?:\s+incl\.?\s+tax)?|montant(?!\s*h\.?t)|المبلغ\s+الإجمالي|المبلغ\s+الاجمالي|المجموع|الإجمالي|المبلغ")),
+        re.IGNORECASE | re.MULTILINE),
+    "date": re.compile(_LINE_LOOSE.format(labels=(
+        r"date\s+du\s+devis|estimate\s+date|date\s+de\s+la\s+facture|issued\s+on|date|le|تاريخ\s+الفاتورة|التاريخ|بتاريخ")),
+        re.IGNORECASE | re.MULTILINE),
+    "zone": _PATTERNS["zone"],
+}
+_EXTENDED_OCR = {name: re.compile(pattern.pattern.replace(r"\s+", r"\s*"), pattern.flags) for name, pattern in _EXTENDED.items()}
+
+
+def labels_extended() -> bool:
+    """True when `VERICLAIM_ESTIMATE_LABELS=extended`."""
+    import os
+    return os.environ.get(LABELS_ENV, "").strip().lower() == "extended"
+
+
+def _loose_amount(value: str) -> Optional[float]:
+    """The euro (or unmarked) amount in a value that may carry other text: "EUR 1640.00", "1 506,13 EUR / المبلغ"."""
+    unglued = re.sub(r"(?<=\d)(?=[^\W\d_])|(?<=[^\W\d_])(?=\d)", " ", value)  # OCR glue: "EUR1433.23", "2177,08EUR"
+    money = parse_money(unglued)
+    return float(money[0]) if money and money[1] in ("EUR", None) else None
+
+
 _CURRENCY = re.compile(r"\b(?:eur|euros?|ttc)\b|€", re.IGNORECASE)
 _NUMBER = re.compile(r"[0-9][0-9\s\u00a0.,]*")  # ASCII digits only; no sign, no exponent
 
@@ -121,8 +153,11 @@ def _read_text(path: Path, use_ocr: bool = False) -> tuple[Optional[str], Option
     return text, None, None
 
 
-def _find(field: str, text: str, parse, patterns=_PATTERNS) -> tuple[Optional[tuple[str, Any]], Optional[str]]:
-    """Return ((label, parsed value), None) or (None, reason) for one labelled field."""
+def _find(field: str, text: str, parse, patterns=_PATTERNS, skip_unreadable: bool = False) -> tuple[Optional[tuple[str, Any]], Optional[str]]:
+    """Return ((label, parsed value), None) or (None, reason) for one labelled field.
+
+    `skip_unreadable` (extended labels only): a match whose value does not parse is passed over, since a loose label
+    such as "Le" or "Date" also starts other lines; the field is unreadable only when no match parses."""
     matches = list(patterns[field].finditer(text))
     if not matches:
         return None, f"{field} not found"
@@ -130,8 +165,12 @@ def _find(field: str, text: str, parse, patterns=_PATTERNS) -> tuple[Optional[tu
     for m in matches:
         value = parse(m.group("value"))
         if value is None:
+            if skip_unreadable:
+                continue
             return None, f"{field} unreadable: '{m.group('value')}'"
         values.setdefault(value, m.group("label").strip())
+    if not values:
+        return None, f"{field} unreadable: '{matches[0].group('value')}'"
     if len(values) > 1:
         return None, f"conflicting {field} values: {sorted(map(str, values))}"
     value, label = next(iter(values.items()))
@@ -151,9 +190,12 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
     assert text is not None  # no error means there is a text
     confidence = CONFIDENCE if score is None else round(min(ocr.OCR_CONFIDENCE, score), 2)
     suffix = "" if score is None else " (read by OCR)"
-    patterns = _PATTERNS if score is None else _OCR_PATTERNS
+    extended = labels_extended()
+    patterns = (_EXTENDED if extended else _PATTERNS) if score is None else (_EXTENDED_OCR if extended else _OCR_PATTERNS)
     # OCR may glue the currency to the number ("2000EUR"): separate them, the number rules stay strict
     amount_parser = parse_amount if score is None else (lambda v: parse_amount(re.sub(r"(?<=\d)(?=[^\W\d_])", " ", v)))
+    if extended:
+        amount_parser = _loose_amount
     # OCR drops spaces inside a zone: put them back from the zone vocabulary (nothing else is changed)
     zone_parser = (lambda v: v.strip() or None) if score is None else (lambda v: ocr.normalise_zone(v.strip()) or None)
     extra = {} if score is None else {"ocr": True, "ocr_score": round(score, 3)}
@@ -161,7 +203,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
     evidences: list[Evidence] = []
     errors: list[ErrorRecord] = []
 
-    found, reason = _find("amount", text, amount_parser, patterns)
+    found, reason = _find("amount", text, amount_parser, patterns, skip_unreadable=extended)
     if found:
         label, amount = found
         evidences.append(Evidence(
@@ -175,7 +217,7 @@ def extract_estimate(path: Path, ocr_on: Optional[bool] = None) -> tuple[list[Ev
             reason = f"amount in dirhams (MAD): different currency, cannot compare with the euro amounts ({reason})"
         errors.append(ErrorRecord(state=ErrorState.EXTRACTION_FAILED, step=STEP, detail=reason or ""))
 
-    found, reason = _find("date", text, parse_date, patterns)
+    found, reason = _find("date", text, parse_date, patterns, skip_unreadable=extended)
     if found:
         label, day = found
         evidences.append(Evidence(
