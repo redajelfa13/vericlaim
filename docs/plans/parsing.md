@@ -70,5 +70,6 @@ What reached the pipeline:
   and dirham amounts must not be compared as euros, so `parse_money` is not wired in yet.
 - `polarity` is not wired into the consistency checks yet.
 - The voice reader (`parse_spoken_*`) is unchanged.
-- Not measured: the effect on the 125-claim validation set. The new estimate layouts there fail mostly on labels
-  ("Net à payer", lines without a colon), which this branch does not change.
+- Effect on the 125-claim validation set (`scripts/eval_v2.py` rerun on this branch, 2026-12-23): no decision,
+  fraud score or metric changes, only timings. The new estimate layouts there fail on labels ("Net à payer", lines
+  without a colon), not on date formats, and this branch does not change labels. The held-out set was not run.
