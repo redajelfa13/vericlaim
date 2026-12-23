@@ -26,6 +26,13 @@ venv/
 *.pt
 *.pth
 *.safetensors
+# speech models and data of docs/plans/whisper-darija.md (kept in ~/vericlaim-models and ~/vericlaim-data)
+*.gguf
+*.parquet
+optimizer.pt
+vericlaim-models/
+vericlaim-data/
+data/darija_v1/*.wav
 *.onnx
 *.bin
 .vscode/
