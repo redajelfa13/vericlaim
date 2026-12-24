@@ -284,30 +284,11 @@ The pipeline is a fixed graph written in plain Python; no language model decides
 write structured **evidences** into an **EvidenceStore**, and a **blind arbiter** (five deterministic rules) decides
 from the store alone. Every citation is checked against the store, and doubt goes to a human.
 
-```mermaid
-flowchart TD
-    A["Claim file<br/>claim JSON + attachments"] --> V["1 validation"]
-    V --> F["2a form and policy"]
-    V --> E["2b repair estimate<br/>.txt or text PDF, optional OCR"]
-    V --> PH["2c photo<br/>SVG drawing: damage from shapes, side from caption<br/>optional YOLO on real photos, off by default"]
-    V --> VO["2d voice note<br/>transcript file by default<br/>optional Whisper"]
-    V --> RG["2e fraud-ring check<br/>hashed identifiers vs claim history"]
-    K["2f contract clauses<br/>(BM25)"]
-    F --> EV["Evidences"]
-    E --> EV
-    PH --> EV
-    VO --> EV
-    RG --> EV
-    K --> EV
-    V --> EV
-    EV --> S[("EvidenceStore<br/>+ consistency + fraud indicators")]
-    subgraph BLIND["Blind zone: only the EvidenceStore is visible"]
-        S --> AR["3 arbiter: 5 rules"]
-        AR --> CC["4 citation check"]
-    end
-    CC --> D["Decision + citations + confidence"]
-    D --> P["Review portal: approve or override"]
-```
+<p align="center">
+  <img src="docs/media/architecture.svg" width="520" alt="VeriClaim architecture. The CLI, the FastAPI service and the web demo send claim files to the extractors. The extractors write facts to the EvidenceStore. The blind arbiter reads only the store, its citations are checked, and the decision goes to a person when there is any doubt. A second opinion is shown to the reviewer and is not used in the decision. OCR, Whisper and YOLO are optional and off by default.">
+</p>
+
+Dashed lines are optional parts. Also as [PNG](docs/media/architecture.png) and [Mermaid source](docs/media/architecture.mmd).
 
 Details, the arbiter rules and the error states are in
 [docs/report/03-architecture-and-workflow.md](docs/report/03-architecture-and-workflow.md); the choices behind them
