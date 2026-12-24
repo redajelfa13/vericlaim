@@ -1,0 +1,66 @@
+---
+config:
+  theme: base
+  htmlLabels: false
+  flowchart:
+    curve: basis
+    nodeSpacing: 18
+    rankSpacing: 34
+    padding: 10
+    wrappingWidth: 230
+  themeCSS: "text, tspan { font-family: Arial, Helvetica, sans-serif !important; } .edgeLabel rect { opacity: 1 !important; }"
+  themeVariables:
+    fontFamily: "Arial, Helvetica, sans-serif"
+    fontSize: 16px
+    primaryColor: "#1a2130"
+    primaryTextColor: "#f3f5f9"
+    primaryBorderColor: "#6c7a96"
+    lineColor: "#9ba4b7"
+    edgeLabelBackground: "#0f131b"
+---
+%% Source of architecture.svg and architecture.png (README). Dashed = optional, off by default.
+%% Rebuild: npx -p @mermaid-js/mermaid-cli mmdc -i docs/media/architecture.mmd -o docs/media/architecture.svg -b "#0f131b"
+%%          (and -o docs/media/architecture.png -s 3 for the PNG)
+flowchart TD
+    CLI["`**CLI**`"] --> FILES
+    API["`**FastAPI**
+    or Docker`"] --> FILES
+    WEB["`**Web demo**
+    Attack lab`"] --> FILES
+    FILES["`**Claim files**
+    form, estimate, photo, voice`"] --> EX
+    OPT["`**Off by default**
+    OCR, Whisper,
+    YOLO`"] -.-> EX
+    EX["`**Extractors**
+    one per source, plus contract
+    and fraud-ring check`"] --> STORE
+    STORE[("`**EvidenceStore**
+    facts with their source line,
+    contradictions, fraud indicators`")]
+    STORE --> ARB["`**Blind arbiter**
+    5 fixed rules,
+    never sees the files`"]
+    ARB --> CITE["`**Citation check**
+    each one must exist`"]
+    CITE --> DEC["`**Decision**
+    a draft that cites
+    its evidence`"]
+    STORE --> SECOND["`**Second opinion**
+    shown to the reviewer,
+    NOT used in the decision`"]
+    DEC -->|"any doubt"| HUMAN["`**Human review**
+    approve or override`"]
+    SECOND --> HUMAN
+    classDef entry fill:#0f131b,stroke:#9ba4b7,color:#f3f5f9
+    classDef optional fill:#0f131b,stroke:#ffc15a,color:#ffd999,stroke-dasharray:6 4
+    classDef store fill:#12302c,stroke:#2dd4bf,color:#f3f5f9
+    classDef core fill:#1c2c55,stroke:#5b8cff,color:#f3f5f9
+    classDef person fill:#3a2a12,stroke:#ffc15a,color:#f3f5f9
+    classDef aside fill:#2b1a22,stroke:#ff8fa3,color:#f3f5f9
+    class CLI,API,WEB entry
+    class OPT optional
+    class STORE store
+    class ARB,CITE,DEC core
+    class HUMAN person
+    class SECOND aside
