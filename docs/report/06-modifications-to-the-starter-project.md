@@ -24,13 +24,13 @@ instructions). The code was written to fit the contract, not the other way round
 | Area | Files | Content |
 | --- | --- | --- |
 | `src/vericlaim/` | 29 modules + `extractors/` (8 files) | the pipeline: data contract, validation, extractors (form, estimate, photo, voice), contract retrieval, consistency, fraud, fraud rings, a learned fraud score and a ring graph (second opinion only), text parsing (amounts, dates, negations), evidence store, arbiter, counterfactual, letter, audit log, pipeline, CLI, HTTP API, portal and report code |
-| `tests/` | 63 test files + `conftest.py` | 818 tests (all pass on the development machine; a few skip without a browser, the speech model or an optional install), including end-to-end tests on the four development claims, perturbation tests and headless tests of the Streamlit pages |
+| `tests/` | 64 test files + `conftest.py` | 889 tests (all pass on the development machine; a few skip without a browser, the speech model or an optional install), including end-to-end tests on the four development claims, perturbation tests and headless tests of the Streamlit pages |
 | `app/` | `streamlit_app.py`, `pages/claim_file.py`, `pages/dashboard.py` | the review portal, the claim page and the evaluation dashboard |
 | `web/` | `index.html`, `js/`, `css/`, `data/`, vendored libraries | the web front-end (landing story, claims, rings, results, Attack lab) |
 | `data/` (new folders) | `eval/`, `eval-rings/`, `history/`, `demo-ring/`, `dev-audio/`, `dev-audio-fr/` | synthetic data we generated: held-out set, ring sets, voice statements |
 | `demo/` | 4 files | small demo claims and a PDF with a hidden instruction |
 | `results/` | 4 result files, `example-decision.json`, `.gitkeep` | decisions written by the CLI for the four development claims, in the format of `RESULTS_EXPECTATIONS.md` |
-| `docs/` | `decisions.md`, `PIPELINE.md`, `MODIFICATIONS.md`, `MODEL_CARD.md`, `DATA_CARD.md`, `THIRD_PARTY.md`, `report/` | technical decisions D1 to D61 with their sources, system description, change log, model and data cards, third-party credits, these report sections |
+| `docs/` | `decisions.md`, `PIPELINE.md`, `MODIFICATIONS.md`, `MODEL_CARD.md`, `DATA_CARD.md`, `THIRD_PARTY.md`, `report/` | technical decisions D1 to D63 with their sources, system description, change log, model and data cards, third-party credits, these report sections |
 | `scripts/`, `reports/` | `evaluate.py`, `attack.py`, `evaluate_rings.py`, data generators, web export, report builder; measured outputs | the evaluation script (metrics on the dev and held-out sets), the attack benchmark, the ring evaluation, and their results (`metrics.json`, `robustness.json`, figures) |
 | root | `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `Makefile`, `ci/`, `.gitattributes` | dependencies, package definition (Python 3.11 or newer) and code checks |
 | `.claude/` | not in the repository (git-ignored) | local assistant files; no project code or data |
