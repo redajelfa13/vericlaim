@@ -232,8 +232,10 @@ The numbers below come from the real recorded speech of DarijaCS-Prism (357 clip
 - on the CPU in int8, the model runs about 4 times faster than real time.
 
 What this does not cover:
-- the rules still read dates, amounts and sides in French and English words only, so a Darija transcript gives
-  mostly a transcript;
+- in a voice statement the rules read the sides of the car in French, English, Darija and Arabic, with simple negations
+  ("machi lisr"; word list and limits in D63). Dates are read only as numbers or with French or English month names. Amounts
+  are compared only in euros; an amount in dirhams is noted but never compared. So a Darija transcript still gives little
+  beyond the sides;
 - nothing has been measured on real claim calls.
 
 The 24 synthetic Darija statements in `data/darija_v1/` are hand-written sentences with no real person in them.
