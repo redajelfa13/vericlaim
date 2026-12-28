@@ -132,3 +132,17 @@ def test_a_negated_verb_does_not_cancel_the_side_after_it(text, expected):
 @pytest.mark.parametrize("text", ["pas de gauche", "n'est pas \u00e0 gauche", "machi f lisr", "is not on the left"])
 def test_negation_reaches_over_linking_words(text):
     assert "left" not in sides_in(text)
+
+
+@pytest.mark.parametrize("text", ["pas avant gauche", "not the front left", "pas l'avant gauche", "machi 9ddam lisr"])
+def test_negation_covers_every_side_word_of_a_two_word_zone(text):
+    """Side words between the negation and the side do not use up the window: the whole zone is negated (review fix)."""
+    assert sides_in(text) == frozenset()
+
+
+def test_negated_side_then_side_word_gives_no_side():
+    assert sides_in("not on the left side") == frozenset()
+
+
+def test_stated_two_word_zone_is_unchanged():
+    assert sides_in("aile avant gauche") == {"front", "left"}

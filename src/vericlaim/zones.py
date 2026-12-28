@@ -39,6 +39,9 @@ NEGATIONS = frozenset({"not", "pas", "machi", "mashi", "mchi", "machy", ARABIC_W
 NEGATION_WINDOW = 3  # the negation word and up to 2 linking words between it and the side
 _LINKING = frozenset({"a", "au", "aux", "de", "du", "des", "d", "la", "le", "les", "l", "en", "sur", "est", "cote",
                       "the", "on", "at", "to", "of", "is", "side", "f", "fi", "men", "mn"})
+# Side words do not use up the window: in "pas avant gauche" the negation covers the whole two-word zone (D63).
+_SIDE_TOKENS = frozenset(word for words in _WORDS.values() for word in words)
+_KNOWN = NEGATIONS | _LINKING | _SIDE_TOKENS
 _BREAK = re.compile(r"[.,;:!?()\n\u060c\u061b\u061f]")  # also the Arabic comma, semicolon and question mark
 _TOKEN = re.compile(r"[\w']+")
 
@@ -53,8 +56,13 @@ def _negated(plain: str, start: int) -> bool:
     clause = _BREAK.split(plain[:start])[-1]
     skipped = 0
     for word in reversed(_TOKEN.findall(clause)):
+        if word not in _KNOWN:  # an elided article: "l'" is "l", "l'avant" is "avant"; "l'isar" is a word of its own
+            word = word.rstrip("'")
+            word = word if word in _KNOWN else word.rsplit("'", 1)[-1]
         if word in NEGATIONS:
             return True
+        if word in _SIDE_TOKENS:
+            continue
         if word not in _LINKING or skipped == NEGATION_WINDOW - 1:
             return False
         skipped += 1
