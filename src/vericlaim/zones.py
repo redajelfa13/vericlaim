@@ -44,6 +44,8 @@ _SIDE_TOKENS = frozenset(word for words in _WORDS.values() for word in words)
 _KNOWN = NEGATIONS | _LINKING | _SIDE_TOKENS
 _BREAK = re.compile(r"[.,;:!?()\n\u060c\u061b\u061f]")  # also the Arabic comma, semicolon and question mark
 _TOKEN = re.compile(r"[\w']+")
+# "pas le droit", "pas droit a": a permission, not the right side. It neither states nor negates a side (D63).
+_NO_PERMISSION = re.compile(r"\bpas\s+(?:le\s+)?$")
 
 
 def _plain(text: str) -> str:
@@ -73,7 +75,8 @@ def sides_in(text: object) -> frozenset[str]:
     """The sides (`left`, `right`, `front`, `rear`, `side`) a text states.
 
     A negated side ("pas a gauche", "machi lisr") is not stated. A side that is both negated and stated in the
-    same text is a contradiction: the text then gives no side at all, never a guess.
+    same text is a contradiction: the text then gives no side at all, never a guess. `side` alone names no side, so
+    it never makes a contradiction ("cote gauche, pas cote droit" gives left).
     """
     if not isinstance(text, str):
         return frozenset()
@@ -82,8 +85,10 @@ def sides_in(text: object) -> frozenset[str]:
     negated: set[str] = set()
     for side, pattern in _PATTERNS.items():
         for m in pattern.finditer(plain):
+            if m.group() == "droit" and _NO_PERMISSION.search(plain[:m.start()]):
+                continue
             (negated if _negated(plain, m.start()) else stated).add(side)
-    if stated & negated:
+    if stated & negated & (LATERAL | LONGITUDINAL):
         return frozenset()
     return frozenset(stated)
 

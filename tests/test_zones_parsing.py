@@ -146,3 +146,48 @@ def test_negated_side_then_side_word_gives_no_side():
 
 def test_stated_two_word_zone_is_unchanged():
     assert sides_in("aile avant gauche") == {"front", "left"}
+
+
+@pytest.mark.parametrize("text,side", [
+    ("choc c\u00f4t\u00e9 gauche, pas c\u00f4t\u00e9 droit", "left"),
+    ("pas du c\u00f4t\u00e9 droit mais du c\u00f4t\u00e9 gauche", "left"),
+    ("hit on the left side, not the right side", "left"),
+    ("not on the right side, on the left side", "left"),
+])
+def test_the_word_side_is_never_a_contradiction_by_itself(text, side):
+    """"cote" / "side" names no side: negated once and stated once, it must not erase the side that is stated."""
+    assert sides_in(text) == {side, "side"}
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Il n'avait pas le droit de passer, choc \u00e0 droite.", {"right"}),
+    ("Il n'a pas le droit de tourner, choc \u00e0 gauche.", {"left"}),
+    ("Il n'avait pas droit \u00e0 la priorit\u00e9, choc \u00e0 droite.", {"right"}),
+    ("Il n'avait pas le droit de passer.", set()),
+])
+def test_pas_le_droit_is_a_permission_not_a_side(text, expected):
+    assert sides_in(text) == expected
+
+
+@pytest.mark.parametrize("text", ["pas le c\u00f4t\u00e9 droit", "pas l'avant droit", "pas \u00e0 droite"])
+def test_a_negated_right_side_is_still_negated(text):
+    assert sides_in(text) == frozenset()
+
+
+def test_pas_le_droit_does_not_hide_a_photo_conflict():
+    """CLM-SYN-001 (left damage in the photo) declared on the right must not be accepted automatically."""
+    import copy
+    import json
+    from pathlib import Path
+
+    from vericlaim.models import Policy
+    from vericlaim.pipeline import process_claim
+    base = Path(__file__).resolve().parents[1] / "data" / "synthetic-dataset"
+    claims = json.loads((base / "claims.json").read_text(encoding="utf-8"))
+    policies = json.loads((base / "policies.json").read_text(encoding="utf-8"))
+    claims = claims["claims"] if isinstance(claims, dict) else claims
+    policies = policies["policies"] if isinstance(policies, dict) else policies
+    claim = copy.deepcopy(next(c for c in claims if c["claim_id"] == "CLM-SYN-001"))
+    claim["incident"]["description"] = "Il n'avait pas le droit de passer, choc \u00e0 droite."
+    decision = process_claim(claim, [Policy.model_validate(p) for p in policies], base).to_json_dict()["decision"]
+    assert (decision["decision"], decision["route"]) == ("undetermined", "fraud_review")
